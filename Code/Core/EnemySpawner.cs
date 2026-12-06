@@ -5,21 +5,25 @@ using System.Threading.Tasks;
 
 public sealed class EnemySpawner : Component
 {
-	[Property, Group( "Stats" )] public int baseNbEnemy { get; set; } = 10;
-	[Property, Group( "Stats" )] public float factorEnemyPerRound { get; set; } = 1.4f;
-	[Property, Group( "Stats" )] public float rangeSpawnAirEnemies { get; set; } = 1000f;
-	[Property, Group( "Stats" )] public float hightSpawnAirEnemies { get; set; } = 200f;
+	[Property, Group( "Settings" )] public int baseNbEnemy { get; set; } = 10;
+	[Property, Group( "Settings" )] public int bossSpawnRound { get; set; } = 5;
+
+	[Property, Group( "Settings" )] public float factorEnemyPerRound { get; set; } = 1.4f;
+	[Property, Group( "Settings" )] public float rangeSpawnAirEnemies { get; set; } = 1000f;
+	[Property, Group( "Settings" )] public float hightSpawnAirEnemies { get; set; } = 200f;
 
 	[Property, Group( "List Refs" )] public List<GameObject> enemiesPrefabs { get; set; }
+	[Property, Group( "List Refs" )] public List<GameObject> bossPrefabs { get; set; }
 	[Property, Group( "List Refs" )] public GameObject spawnPoints { get; set; }
 
-	[Property, Group( "Debug" ), Order(100)] bool showGizmo = false;
+	[Property, Group( "Debug" ), Order( 100 )] bool showGizmo = false;
 
 	public GameManager gameManager { get; set; }
 	public int NbEnemyThisRound => (int)(baseNbEnemy * MathF.Pow( factorEnemyPerRound, gameManager.GameState.CurrentRound - 1 ));
 
 
 	public int SpawnedThisRound { get; private set; }
+	int bossEncounter;
 	public int EnemiesLeftToSpawn => Math.Max( 0, NbEnemyThisRound - SpawnedThisRound );
 
 
@@ -28,16 +32,41 @@ public sealed class EnemySpawner : Component
 		int nbEnemy = NbEnemyThisRound;
 		float spawnDelay = gameManager.TimePerRound / nbEnemy;
 
+
+
 		SpawnedThisRound = 0;
 
-		// Stop at the round's total so the "enemies remaining" count can include the ones still to come
-		while ( !token.IsCancellationRequested && SpawnedThisRound < nbEnemy )
-		{
-			SpawnEnemy();
-			SpawnedThisRound++;
+		if ( gameManager.GameState.CurrentRound == 1 )
+			bossEncounter = 0;
 
-			await Task.DelaySeconds( spawnDelay );
+		if ( gameManager.GameState.CurrentRound % bossSpawnRound == 0 )
+		{
+			int nbBoss = gameManager.GameState.CurrentRound / bossSpawnRound;
+
+			if ( bossPrefabs == null || bossPrefabs.Count == 0 ) return;
+			if ( spawnPoints == null || spawnPoints.Children.Count == 0 ) return;
+
+			bossEncounter++;
+
+			for(int i = 0; i < nbBoss; i++)
+			{
+				SpawnBoss();
+			}
+
 		}
+		else
+		{
+			// Stop at the round's total so the "enemies remaining" count can include the ones still to come
+			while ( !token.IsCancellationRequested && SpawnedThisRound < nbEnemy )
+			{
+				SpawnEnemy();
+				SpawnedThisRound++;
+
+				await Task.DelaySeconds( spawnDelay );
+			}
+		}
+
+
 	}
 
 	void SpawnEnemy()
@@ -46,11 +75,11 @@ public sealed class EnemySpawner : Component
 		if ( spawnPoints == null || spawnPoints.Children.Count == 0 ) return;
 
 		int enemyType = Game.Random.Int( enemiesPrefabs.Count - 1 );
-		
+
 		GameObject enemyPrefab = enemiesPrefabs[enemyType];
 
 		SpawnType spawnType = enemyPrefab.GetComponent<BaseEnemyBehaviour>().spawnType;
-		GameObject enemy = enemyPrefab.Clone( GetSpawnPosition ( spawnType ) );
+		GameObject enemy = enemyPrefab.Clone( GetSpawnPosition( spawnType ) );
 
 		BaseEnemyBehaviour enemyBehaviour = enemy.GetComponent<BaseEnemyBehaviour>();
 
@@ -64,7 +93,32 @@ public sealed class EnemySpawner : Component
 		gameManager.GameState.Server_AddEnemy( enemy );
 	}
 
-	Vector3 GetSpawnPosition( SpawnType type )
+	void SpawnBoss()
+	{
+		int bossType = Game.Random.Int( bossPrefabs.Count - 1 );
+
+		GameObject bossPrefab = bossPrefabs[bossType];
+
+		SpawnType spawnType = bossPrefab.GetComponent<BaseEnemyBehaviour>().spawnType;
+		GameObject boss = bossPrefab.Clone( GetSpawnPosition( spawnType ) );
+
+		BaseEnemyBehaviour bossBehaviour = boss.GetComponent<BaseEnemyBehaviour>();
+
+		if ( bossBehaviour is MainBoss mainBoss )
+			mainBoss.SetEncounter( bossEncounter );
+
+		boss.NetworkSpawn();
+
+		bossBehaviour.gameManager = gameManager;
+
+		bossBehaviour.SetPlayers( gameManager.GameState.Players );
+		bossBehaviour.InitEnemy( gameManager.GameState.CurrentRound );
+
+		gameManager.GameState.Server_AddEnemy( boss );
+	}
+
+
+		Vector3 GetSpawnPosition( SpawnType type )
 	{
 		switch ( type )
 		{
@@ -124,7 +178,7 @@ public sealed class EnemySpawner : Component
 
 	protected override void DrawGizmos()
 	{
-		if( showGizmo )
+		if ( showGizmo )
 		{
 			base.DrawGizmos();
 

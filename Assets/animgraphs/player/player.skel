@@ -18,8 +18,11 @@
 			{
 				m_boneIDs = 
 				[
+					"Rotation",
 					"3rdArmPart1",
+					"3rdArmPart2",
 					"3rdArmPart3",
+					"3rdArmPart4",
 					"BigAmmo1",
 					"BigAmmo10",
 					"BigAmmo2",
@@ -27,9 +30,12 @@
 					"BigAmmo4",
 					"Hips",
 					"LeftArm",
+					"LeftForeArm",
+					"LeftHand",
 					"LeftShoulder",
 					"LeftUpLeg",
 					"RightArm",
+					"RightForeArm",
 					"RightHand",
 					"RightHandIndex1",
 					"RightShoulder",
@@ -40,10 +46,11 @@
 				m_weights = 
 				[
 					1, 1, 1, 1,
+					1, 1, 1, 1,
+					1, 1, 0, 1,
 					1, 1, 1, 0,
-					0, 1, 0, 1,
-					1, 1, 1, 0,
-					0, 0,
+					1, 1, 1, 1,
+					1, 0, 0, 0,
 				]
 				m_defaultFloatChannelWeight = 1
 			}

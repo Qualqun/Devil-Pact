@@ -73,7 +73,7 @@
         "__enabled": true,
         "Flags": 0,
         "activePatternOnly": false,
-        "advanceDuration": 7,
+        "advanceDuration": 3,
         "agent": {
           "_type": "component",
           "component_id": "3f407b4f-97bf-4207-a23c-9309ce46c792",
@@ -89,11 +89,11 @@
           "component_type": "MainBossArm"
         },
         "armDuration": 10,
-        "armShots": 24,
+        "armPickupDuration": 0.4,
         "armThrowSpeed": 650,
         "blastDamage": 12,
         "blastRadius": 64,
-        "bombingDuration": 4,
+        "bombingDuration": 2,
         "bulletDamage": 6,
         "bulletPerSecond": 2,
         "bulletSpeed": 500,
@@ -106,14 +106,17 @@
           "go": "550d6052-1a2e-4f07-8865-e53e4716cea7",
           "component_type": "MainBossPresentation"
         },
-        "hp": 25,
+        "HealthSegments": 5,
+        "hp": 300,
         "hpPerRound": 25,
+        "maxThrowBulletsPerSecond": 40,
         "meleDamage": 8,
+        "minThrowBulletsPerSecond": 4,
         "mortarShell": {
           "_type": "gameobject",
           "prefab": "prefabs/enemies/projectiles/shell.prefab"
         },
-        "nbDash": 3,
+        "nbDash": 4,
         "nbShell": 4,
         "OnComponentDestroy": null,
         "OnComponentDisabled": null,
@@ -122,7 +125,7 @@
         "OnComponentStart": null,
         "OnComponentUpdate": null,
         "repathDistance": 64,
-        "rotationSpeed": 200,
+        "rotationSpeed": 600,
         "showArmAndCharges": false,
         "showBurst": false,
         "showDebug": true,
@@ -207,6 +210,7 @@
                 "CreateAttachments": false,
                 "CreateBoneObjects": true,
                 "DeformationMode": "Normal",
+                "LightmapOffset": null,
                 "LodOverride": null,
                 "LowDetailAnimation": false,
                 "MaterialGroup": null,
@@ -510,36 +514,6 @@
                                             "OwnerTransfer": 1,
                                             "Components": [
                                               {
-                                                "__type": "Sandbox.ModelRenderer",
-                                                "__guid": "f57a9f08-eb15-4128-ba4e-cc3d55570d0f",
-                                                "__enabled": true,
-                                                "Flags": 0,
-                                                "BodyGroups": 18446744073709551615,
-                                                "CreateAttachments": false,
-                                                "LodOverride": null,
-                                                "MaterialGroup": null,
-                                                "MaterialOverride": null,
-                                                "Materials": null,
-                                                "Model": {
-                                                  "Id": "ad62d4c0-b36c-4211-a8eb-b9ea57e797ec",
-                                                  "Path": "art/asset/enemies/bossarm.vmdl"
-                                                },
-                                                "OnComponentDestroy": null,
-                                                "OnComponentDisabled": null,
-                                                "OnComponentEnabled": null,
-                                                "OnComponentFixedUpdate": null,
-                                                "OnComponentStart": null,
-                                                "OnComponentUpdate": null,
-                                                "RenderOptions": {
-                                                  "GameLayer": true,
-                                                  "OverlayLayer": false,
-                                                  "BloomLayer": false,
-                                                  "AfterUILayer": false
-                                                },
-                                                "RenderType": "On",
-                                                "Tint": "1,1,1,1"
-                                              },
-                                              {
                                                 "__type": "MainBossArm",
                                                 "__guid": "c942d281-6d8a-43bc-b42c-45324ca4550b",
                                                 "__enabled": true,
@@ -562,6 +536,12 @@
                                                     "go": "034d707a-dac7-439f-be0c-0753d53c8c4f"
                                                   }
                                                 ],
+                                                "groundTrail": {
+                                                  "_type": "component",
+                                                  "component_id": "3ec8e9d6-a751-40b9-ae58-2023c1364cf1",
+                                                  "go": "533413cf-c042-40c2-bf3d-0b41c639ec06",
+                                                  "component_type": "TrailRenderer"
+                                                },
                                                 "MortarPoint": {
                                                   "_type": "gameobject",
                                                   "go": "4a3646bb-9273-4ecd-b9a4-4535d91f5704"
@@ -571,16 +551,28 @@
                                                 "OnComponentEnabled": null,
                                                 "OnComponentFixedUpdate": null,
                                                 "OnComponentStart": null,
-                                                "OnComponentUpdate": null
+                                                "OnComponentUpdate": null,
+                                                "scrapeSparks": {
+                                                  "_type": "component",
+                                                  "component_id": "92769c4a-6acd-4ad6-9015-3eba16eb0749",
+                                                  "go": "90949a9d-d9ac-465b-9a35-21c6209c0038",
+                                                  "component_type": "ParticleConeEmitter"
+                                                },
+                                                "visual": {
+                                                  "_type": "component",
+                                                  "component_id": "fffcd762-3b99-4508-a447-088dc002984f",
+                                                  "go": "64f128d1-d1ae-4e11-b58a-0bdb309ddcec",
+                                                  "component_type": "ModelRenderer"
+                                                }
                                               }
                                             ],
                                             "Children": [
                                               {
-                                                "__guid": "7aee19c9-d268-4074-a9d3-cd95c97daf1f",
+                                                "__guid": "64f128d1-d1ae-4e11-b58a-0bdb309ddcec",
                                                 "__version": 2,
                                                 "Flags": 0,
-                                                "Name": "BulletPoint1",
-                                                "Position": "3.79999995,-4.80000019,53.0999985",
+                                                "Name": "Visual",
+                                                "Position": "0,0,0",
                                                 "Rotation": "0,0,0,1",
                                                 "Scale": "1,1,1",
                                                 "Tags": "",
@@ -590,80 +582,498 @@
                                                 "NetworkOrphaned": 0,
                                                 "NetworkTransmit": true,
                                                 "OwnerTransfer": 1,
-                                                "Components": [],
-                                                "Children": []
-                                              },
-                                              {
-                                                "__guid": "158baaa6-9689-44b2-870c-8abdf9cbeaae",
-                                                "__version": 2,
-                                                "Flags": 0,
-                                                "Name": "BulletPoint2",
-                                                "Position": "-4.5999999,-4.69999981,53.0999985",
-                                                "Rotation": "0,0,0,1",
-                                                "Scale": "1,1,1",
-                                                "Tags": "",
-                                                "Enabled": true,
-                                                "NetworkMode": 2,
-                                                "NetworkFlags": 0,
-                                                "NetworkOrphaned": 0,
-                                                "NetworkTransmit": true,
-                                                "OwnerTransfer": 1,
-                                                "Components": [],
-                                                "Children": []
-                                              },
-                                              {
-                                                "__guid": "5886cf36-5b77-4dc5-ae50-c4ee4a84951b",
-                                                "__version": 2,
-                                                "Flags": 0,
-                                                "Name": "BulletPoint3",
-                                                "Position": "-4.5,4.0999999,53.0999985",
-                                                "Rotation": "0,0,0,1",
-                                                "Scale": "1,1,1",
-                                                "Tags": "",
-                                                "Enabled": true,
-                                                "NetworkMode": 2,
-                                                "NetworkFlags": 0,
-                                                "NetworkOrphaned": 0,
-                                                "NetworkTransmit": true,
-                                                "OwnerTransfer": 1,
-                                                "Components": [],
-                                                "Children": []
-                                              },
-                                              {
-                                                "__guid": "034d707a-dac7-439f-be0c-0753d53c8c4f",
-                                                "__version": 2,
-                                                "Flags": 0,
-                                                "Name": "BulletPoint4",
-                                                "Position": "3.8499999,4.05000019,53.0999985",
-                                                "Rotation": "0,0,0,1",
-                                                "Scale": "1,1,1",
-                                                "Tags": "",
-                                                "Enabled": true,
-                                                "NetworkMode": 2,
-                                                "NetworkFlags": 0,
-                                                "NetworkOrphaned": 0,
-                                                "NetworkTransmit": true,
-                                                "OwnerTransfer": 1,
-                                                "Components": [],
-                                                "Children": []
-                                              },
-                                              {
-                                                "__guid": "4a3646bb-9273-4ecd-b9a4-4535d91f5704",
-                                                "__version": 2,
-                                                "Flags": 0,
-                                                "Name": "MortarPoint",
-                                                "Position": "-0.300000012,-0.100000001,48.75",
-                                                "Rotation": "0,0,0,1",
-                                                "Scale": "1,1,1",
-                                                "Tags": "",
-                                                "Enabled": true,
-                                                "NetworkMode": 2,
-                                                "NetworkFlags": 0,
-                                                "NetworkOrphaned": 0,
-                                                "NetworkTransmit": true,
-                                                "OwnerTransfer": 1,
-                                                "Components": [],
-                                                "Children": []
+                                                "Components": [
+                                                  {
+                                                    "__type": "Sandbox.ModelRenderer",
+                                                    "__guid": "fffcd762-3b99-4508-a447-088dc002984f",
+                                                    "__enabled": true,
+                                                    "Flags": 0,
+                                                    "BodyGroups": 18446744073709551615,
+                                                    "CreateAttachments": false,
+                                                    "LightmapOffset": null,
+                                                    "LodOverride": null,
+                                                    "MaterialGroup": null,
+                                                    "MaterialOverride": null,
+                                                    "Materials": null,
+                                                    "Model": {
+                                                      "Id": "ad62d4c0-b36c-4211-a8eb-b9ea57e797ec",
+                                                      "Path": "art/asset/enemies/bossarm.vmdl"
+                                                    },
+                                                    "OnComponentDestroy": null,
+                                                    "OnComponentDisabled": null,
+                                                    "OnComponentEnabled": null,
+                                                    "OnComponentFixedUpdate": null,
+                                                    "OnComponentStart": null,
+                                                    "OnComponentUpdate": null,
+                                                    "RenderOptions": {
+                                                      "GameLayer": true,
+                                                      "OverlayLayer": false,
+                                                      "BloomLayer": false,
+                                                      "AfterUILayer": false
+                                                    },
+                                                    "RenderType": "On",
+                                                    "Tint": "1,1,1,1"
+                                                  }
+                                                ],
+                                                "Children": [
+                                                  {
+                                                    "__guid": "7aee19c9-d268-4074-a9d3-cd95c97daf1f",
+                                                    "__version": 2,
+                                                    "Flags": 0,
+                                                    "Name": "BulletPoint1",
+                                                    "Position": "3.79999995,-4.80000019,60",
+                                                    "Rotation": "0,0,0,1",
+                                                    "Scale": "1,1,1",
+                                                    "Tags": "",
+                                                    "Enabled": true,
+                                                    "NetworkMode": 2,
+                                                    "NetworkFlags": 0,
+                                                    "NetworkOrphaned": 0,
+                                                    "NetworkTransmit": true,
+                                                    "OwnerTransfer": 1,
+                                                    "Components": [],
+                                                    "Children": []
+                                                  },
+                                                  {
+                                                    "__guid": "158baaa6-9689-44b2-870c-8abdf9cbeaae",
+                                                    "__version": 2,
+                                                    "Flags": 0,
+                                                    "Name": "BulletPoint2",
+                                                    "Position": "-4.5999999,-4.69999981,60",
+                                                    "Rotation": "0,0,0,1",
+                                                    "Scale": "1,1,1",
+                                                    "Tags": "",
+                                                    "Enabled": true,
+                                                    "NetworkMode": 2,
+                                                    "NetworkFlags": 0,
+                                                    "NetworkOrphaned": 0,
+                                                    "NetworkTransmit": true,
+                                                    "OwnerTransfer": 1,
+                                                    "Components": [],
+                                                    "Children": []
+                                                  },
+                                                  {
+                                                    "__guid": "5886cf36-5b77-4dc5-ae50-c4ee4a84951b",
+                                                    "__version": 2,
+                                                    "Flags": 0,
+                                                    "Name": "BulletPoint3",
+                                                    "Position": "-4.5,4.0999999,60",
+                                                    "Rotation": "0,0,0,1",
+                                                    "Scale": "1,1,1",
+                                                    "Tags": "",
+                                                    "Enabled": true,
+                                                    "NetworkMode": 2,
+                                                    "NetworkFlags": 0,
+                                                    "NetworkOrphaned": 0,
+                                                    "NetworkTransmit": true,
+                                                    "OwnerTransfer": 1,
+                                                    "Components": [],
+                                                    "Children": []
+                                                  },
+                                                  {
+                                                    "__guid": "034d707a-dac7-439f-be0c-0753d53c8c4f",
+                                                    "__version": 2,
+                                                    "Flags": 0,
+                                                    "Name": "BulletPoint4",
+                                                    "Position": "3.8499999,4.05000019,60",
+                                                    "Rotation": "0,0,0,1",
+                                                    "Scale": "1,1,1",
+                                                    "Tags": "",
+                                                    "Enabled": true,
+                                                    "NetworkMode": 2,
+                                                    "NetworkFlags": 0,
+                                                    "NetworkOrphaned": 0,
+                                                    "NetworkTransmit": true,
+                                                    "OwnerTransfer": 1,
+                                                    "Components": [],
+                                                    "Children": []
+                                                  },
+                                                  {
+                                                    "__guid": "fcc62cc4-6f27-43b9-8d59-e83249b1f5c3",
+                                                    "__version": 2,
+                                                    "Flags": 0,
+                                                    "Name": "GroundTrailAnchor",
+                                                    "Position": "0,0,48",
+                                                    "Rotation": "0,0,0,1",
+                                                    "Scale": "1,1,1",
+                                                    "Tags": "",
+                                                    "Enabled": true,
+                                                    "NetworkMode": 2,
+                                                    "NetworkFlags": 0,
+                                                    "NetworkOrphaned": 0,
+                                                    "NetworkTransmit": true,
+                                                    "OwnerTransfer": 1,
+                                                    "Components": [],
+                                                    "Children": [
+                                                      {
+                                                        "__guid": "533413cf-c042-40c2-bf3d-0b41c639ec06",
+                                                        "__version": 2,
+                                                        "Flags": 0,
+                                                        "Name": "GroundTrail",
+                                                        "Position": "0,0,0",
+                                                        "Rotation": "0,0,0,1",
+                                                        "Scale": "1,1,1",
+                                                        "Tags": "",
+                                                        "Enabled": true,
+                                                        "NetworkMode": 2,
+                                                        "NetworkFlags": 0,
+                                                        "NetworkOrphaned": 0,
+                                                        "NetworkTransmit": true,
+                                                        "OwnerTransfer": 1,
+                                                        "Components": [
+                                                          {
+                                                            "__type": "Sandbox.TrailRenderer",
+                                                            "__guid": "3ec8e9d6-a751-40b9-ae58-2023c1364cf1",
+                                                            "__enabled": true,
+                                                            "Flags": 0,
+                                                            "BlendMode": "Normal",
+                                                            "CastShadows": false,
+                                                            "Color": {
+                                                              "blend": "Linear",
+                                                              "color": [
+                                                                {
+                                                                  "t": 0,
+                                                                  "c": "0,0,0,1"
+                                                                }
+                                                              ],
+                                                              "alpha": [
+                                                                {
+                                                                  "t": 0,
+                                                                  "a": 1
+                                                                },
+                                                                {
+                                                                  "t": 0.68,
+                                                                  "a": 1
+                                                                },
+                                                                {
+                                                                  "t": 1,
+                                                                  "a": 0
+                                                                }
+                                                              ]
+                                                            },
+                                                            "Emitting": false,
+                                                            "Face": "Normal",
+                                                            "LifeTime": 1.4,
+                                                            "MaxPoints": 96,
+                                                            "OnComponentDestroy": null,
+                                                            "OnComponentDisabled": null,
+                                                            "OnComponentEnabled": null,
+                                                            "OnComponentFixedUpdate": null,
+                                                            "OnComponentStart": null,
+                                                            "OnComponentUpdate": null,
+                                                            "Opaque": false,
+                                                            "PointDistance": 0.75,
+                                                            "RenderOptions": {
+                                                              "GameLayer": true,
+                                                              "OverlayLayer": false,
+                                                              "BloomLayer": false,
+                                                              "AfterUILayer": false
+                                                            },
+                                                            "Texturing": {
+                                                              "Texture": null,
+                                                              "Material": null,
+                                                              "WorldSpace": true,
+                                                              "UnitsPerTexture": 10,
+                                                              "Scale": 1,
+                                                              "Offset": 0,
+                                                              "Scroll": 0,
+                                                              "FilterMode": "Anisotropic",
+                                                              "TextureAddressMode": "Wrap",
+                                                              "Clamp": false
+                                                            },
+                                                            "Width": [
+                                                              {
+                                                                "x": 0.5,
+                                                                "y": 6,
+                                                                "in": 0,
+                                                                "out": 0,
+                                                                "mode": "Mirrored"
+                                                              }
+                                                            ],
+                                                            "Wireframe": false
+                                                          }
+                                                        ],
+                                                        "Children": [
+                                                          {
+                                                            "__guid": "90949a9d-d9ac-465b-9a35-21c6209c0038",
+                                                            "__version": 2,
+                                                            "Flags": 0,
+                                                            "Name": "ScrapeSparks",
+                                                            "Position": "0,0,0",
+                                                            "Rotation": "0,0,0,1",
+                                                            "Scale": "1,1,1",
+                                                            "Tags": "particles",
+                                                            "Enabled": true,
+                                                            "NetworkMode": 2,
+                                                            "NetworkFlags": 0,
+                                                            "NetworkOrphaned": 0,
+                                                            "NetworkTransmit": true,
+                                                            "OwnerTransfer": 1,
+                                                            "Components": [
+                                                              {
+                                                                "__type": "Sandbox.ParticleEffect",
+                                                                "__guid": "3dec58c8-31ed-40ea-ab16-320d7d6d1b7a",
+                                                                "__enabled": true,
+                                                                "Flags": 0,
+                                                                "__version": 3,
+                                                                "Alpha": {
+                                                                  "Type": "Curve",
+                                                                  "Evaluation": "Life",
+                                                                  "CurveA": [
+                                                                    {
+                                                                      "x": 0,
+                                                                      "y": 1,
+                                                                      "in": 0,
+                                                                      "out": 0,
+                                                                      "mode": "Linear"
+                                                                    },
+                                                                    {
+                                                                      "x": 0.6,
+                                                                      "y": 1,
+                                                                      "in": 0,
+                                                                      "out": 0,
+                                                                      "mode": "Linear"
+                                                                    },
+                                                                    {
+                                                                      "x": 1,
+                                                                      "y": 0,
+                                                                      "in": 0,
+                                                                      "out": 0,
+                                                                      "mode": "Linear"
+                                                                    }
+                                                                  ],
+                                                                  "CurveB": [
+                                                                    {
+                                                                      "x": 0.5,
+                                                                      "y": 0.5,
+                                                                      "in": 0,
+                                                                      "out": 0,
+                                                                      "mode": "Mirrored"
+                                                                    }
+                                                                  ]
+                                                                },
+                                                                "AngularVelocity": {
+                                                                  "X": 0,
+                                                                  "Y": 0,
+                                                                  "Z": 0
+                                                                },
+                                                                "ApplyAlpha": true,
+                                                                "ApplyColor": true,
+                                                                "ApplyRotation": false,
+                                                                "ApplyShape": true,
+                                                                "Bounce": 1,
+                                                                "Brightness": 3,
+                                                                "Bumpiness": 0,
+                                                                "Collision": false,
+                                                                "CollisionIgnore": null,
+                                                                "CollisionPrefab": null,
+                                                                "CollisionPrefabAlign": false,
+                                                                "CollisionPrefabChance": 1,
+                                                                "CollisionPrefabRotation": 0,
+                                                                "CollisionRadius": 1,
+                                                                "ConstantMovement": {
+                                                                  "X": 0,
+                                                                  "Y": 0,
+                                                                  "Z": 0
+                                                                },
+                                                                "Damping": 0,
+                                                                "DieOnCollisionChance": 0,
+                                                                "FollowerPrefab": null,
+                                                                "FollowerPrefabChance": 1,
+                                                                "FollowerPrefabKill": true,
+                                                                "Force": true,
+                                                                "ForceDirection": "0,0,-165",
+                                                                "ForceScale": 1,
+                                                                "ForceSpace": "World",
+                                                                "Friction": 1,
+                                                                "Gradient": "1,1,1,1",
+                                                                "InitialPitch": 0,
+                                                                "InitialRoll": 0,
+                                                                "InitialScale": 1,
+                                                                "InitialVelocity": {
+                                                                  "X": 0,
+                                                                  "Y": 0,
+                                                                  "Z": 0
+                                                                },
+                                                                "InitialYaw": 0,
+                                                                "Lifetime": {
+                                                                  "Type": "Range",
+                                                                  "Evaluation": "Seed",
+                                                                  "Constants": "0.180000007,0.319999993,0,0"
+                                                                },
+                                                                "LocalSpace": 0,
+                                                                "MaxParticles": 48,
+                                                                "OnComponentDestroy": null,
+                                                                "OnComponentDisabled": null,
+                                                                "OnComponentEnabled": null,
+                                                                "OnComponentFixedUpdate": null,
+                                                                "OnComponentStart": null,
+                                                                "OnComponentUpdate": null,
+                                                                "OnParticleCreated": null,
+                                                                "OnParticleDestroyed": null,
+                                                                "OrbitalForce": {
+                                                                  "X": 0,
+                                                                  "Y": 0,
+                                                                  "Z": 0
+                                                                },
+                                                                "OrbitalPull": 0,
+                                                                "PerParticleTimeScale": 1,
+                                                                "Pitch": 0,
+                                                                "PreWarm": 0,
+                                                                "PushStrength": 0,
+                                                                "Roll": 0,
+                                                                "Scale": {
+                                                                  "Type": "Range",
+                                                                  "Evaluation": "Seed",
+                                                                  "Constants": "0.649999976,1.10000002,0,0"
+                                                                },
+                                                                "SequenceFitToLifetime": false,
+                                                                "SequenceId": 0,
+                                                                "SequenceSpeed": 1,
+                                                                "SequenceTime": 1,
+                                                                "SheetSequence": false,
+                                                                "SnapToFrame": false,
+                                                                "StartDelay": 0,
+                                                                "StartVelocity": {
+                                                                  "Type": "Range",
+                                                                  "Evaluation": "Seed",
+                                                                  "Constants": "60,115,0,0"
+                                                                },
+                                                                "Stretch": 0,
+                                                                "TimeScale": 1,
+                                                                "Timing": "GameTime",
+                                                                "Tint": "1,0.55,0.07,1",
+                                                                "UsePrefabFeature": false,
+                                                                "Yaw": 0
+                                                              },
+                                                              {
+                                                                "__type": "Sandbox.ParticleSpriteRenderer",
+                                                                "__guid": "04f67e8f-1cd4-42f4-9f94-385a5cfb9fa4",
+                                                                "__enabled": true,
+                                                                "Flags": 0,
+                                                                "__version": 2,
+                                                                "Additive": false,
+                                                                "Alignment": "LookAtCamera",
+                                                                "BlurAmount": 0.7,
+                                                                "BlurOpacity": 0.9,
+                                                                "BlurSpacing": 0.5,
+                                                                "CameraFadeFar": 0,
+                                                                "CameraFadeNear": 0,
+                                                                "DepthFeather": 0,
+                                                                "FaceVelocity": true,
+                                                                "FogStrength": 1,
+                                                                "LeadingTrail": true,
+                                                                "Lighting": false,
+                                                                "MotionBlur": true,
+                                                                "NormalTexture": null,
+                                                                "OnComponentDestroy": null,
+                                                                "OnComponentDisabled": null,
+                                                                "OnComponentEnabled": null,
+                                                                "OnComponentFixedUpdate": null,
+                                                                "OnComponentStart": null,
+                                                                "OnComponentUpdate": null,
+                                                                "Opaque": false,
+                                                                "PlaybackSpeed": 1,
+                                                                "Refraction": false,
+                                                                "RefractionStrength": 8,
+                                                                "RenderOptions": {
+                                                                  "GameLayer": true,
+                                                                  "OverlayLayer": false,
+                                                                  "BloomLayer": false,
+                                                                  "AfterUILayer": false
+                                                                },
+                                                                "RotationOffset": 0,
+                                                                "Scale": 2,
+                                                                "Shadows": false,
+                                                                "SortMode": "Unsorted",
+                                                                "Sprite": {
+                                                                  "$compiler": "embed",
+                                                                  "$source": null,
+                                                                  "data": {
+                                                                    "Animations": [
+                                                                      {
+                                                                        "Name": "Default",
+                                                                        "FrameRate": 15,
+                                                                        "Origin": "0.5,0.5",
+                                                                        "LoopMode": "Loop",
+                                                                        "LoopStart": -1,
+                                                                        "LoopEnd": -1,
+                                                                        "Frames": [
+                                                                          {
+                                                                            "Texture": {
+                                                                              "Id": "6cd1993d-65da-4e92-a37e-d0ff4e5f4074",
+                                                                              "Path": "textures/particles/particle_modulate_01.vtex"
+                                                                            },
+                                                                            "BroadcastMessages": []
+                                                                          }
+                                                                        ]
+                                                                      }
+                                                                    ],
+                                                                    "__references": null
+                                                                  },
+                                                                  "compiled": null
+                                                                },
+                                                                "StartingAnimationName": "Default",
+                                                                "StretchFadeIn": 0,
+                                                                "StretchLengthLimits": "0,2000",
+                                                                "StretchTime": 0.1,
+                                                                "TextureFilter": "Bilinear",
+                                                                "VelocityStretch": true
+                                                              },
+                                                              {
+                                                                "__type": "Sandbox.ParticleConeEmitter",
+                                                                "__guid": "92769c4a-6acd-4ad6-9015-3eba16eb0749",
+                                                                "__enabled": false,
+                                                                "Flags": 0,
+                                                                "Burst": 0,
+                                                                "CenterBias": 0,
+                                                                "CenterBiasVelocity": 0,
+                                                                "ConeAngle": 20,
+                                                                "ConeFar": 3,
+                                                                "ConeNear": 1,
+                                                                "Delay": 0,
+                                                                "DestroyOnEnd": false,
+                                                                "Duration": 1,
+                                                                "InVolume": false,
+                                                                "Loop": true,
+                                                                "OnComponentDestroy": null,
+                                                                "OnComponentDisabled": null,
+                                                                "OnComponentEnabled": null,
+                                                                "OnComponentFixedUpdate": null,
+                                                                "OnComponentStart": null,
+                                                                "OnComponentUpdate": null,
+                                                                "OnEdge": false,
+                                                                "Rate": 52,
+                                                                "RateOverDistance": 0,
+                                                                "VelocityMultiplier": 1,
+                                                                "VelocityRandom": 0
+                                                              }
+                                                            ],
+                                                            "Children": []
+                                                          }
+                                                        ]
+                                                      }
+                                                    ]
+                                                  },
+                                                  {
+                                                    "__guid": "4a3646bb-9273-4ecd-b9a4-4535d91f5704",
+                                                    "__version": 2,
+                                                    "Flags": 0,
+                                                    "Name": "MortarPoint",
+                                                    "Position": "-0.300000012,-0.100000001,48.75",
+                                                    "Rotation": "0,0,0,1",
+                                                    "Scale": "1,1,1",
+                                                    "Tags": "",
+                                                    "Enabled": true,
+                                                    "NetworkMode": 2,
+                                                    "NetworkFlags": 0,
+                                                    "NetworkOrphaned": 0,
+                                                    "NetworkTransmit": true,
+                                                    "OwnerTransfer": 1,
+                                                    "Components": [],
+                                                    "Children": []
+                                                  }
+                                                ]
                                               }
                                             ]
                                           }

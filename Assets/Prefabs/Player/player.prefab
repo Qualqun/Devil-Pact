@@ -193,6 +193,7 @@
         "BaseFireRate": 1,
         "DamageMultiplier": 1,
         "Dead": false,
+        "DebugStartWithLaser": false,
         "Experience": 0,
         "FireRateMultiplier": 1,
         "MaxExperience": 100,
@@ -483,7 +484,45 @@
                                     "NetworkTransmit": true,
                                     "OwnerTransfer": 1,
                                     "Components": [],
-                                    "Children": []
+                                    "Children": [
+                                      {
+                                        "__guid": "94ffa506-6641-4e56-b1bb-174317ee5216",
+                                        "__version": 2,
+                                        "Flags": 0,
+                                        "Name": "HeadTop_End",
+                                        "Position": "0,0,0",
+                                        "Rotation": "0,0,0,1",
+                                        "Scale": "1,1,1",
+                                        "Tags": "",
+                                        "Enabled": true,
+                                        "NetworkMode": 2,
+                                        "NetworkFlags": 0,
+                                        "NetworkOrphaned": 0,
+                                        "NetworkTransmit": true,
+                                        "OwnerTransfer": 1,
+                                        "Components": [],
+                                        "Children": [
+                                          {
+                                            "__guid": "72aadf62-c3c1-4c5e-84ad-d30640b7cb66",
+                                            "__version": 2,
+                                            "Flags": 0,
+                                            "Name": "HeadTop_End_end",
+                                            "Position": "0,0,0",
+                                            "Rotation": "0,0,0,1",
+                                            "Scale": "1,1,1",
+                                            "Tags": "",
+                                            "Enabled": true,
+                                            "NetworkMode": 2,
+                                            "NetworkFlags": 0,
+                                            "NetworkOrphaned": 0,
+                                            "NetworkTransmit": true,
+                                            "OwnerTransfer": 1,
+                                            "Components": [],
+                                            "Children": []
+                                          }
+                                        ]
+                                      }
+                                    ]
                                   }
                                 ]
                               },
@@ -605,7 +644,45 @@
                                                         "NetworkTransmit": true,
                                                         "OwnerTransfer": 1,
                                                         "Components": [],
-                                                        "Children": []
+                                                        "Children": [
+                                                          {
+                                                            "__guid": "1898bbc4-5354-482d-ae09-501721464e94",
+                                                            "__version": 2,
+                                                            "Flags": 0,
+                                                            "Name": "LeftHandIndex4",
+                                                            "Position": "0,0,0",
+                                                            "Rotation": "0,0,0,1",
+                                                            "Scale": "1,1,1",
+                                                            "Tags": "",
+                                                            "Enabled": true,
+                                                            "NetworkMode": 2,
+                                                            "NetworkFlags": 0,
+                                                            "NetworkOrphaned": 0,
+                                                            "NetworkTransmit": true,
+                                                            "OwnerTransfer": 1,
+                                                            "Components": [],
+                                                            "Children": [
+                                                              {
+                                                                "__guid": "41c15081-abd7-4202-b3c9-6e74ef5c33bb",
+                                                                "__version": 2,
+                                                                "Flags": 0,
+                                                                "Name": "LeftHandIndex4_end",
+                                                                "Position": "0,0,0",
+                                                                "Rotation": "0,0,0,1",
+                                                                "Scale": "1,1,1",
+                                                                "Tags": "",
+                                                                "Enabled": true,
+                                                                "NetworkMode": 2,
+                                                                "NetworkFlags": 0,
+                                                                "NetworkOrphaned": 0,
+                                                                "NetworkTransmit": true,
+                                                                "OwnerTransfer": 1,
+                                                                "Components": [],
+                                                                "Children": []
+                                                              }
+                                                            ]
+                                                          }
+                                                        ]
                                                       }
                                                     ]
                                                   }
@@ -737,7 +814,45 @@
                                                         "NetworkTransmit": true,
                                                         "OwnerTransfer": 1,
                                                         "Components": [],
-                                                        "Children": []
+                                                        "Children": [
+                                                          {
+                                                            "__guid": "136b6af0-f374-4667-89c0-428d19ca7845",
+                                                            "__version": 2,
+                                                            "Flags": 0,
+                                                            "Name": "RightHandIndex4",
+                                                            "Position": "0,0,0",
+                                                            "Rotation": "0,0,0,1",
+                                                            "Scale": "1,1,1",
+                                                            "Tags": "",
+                                                            "Enabled": true,
+                                                            "NetworkMode": 2,
+                                                            "NetworkFlags": 0,
+                                                            "NetworkOrphaned": 0,
+                                                            "NetworkTransmit": true,
+                                                            "OwnerTransfer": 1,
+                                                            "Components": [],
+                                                            "Children": [
+                                                              {
+                                                                "__guid": "faae19b4-4329-4c47-bd0b-d281aeba1e19",
+                                                                "__version": 2,
+                                                                "Flags": 0,
+                                                                "Name": "RightHandIndex4_end",
+                                                                "Position": "0,0,0",
+                                                                "Rotation": "0,0,0,1",
+                                                                "Scale": "1,1,1",
+                                                                "Tags": "",
+                                                                "Enabled": true,
+                                                                "NetworkMode": 2,
+                                                                "NetworkFlags": 0,
+                                                                "NetworkOrphaned": 0,
+                                                                "NetworkTransmit": true,
+                                                                "OwnerTransfer": 1,
+                                                                "Components": [],
+                                                                "Children": []
+                                                              }
+                                                            ]
+                                                          }
+                                                        ]
                                                       }
                                                     ]
                                                   }
@@ -853,6 +968,43 @@
                                                     "OwnerTransfer": 1,
                                                     "Components": [],
                                                     "Children": []
+                                                  },
+                                                  {
+                                                    "__guid": "fccfd53e-e27c-4e9b-9ee4-4d6c8c590272",
+                                                    "__version": 2,
+                                                    "Flags": 0,
+                                                    "Name": "3rdArmPart4_004",
+                                                    "Position": "0,0,0",
+                                                    "Rotation": "0,0,0,1",
+                                                    "Scale": "1,1,1",
+                                                    "Tags": "",
+                                                    "Enabled": true,
+                                                    "NetworkMode": 2,
+                                                    "NetworkFlags": 0,
+                                                    "NetworkOrphaned": 0,
+                                                    "NetworkTransmit": true,
+                                                    "OwnerTransfer": 1,
+                                                    "Components": [],
+                                                    "Children": [
+                                                      {
+                                                        "__guid": "8ae5111d-7676-4c01-b747-a8ef9cd07dd1",
+                                                        "__version": 2,
+                                                        "Flags": 0,
+                                                        "Name": "3rdArmPart4_004_end",
+                                                        "Position": "0,0,0",
+                                                        "Rotation": "0,0,0,1",
+                                                        "Scale": "1,1,1",
+                                                        "Tags": "",
+                                                        "Enabled": true,
+                                                        "NetworkMode": 2,
+                                                        "NetworkFlags": 0,
+                                                        "NetworkOrphaned": 0,
+                                                        "NetworkTransmit": true,
+                                                        "OwnerTransfer": 1,
+                                                        "Components": [],
+                                                        "Children": []
+                                                      }
+                                                    ]
                                                   }
                                                 ]
                                               }
@@ -982,7 +1134,26 @@
                                                         "NetworkTransmit": true,
                                                         "OwnerTransfer": 1,
                                                         "Components": [],
-                                                        "Children": []
+                                                        "Children": [
+                                                          {
+                                                            "__guid": "a6e8e246-f1bb-4e4c-9a46-5c922392c449",
+                                                            "__version": 2,
+                                                            "Flags": 0,
+                                                            "Name": "Ammo7_end",
+                                                            "Position": "0,0,0",
+                                                            "Rotation": "0,0,0,1",
+                                                            "Scale": "1,1,1",
+                                                            "Tags": "",
+                                                            "Enabled": true,
+                                                            "NetworkMode": 2,
+                                                            "NetworkFlags": 0,
+                                                            "NetworkOrphaned": 0,
+                                                            "NetworkTransmit": true,
+                                                            "OwnerTransfer": 1,
+                                                            "Components": [],
+                                                            "Children": []
+                                                          }
+                                                        ]
                                                       }
                                                     ]
                                                   }
@@ -1012,7 +1183,26 @@
                                 "NetworkTransmit": true,
                                 "OwnerTransfer": 1,
                                 "Components": [],
-                                "Children": []
+                                "Children": [
+                                  {
+                                    "__guid": "35c48653-e0d2-4ed1-b3cf-89ad33d20571",
+                                    "__version": 2,
+                                    "Flags": 0,
+                                    "Name": "Ctrl_Ammo_end",
+                                    "Position": "0,0,0",
+                                    "Rotation": "0,0,0,1",
+                                    "Scale": "1,1,1",
+                                    "Tags": "",
+                                    "Enabled": true,
+                                    "NetworkMode": 2,
+                                    "NetworkFlags": 0,
+                                    "NetworkOrphaned": 0,
+                                    "NetworkTransmit": true,
+                                    "OwnerTransfer": 1,
+                                    "Components": [],
+                                    "Children": []
+                                  }
+                                ]
                               },
                               {
                                 "__guid": "5adfc8d2-f8cc-4dcc-91d5-921e526d6428",
@@ -1319,7 +1509,26 @@
                                                                                                     "NetworkTransmit": true,
                                                                                                     "OwnerTransfer": 1,
                                                                                                     "Components": [],
-                                                                                                    "Children": []
+                                                                                                    "Children": [
+                                                                                                      {
+                                                                                                        "__guid": "8f3b0acf-01ff-42f7-8705-49dd4f72df4a",
+                                                                                                        "__version": 2,
+                                                                                                        "Flags": 0,
+                                                                                                        "Name": "BigAmmo17_end",
+                                                                                                        "Position": "0,0,0",
+                                                                                                        "Rotation": "0,0,0,1",
+                                                                                                        "Scale": "1,1,1",
+                                                                                                        "Tags": "",
+                                                                                                        "Enabled": true,
+                                                                                                        "NetworkMode": 2,
+                                                                                                        "NetworkFlags": 0,
+                                                                                                        "NetworkOrphaned": 0,
+                                                                                                        "NetworkTransmit": true,
+                                                                                                        "OwnerTransfer": 1,
+                                                                                                        "Components": [],
+                                                                                                        "Children": []
+                                                                                                      }
+                                                                                                    ]
                                                                                                   }
                                                                                                 ]
                                                                                               }
@@ -1428,7 +1637,45 @@
                                 "NetworkTransmit": true,
                                 "OwnerTransfer": 1,
                                 "Components": [],
-                                "Children": []
+                                "Children": [
+                                  {
+                                    "__guid": "dfeeecb7-4db3-4209-a92d-a96af1c41bc1",
+                                    "__version": 2,
+                                    "Flags": 0,
+                                    "Name": "LeftToe_End",
+                                    "Position": "0,0,0",
+                                    "Rotation": "0,0,0,1",
+                                    "Scale": "1,1,1",
+                                    "Tags": "",
+                                    "Enabled": true,
+                                    "NetworkMode": 2,
+                                    "NetworkFlags": 0,
+                                    "NetworkOrphaned": 0,
+                                    "NetworkTransmit": true,
+                                    "OwnerTransfer": 1,
+                                    "Components": [],
+                                    "Children": [
+                                      {
+                                        "__guid": "26074235-c4c5-4535-a74a-1a25d69bde7f",
+                                        "__version": 2,
+                                        "Flags": 0,
+                                        "Name": "LeftToe_End_end",
+                                        "Position": "0,0,0",
+                                        "Rotation": "0,0,0,1",
+                                        "Scale": "1,1,1",
+                                        "Tags": "",
+                                        "Enabled": true,
+                                        "NetworkMode": 2,
+                                        "NetworkFlags": 0,
+                                        "NetworkOrphaned": 0,
+                                        "NetworkTransmit": true,
+                                        "OwnerTransfer": 1,
+                                        "Components": [],
+                                        "Children": []
+                                      }
+                                    ]
+                                  }
+                                ]
                               }
                             ]
                           }
@@ -1503,13 +1750,496 @@
                                 "NetworkTransmit": true,
                                 "OwnerTransfer": 1,
                                 "Components": [],
-                                "Children": []
+                                "Children": [
+                                  {
+                                    "__guid": "2d45aa37-b29c-492e-b29f-dc1f7320d160",
+                                    "__version": 2,
+                                    "Flags": 0,
+                                    "Name": "RightToe_End",
+                                    "Position": "0,0,0",
+                                    "Rotation": "0,0,0,1",
+                                    "Scale": "1,1,1",
+                                    "Tags": "",
+                                    "Enabled": true,
+                                    "NetworkMode": 2,
+                                    "NetworkFlags": 0,
+                                    "NetworkOrphaned": 0,
+                                    "NetworkTransmit": true,
+                                    "OwnerTransfer": 1,
+                                    "Components": [],
+                                    "Children": [
+                                      {
+                                        "__guid": "c37969d3-8d5c-43ae-a908-8b70b33bfd1a",
+                                        "__version": 2,
+                                        "Flags": 0,
+                                        "Name": "RightToe_End_end",
+                                        "Position": "0,0,0",
+                                        "Rotation": "0,0,0,1",
+                                        "Scale": "1,1,1",
+                                        "Tags": "",
+                                        "Enabled": true,
+                                        "NetworkMode": 2,
+                                        "NetworkFlags": 0,
+                                        "NetworkOrphaned": 0,
+                                        "NetworkTransmit": true,
+                                        "OwnerTransfer": 1,
+                                        "Components": [],
+                                        "Children": []
+                                      }
+                                    ]
+                                  }
+                                ]
                               }
                             ]
                           }
                         ]
                       }
                     ]
+                  }
+                ]
+              },
+              {
+                "__guid": "d96d2724-3a15-467f-8bc5-2c461dcb2fff",
+                "__version": 2,
+                "Flags": 0,
+                "Name": "3rdArmPart1_001",
+                "Position": "0,0,0",
+                "Rotation": "0,0,0,1",
+                "Scale": "1,1,1",
+                "Tags": "",
+                "Enabled": true,
+                "NetworkMode": 2,
+                "NetworkFlags": 0,
+                "NetworkOrphaned": 0,
+                "NetworkTransmit": true,
+                "OwnerTransfer": 1,
+                "Components": [],
+                "Children": [
+                  {
+                    "__guid": "89f99d70-e123-4ea1-950e-dd79e327b237",
+                    "__version": 2,
+                    "Flags": 0,
+                    "Name": "3rdArmPart1_001_end",
+                    "Position": "0,0,0",
+                    "Rotation": "0,0,0,1",
+                    "Scale": "1,1,1",
+                    "Tags": "",
+                    "Enabled": true,
+                    "NetworkMode": 2,
+                    "NetworkFlags": 0,
+                    "NetworkOrphaned": 0,
+                    "NetworkTransmit": true,
+                    "OwnerTransfer": 1,
+                    "Components": [],
+                    "Children": []
+                  }
+                ]
+              },
+              {
+                "__guid": "a9a43805-b478-430d-b5de-cf10468d6e12",
+                "__version": 2,
+                "Flags": 0,
+                "Name": "3rdArmPart4_001",
+                "Position": "0,0,0",
+                "Rotation": "0,0,0,1",
+                "Scale": "1,1,1",
+                "Tags": "",
+                "Enabled": true,
+                "NetworkMode": 2,
+                "NetworkFlags": 0,
+                "NetworkOrphaned": 0,
+                "NetworkTransmit": true,
+                "OwnerTransfer": 1,
+                "Components": [],
+                "Children": [
+                  {
+                    "__guid": "96f6055c-4f73-40df-9c93-99a93aaf634a",
+                    "__version": 2,
+                    "Flags": 0,
+                    "Name": "3rdArmPart4_003",
+                    "Position": "0,0,0",
+                    "Rotation": "0,0,0,1",
+                    "Scale": "1,1,1",
+                    "Tags": "",
+                    "Enabled": true,
+                    "NetworkMode": 2,
+                    "NetworkFlags": 0,
+                    "NetworkOrphaned": 0,
+                    "NetworkTransmit": true,
+                    "OwnerTransfer": 1,
+                    "Components": [],
+                    "Children": [
+                      {
+                        "__guid": "4cdbc23f-f8c3-4f91-af80-91fb9509a82c",
+                        "__version": 2,
+                        "Flags": 0,
+                        "Name": "3rdArmPart4_003_end",
+                        "Position": "0,0,0",
+                        "Rotation": "0,0,0,1",
+                        "Scale": "1,1,1",
+                        "Tags": "",
+                        "Enabled": true,
+                        "NetworkMode": 2,
+                        "NetworkFlags": 0,
+                        "NetworkOrphaned": 0,
+                        "NetworkTransmit": true,
+                        "OwnerTransfer": 1,
+                        "Components": [],
+                        "Children": []
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "__guid": "2f8bf106-02cd-4666-9522-5ee3626851b4",
+                "__version": 2,
+                "Flags": 0,
+                "Name": "BigAmmo8_001",
+                "Position": "0,0,0",
+                "Rotation": "0,0,0,1",
+                "Scale": "1,1,1",
+                "Tags": "",
+                "Enabled": true,
+                "NetworkMode": 2,
+                "NetworkFlags": 0,
+                "NetworkOrphaned": 0,
+                "NetworkTransmit": true,
+                "OwnerTransfer": 1,
+                "Components": [],
+                "Children": [
+                  {
+                    "__guid": "08a6eaa3-bb11-4e5d-b34b-4eb4d85b19b6",
+                    "__version": 2,
+                    "Flags": 0,
+                    "Name": "BigAmmo8_001_end",
+                    "Position": "0,0,0",
+                    "Rotation": "0,0,0,1",
+                    "Scale": "1,1,1",
+                    "Tags": "",
+                    "Enabled": true,
+                    "NetworkMode": 2,
+                    "NetworkFlags": 0,
+                    "NetworkOrphaned": 0,
+                    "NetworkTransmit": true,
+                    "OwnerTransfer": 1,
+                    "Components": [],
+                    "Children": []
+                  }
+                ]
+              },
+              {
+                "__guid": "d3e8f6db-7d8b-446e-bc6d-256a30638d8f",
+                "__version": 2,
+                "Flags": 0,
+                "Name": "3rdArmPart4_002",
+                "Position": "0,0,0",
+                "Rotation": "0,0,0,1",
+                "Scale": "1,1,1",
+                "Tags": "",
+                "Enabled": true,
+                "NetworkMode": 2,
+                "NetworkFlags": 0,
+                "NetworkOrphaned": 0,
+                "NetworkTransmit": true,
+                "OwnerTransfer": 1,
+                "Components": [],
+                "Children": [
+                  {
+                    "__guid": "40b8cc15-16cb-41c3-8bbb-1da1a593d7f6",
+                    "__version": 2,
+                    "Flags": 0,
+                    "Name": "3rdArmPart3_001",
+                    "Position": "0,0,0",
+                    "Rotation": "0,0,0,1",
+                    "Scale": "1,1,1",
+                    "Tags": "",
+                    "Enabled": true,
+                    "NetworkMode": 2,
+                    "NetworkFlags": 0,
+                    "NetworkOrphaned": 0,
+                    "NetworkTransmit": true,
+                    "OwnerTransfer": 1,
+                    "Components": [],
+                    "Children": [
+                      {
+                        "__guid": "93fcec3c-c720-428d-8f20-99b783a260c6",
+                        "__version": 2,
+                        "Flags": 0,
+                        "Name": "3rdArmPart3_001_end",
+                        "Position": "0,0,0",
+                        "Rotation": "0,0,0,1",
+                        "Scale": "1,1,1",
+                        "Tags": "",
+                        "Enabled": true,
+                        "NetworkMode": 2,
+                        "NetworkFlags": 0,
+                        "NetworkOrphaned": 0,
+                        "NetworkTransmit": true,
+                        "OwnerTransfer": 1,
+                        "Components": [],
+                        "Children": []
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "__guid": "a302acbb-de7a-4ef8-b0ad-a50772fa2874",
+                "__version": 2,
+                "Flags": 0,
+                "Name": "Bone_010",
+                "Position": "0,0,0",
+                "Rotation": "0,0,0,1",
+                "Scale": "1,1,1",
+                "Tags": "",
+                "Enabled": true,
+                "NetworkMode": 2,
+                "NetworkFlags": 0,
+                "NetworkOrphaned": 0,
+                "NetworkTransmit": true,
+                "OwnerTransfer": 1,
+                "Components": [],
+                "Children": [
+                  {
+                    "__guid": "f6342d77-5247-4c46-80f0-5e5825949246",
+                    "__version": 2,
+                    "Flags": 0,
+                    "Name": "Bone_010_end",
+                    "Position": "0,0,0",
+                    "Rotation": "0,0,0,1",
+                    "Scale": "1,1,1",
+                    "Tags": "",
+                    "Enabled": true,
+                    "NetworkMode": 2,
+                    "NetworkFlags": 0,
+                    "NetworkOrphaned": 0,
+                    "NetworkTransmit": true,
+                    "OwnerTransfer": 1,
+                    "Components": [],
+                    "Children": []
+                  }
+                ]
+              },
+              {
+                "__guid": "33f7cba3-95c4-436f-a387-9b28c3adbd20",
+                "__version": 2,
+                "Flags": 0,
+                "Name": "Bone_009",
+                "Position": "0,0,0",
+                "Rotation": "0,0,0,1",
+                "Scale": "1,1,1",
+                "Tags": "",
+                "Enabled": true,
+                "NetworkMode": 2,
+                "NetworkFlags": 0,
+                "NetworkOrphaned": 0,
+                "NetworkTransmit": true,
+                "OwnerTransfer": 1,
+                "Components": [],
+                "Children": [
+                  {
+                    "__guid": "14abe1ee-952c-4a73-8e82-44b7aaa6bc7f",
+                    "__version": 2,
+                    "Flags": 0,
+                    "Name": "Bone_009_end",
+                    "Position": "0,0,0",
+                    "Rotation": "0,0,0,1",
+                    "Scale": "1,1,1",
+                    "Tags": "",
+                    "Enabled": true,
+                    "NetworkMode": 2,
+                    "NetworkFlags": 0,
+                    "NetworkOrphaned": 0,
+                    "NetworkTransmit": true,
+                    "OwnerTransfer": 1,
+                    "Components": [],
+                    "Children": []
+                  }
+                ]
+              },
+              {
+                "__guid": "7de13e6f-42ce-4c5d-8fbe-6763774f89fc",
+                "__version": 2,
+                "Flags": 0,
+                "Name": "Bone_011",
+                "Position": "0,0,0",
+                "Rotation": "0,0,0,1",
+                "Scale": "1,1,1",
+                "Tags": "",
+                "Enabled": true,
+                "NetworkMode": 2,
+                "NetworkFlags": 0,
+                "NetworkOrphaned": 0,
+                "NetworkTransmit": true,
+                "OwnerTransfer": 1,
+                "Components": [],
+                "Children": [
+                  {
+                    "__guid": "0b066c1a-91d2-4c01-815e-3ca153db54b2",
+                    "__version": 2,
+                    "Flags": 0,
+                    "Name": "Bone_011_end",
+                    "Position": "0,0,0",
+                    "Rotation": "0,0,0,1",
+                    "Scale": "1,1,1",
+                    "Tags": "",
+                    "Enabled": true,
+                    "NetworkMode": 2,
+                    "NetworkFlags": 0,
+                    "NetworkOrphaned": 0,
+                    "NetworkTransmit": true,
+                    "OwnerTransfer": 1,
+                    "Components": [],
+                    "Children": []
+                  }
+                ]
+              },
+              {
+                "__guid": "ddd05ca3-dcea-4da3-abc3-ce0d6f9f6bb2",
+                "__version": 2,
+                "Flags": 0,
+                "Name": "BigAmmo4_001",
+                "Position": "0,0,0",
+                "Rotation": "0,0,0,1",
+                "Scale": "1,1,1",
+                "Tags": "",
+                "Enabled": true,
+                "NetworkMode": 2,
+                "NetworkFlags": 0,
+                "NetworkOrphaned": 0,
+                "NetworkTransmit": true,
+                "OwnerTransfer": 1,
+                "Components": [],
+                "Children": [
+                  {
+                    "__guid": "34f2d8f0-8589-4dc9-b24d-523d39c7e54b",
+                    "__version": 2,
+                    "Flags": 0,
+                    "Name": "BigAmmo4_001_end",
+                    "Position": "0,0,0",
+                    "Rotation": "0,0,0,1",
+                    "Scale": "1,1,1",
+                    "Tags": "",
+                    "Enabled": true,
+                    "NetworkMode": 2,
+                    "NetworkFlags": 0,
+                    "NetworkOrphaned": 0,
+                    "NetworkTransmit": true,
+                    "OwnerTransfer": 1,
+                    "Components": [],
+                    "Children": []
+                  }
+                ]
+              },
+              {
+                "__guid": "5e62c19c-805f-4447-844f-60bbcf0a7e38",
+                "__version": 2,
+                "Flags": 0,
+                "Name": "BigAmmo6_001",
+                "Position": "0,0,0",
+                "Rotation": "0,0,0,1",
+                "Scale": "1,1,1",
+                "Tags": "",
+                "Enabled": true,
+                "NetworkMode": 2,
+                "NetworkFlags": 0,
+                "NetworkOrphaned": 0,
+                "NetworkTransmit": true,
+                "OwnerTransfer": 1,
+                "Components": [],
+                "Children": [
+                  {
+                    "__guid": "5dd42a3c-c61a-40d4-b495-6174901640bb",
+                    "__version": 2,
+                    "Flags": 0,
+                    "Name": "BigAmmo6_001_end",
+                    "Position": "0,0,0",
+                    "Rotation": "0,0,0,1",
+                    "Scale": "1,1,1",
+                    "Tags": "",
+                    "Enabled": true,
+                    "NetworkMode": 2,
+                    "NetworkFlags": 0,
+                    "NetworkOrphaned": 0,
+                    "NetworkTransmit": true,
+                    "OwnerTransfer": 1,
+                    "Components": [],
+                    "Children": []
+                  }
+                ]
+              },
+              {
+                "__guid": "b37f062c-e3bb-4dea-a951-f28022dc97e2",
+                "__version": 2,
+                "Flags": 0,
+                "Name": "BigAmmo6_002",
+                "Position": "0,0,0",
+                "Rotation": "0,0,0,1",
+                "Scale": "1,1,1",
+                "Tags": "",
+                "Enabled": true,
+                "NetworkMode": 2,
+                "NetworkFlags": 0,
+                "NetworkOrphaned": 0,
+                "NetworkTransmit": true,
+                "OwnerTransfer": 1,
+                "Components": [],
+                "Children": [
+                  {
+                    "__guid": "6aea1220-6d1c-46b3-bebb-d607598b7359",
+                    "__version": 2,
+                    "Flags": 0,
+                    "Name": "BigAmmo6_002_end",
+                    "Position": "0,0,0",
+                    "Rotation": "0,0,0,1",
+                    "Scale": "1,1,1",
+                    "Tags": "",
+                    "Enabled": true,
+                    "NetworkMode": 2,
+                    "NetworkFlags": 0,
+                    "NetworkOrphaned": 0,
+                    "NetworkTransmit": true,
+                    "OwnerTransfer": 1,
+                    "Components": [],
+                    "Children": []
+                  }
+                ]
+              },
+              {
+                "__guid": "86fdf13a-433d-4152-a792-1311c0064df5",
+                "__version": 2,
+                "Flags": 0,
+                "Name": "BigAmmo5_001",
+                "Position": "0,0,0",
+                "Rotation": "0,0,0,1",
+                "Scale": "1,1,1",
+                "Tags": "",
+                "Enabled": true,
+                "NetworkMode": 2,
+                "NetworkFlags": 0,
+                "NetworkOrphaned": 0,
+                "NetworkTransmit": true,
+                "OwnerTransfer": 1,
+                "Components": [],
+                "Children": [
+                  {
+                    "__guid": "a2c22f09-a87a-45fb-8a6c-7442feebfa47",
+                    "__version": 2,
+                    "Flags": 0,
+                    "Name": "BigAmmo5_001_end",
+                    "Position": "0,0,0",
+                    "Rotation": "0,0,0,1",
+                    "Scale": "1,1,1",
+                    "Tags": "",
+                    "Enabled": true,
+                    "NetworkMode": 2,
+                    "NetworkFlags": 0,
+                    "NetworkOrphaned": 0,
+                    "NetworkTransmit": true,
+                    "OwnerTransfer": 1,
+                    "Components": [],
+                    "Children": []
                   }
                 ]
               }
@@ -1557,6 +2287,7 @@
                 "Flags": 0,
                 "BackgroundColor": "0.33333,0.46275,0.52157,1",
                 "ClearFlags": "All",
+                "DisableAntiAliasing": false,
                 "EnablePostProcessing": true,
                 "FieldOfView": 60,
                 "FovAxis": "Horizontal",
@@ -1731,6 +2462,10 @@
         "AgentRadius": 16,
         "AgentStepSize": 18,
         "AgentMaxSlope": 40,
+        "GenerateLinks": false,
+        "AgentMaxDrop": 192,
+        "AgentMaxJumpDistance": 250,
+        "AgentMaxJumpHeight": 80,
         "ExcludedBodies": "",
         "IncludedBodies": "",
         "DeferGeneration": false,

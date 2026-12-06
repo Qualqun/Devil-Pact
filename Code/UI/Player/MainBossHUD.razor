@@ -1,0 +1,77 @@
+@using Sandbox.UI
+@using System
+@using System.Globalization
+@inherits Panel
+@namespace Sandbox
+
+<root>
+	@if (health.RemainingSegments > 0)
+	{
+		var backdrop = health.NextSegmentColor?.Hex ?? health.EmptyBackgroundColor.Hex;
+
+		<div class="boss-health-track" style="background-color: @backdrop;">
+			<div class="boss-health-buffer" style="width: @(Percent(bufferFill))%;"></div>
+			<div class="boss-health-fill" style="width: @(Percent(health.SegmentFill))%; background-color: @health.SegmentColor.Hex;"></div>
+		</div>
+		<div class="boss-health-frame"></div>
+	}
+</root>
+
+@code
+{
+	public MainBossPresentation Boss { get; set; }
+
+	const float HitDelay = 0.25f;
+	const float MaximumDelay = 0.75f;
+	const float SegmentsPerSecond = 1f;
+
+	BossHealth health;
+	float bufferFill;
+	float drainAt;
+	float latestDrainAt;
+
+	static string Percent(float fill) => (fill * 100f).ToString("0.###", CultureInfo.InvariantCulture);
+
+	public override void Tick()
+	{
+		base.Tick();
+
+		var current = Boss.IsValid() ? Boss.Health : default;
+		UpdateBuffer(current, Time.Now, Time.Delta);
+		health = current;
+	}
+
+	void UpdateBuffer(BossHealth current, float now, float delta)
+	{
+		float fill = current.SegmentFill;
+
+		if (current.RemainingSegments == 0 || current.Maximum != health.Maximum
+			|| current.SegmentCount != health.SegmentCount || current.Current > health.Current)
+		{
+			bufferFill = fill;
+			return;
+		}
+
+		if (current.Current < health.Current)
+		{
+			if (bufferFill <= health.SegmentFill)
+			{
+				latestDrainAt = now + MaximumDelay;
+				drainAt = now + HitDelay;
+			}
+			else if (now < drainAt)
+			{
+				drainAt = MathF.Min(now + HitDelay, latestDrainAt);
+			}
+
+			// A newly exposed segment was full before this hit.
+			if (current.RemainingSegments < health.RemainingSegments)
+				bufferFill = 1f;
+		}
+
+		if (now >= drainAt && bufferFill > fill)
+			bufferFill = MathF.Max(fill, bufferFill - SegmentsPerSecond * delta);
+	}
+
+	protected override int BuildHash() => HashCode.Combine(health, bufferFill);
+}

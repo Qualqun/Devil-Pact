@@ -86,7 +86,6 @@
           "OnComponentFixedUpdate": null,
           "OnComponentStart": null,
           "OnComponentUpdate": null,
-          "pistolEnemyBullet": null,
           "playerBullet": {
             "item": {
               "_type": "gameobject",
@@ -225,6 +224,13 @@
               "__enabled": true,
               "Flags": 0,
               "baseNbEnemy": 5,
+              "bossPrefabs": [
+                {
+                  "_type": "gameobject",
+                  "prefab": "prefabs/enemies/mainboss.prefab"
+                }
+              ],
+              "bossSpawnRound": 5,
               "enemiesPrefabs": [
                 {
                   "_type": "gameobject",
@@ -15183,6 +15189,7 @@
               "Flags": 0,
               "BodyGroups": 18446744073709551615,
               "CreateAttachments": false,
+              "LightmapOffset": null,
               "LodOverride": null,
               "MaterialGroup": null,
               "MaterialOverride": null,
@@ -26953,6 +26960,10 @@
       "AgentRadius": 16,
       "AgentStepSize": 18,
       "AgentMaxSlope": 40,
+      "GenerateLinks": false,
+      "AgentMaxDrop": 192,
+      "AgentMaxJumpDistance": 250,
+      "AgentMaxJumpHeight": 80,
       "ExcludedBodies": "door",
       "IncludedBodies": "",
       "DeferGeneration": false,

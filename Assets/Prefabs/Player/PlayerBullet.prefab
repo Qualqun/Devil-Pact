@@ -22,7 +22,7 @@
         "Flags": 0,
         "hitFX": {
           "_type": "gameobject",
-          "prefab": "art/fx/prefab/gunhit.prefab"
+          "prefab": "art/fx/ai/hit_subtle.prefab"
         },
         "noCollideTag": "player,ground,bullet",
         "OnComponentDestroy": null,
@@ -69,6 +69,10 @@
         "AgentRadius": 16,
         "AgentStepSize": 18,
         "AgentMaxSlope": 40,
+        "GenerateLinks": false,
+        "AgentMaxDrop": 192,
+        "AgentMaxJumpDistance": 250,
+        "AgentMaxJumpHeight": 80,
         "ExcludedBodies": "",
         "IncludedBodies": "",
         "DeferGeneration": false,

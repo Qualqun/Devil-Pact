@@ -1,5 +1,4 @@
 using Sandbox;
-using System;
 
 public sealed class PlayerPresentation : Component
 {
@@ -20,13 +19,7 @@ public sealed class PlayerPresentation : Component
 	#endregion
 
 	bool dashAnim = false;
-
-	// The upper body stays in the shooting pose between shots of a burst, and only leaves it after a short pause.
-	// A one frame pulse made the graph flip in and out of the shooting state on every shot.
-	const float ShootPoseMinHold = 0.3f;
-	TimeSince sinceShot = float.MaxValue;
-
-	float ShootPoseHold => MathF.Max( ShootPoseMinHold, 1.2f / MathF.Max( speedShoot, 0.01f ) );
+	bool shotFired;
 
 	// AnimGraph 2 version of the player's animations; the legacy .vanmgrph on the prefab stays as a fallback
 	const string AnimGraphPath = "animgraphs/player/player.ag";
@@ -65,8 +58,6 @@ public sealed class PlayerPresentation : Component
 	}
 	void AnimationUpdate()
 	{
-		bool shooting = sinceShot < ShootPoseHold;
-
 		// Parameters can only be written while the AG2 instance runs, which isn't the case if the graph was swapped out
 		if ( animGraph != null && model.Animation.Graph == animGraph )
 		{
@@ -74,7 +65,7 @@ public sealed class PlayerPresentation : Component
 			parameters.Set( "move_x", move.x, false );
 			parameters.Set( "move_y", move.y, false );
 			parameters.Set( "ShootSpeed", speedShoot, false );
-			parameters.Set( "Shoot", shooting, false );
+			parameters.Set( "Shoot", shotFired, false );
 			parameters.Set( "Dash", dashAnim, false );
 		}
 		else
@@ -82,16 +73,17 @@ public sealed class PlayerPresentation : Component
 			model.Set( "move_x", move.x );
 			model.Set( "move_y", move.y );
 			model.Set( "ShootSpeed", speedShoot );
-			model.Set( "Shoot", shooting );
+			model.Set( "Shoot", shotFired );
 			model.Set( "Dash", dashAnim );
 		}
 
 		dashAnim = false;
+		shotFired = false;
 	}
 
 
 	[Rpc.Broadcast]
-	public void Shoot(GameObject gunPoint)
+	public void Shoot( GameObject gunPoint, bool playShootAnimation = true )
 	{
 		GameObject muzleFlash = muzzleFlash.Clone();
 
@@ -99,7 +91,8 @@ public sealed class PlayerPresentation : Component
 		muzleFlash.LocalRotation = gunPoint.WorldRotation;
 
 		GameObject.PlaySound( shootSound );
-		sinceShot = 0f;
+
+		shotFired |= playShootAnimation;
 	}
 
 	[Rpc.Broadcast]

@@ -5,4 +5,16 @@
 	m_flGlobalScale = 0.004
 	m_rootBoneName = ""
 	m_previewModel = ""
+	m_boneMaskSetDefinitions =
+	[
+		{
+			m_ID = "UpperBody"
+			m_primaryWeightList =
+			{
+				m_boneIDs = [ "Hips", "Spine", "LeftUpLeg", "RightUpLeg", "LeftUpLeg_001", "RightUpLeg_001" ]
+				m_weights = [ 0, 1, 0, 0, 0, 0 ]
+				m_defaultFloatChannelWeight = 0
+			}
+		},
+	]
 }

@@ -7,20 +7,28 @@ public sealed class MainBoss : BaseEnemyBehaviour
 	enum Pattern { Burst, ThrowArm, Mortar }
 	enum Phase { Chase, Burst, ThrowArm, ArmFlight, AimCharge, Charge, RecoverArm, Mortar }
 
+	[Property, Group( "Base stats" ), MinMax( 3, int.MaxValue )] public int HealthSegments { get; set; } = 5;
+	[Property, Group( "Base stats" )] public Color FullColor { get; set; } = Color.FromBytes( 105, 255, 145 );
+	[Property, Group( "Base stats" )] public Color MiddleColor { get; set; } = Color.FromBytes( 255, 224, 105 );
+	[Property, Group( "Base stats" )] public Color LastColor { get; set; } = Color.FromBytes( 255, 60, 60 );
+
 	[Property, Group( "Combat" )] float advanceDuration { get; set; } = 4f;
 	[Property, Group( "Combat" )] float aimTime { get; set; } = 0.55f;
 	[Property, Group( "Combat" )] float bulletSpeed { get; set; } = 500f;
 	[Property, Group( "Combat" )] float bulletDamage { get; set; } = 6f;
-	[Property, Group( "Combat" ), MinMax( 0.1f, float.MaxValue )] int bulletPerSecond { get; set; } = 2;
+	[Property, Group( "Combat" ), MinMax( 0.1f, float.MaxValue )] float bulletPerSecond { get; set; } = 2;
 
 	[Property, Group( "Arm and charges" )] float armDuration { get; set; } = 6f;
-	[Property, Group( "Arm and charges" )] int armShots { get; set; } = 24;
+	[Property, Group( "Arm and charges" ), MinMax( 0.1f, float.MaxValue )] float minThrowBulletsPerSecond { get; set; } = 3f;
+	[Property, Group( "Arm and charges" ), MinMax( 0.1f, float.MaxValue )] float maxThrowBulletsPerSecond { get; set; } = 9f;
 
 	[Property, Group( "Arm and charges" )] int nbDash { get; set; } = 3;
+	[Property, Group( "Arm and charges" ), MinMax( 0.01f, float.MaxValue )] float minChargePause { get; set; } = 0.25f;
 	[Property, Group( "Arm and charges" )] float dashDistance { get; set; } = 300f;
 	[Property, Group( "Arm and charges" )] float dashSpeed { get; set; } = 600f;
 	[Property, Group( "Arm and charges" )] float rotationSpeed { get; set; } = 200f;
 	[Property, Group( "Arm and charges" )] float armThrowSpeed { get; set; } = 650f;
+	[Property, Group( "Arm and charges" )] float armPickupDuration { get; set; } = 0.4f;
 
 	[Property, Group( "Mortar" )] int nbShell { get; set; } = 4;
 	[Property, Group( "Mortar" )] float bombingDuration { get; set; } = 4f;
@@ -41,7 +49,7 @@ public sealed class MainBoss : BaseEnemyBehaviour
 	MainBossPresentation Presentation => (MainBossPresentation)enemyPresentation;
 
 	Phase phase;
-	Pattern nextSpecial = Pattern.Mortar;
+	Pattern nextSpecial = Pattern.ThrowArm;
 	bool specialAvailable;
 	CancellationTokenSource patternCancellation;
 	Task activePattern;
@@ -49,6 +57,27 @@ public sealed class MainBoss : BaseEnemyBehaviour
 	Vector3 landingPoint;
 	Vector3 chargeDirection;
 	float chargeLeft;
+	int encounterBonus;
+
+	public void SetEncounter( int encounter )
+	{
+		encounterBonus = Math.Max( 0, encounter - 1 );
+	}
+
+	public override void InitEnemy( int roundNb )
+	{
+		base.InitEnemy( roundNb );
+
+		Presentation.Health = new BossHealth( hp, hp, Math.Max( 3, HealthSegments ), FullColor, MiddleColor, LastColor, Presentation.EmptyBackgroundColor );
+	}
+
+	public override void TakeDamage( float amount )
+	{
+		base.TakeDamage( amount );
+
+		if ( Presentation.IsValid() )
+			Presentation.Health = Presentation.Health with { Current = Math.Max( 0f, hp ) };
+	}
 
 	protected override void OnUpdate()
 	{
@@ -87,20 +116,21 @@ public sealed class MainBoss : BaseEnemyBehaviour
 
 	async Task RunPattern( CancellationToken token )
 	{
-		bool useSpecial = specialAvailable;
+		var healthPhase = Presentation.Health.Phase;
+		bool useMortar = healthPhase == BossPhase.Yellow || (healthPhase == BossPhase.Red && nextSpecial == Pattern.Mortar);
 		bool canBomb = mortarShell.IsValid() && arm.MortarPoint.IsValid();
 
 		agent.UpdateRotation = false;
 
 		try
 		{
-			if ( useSpecial && canBomb && nextSpecial == Pattern.Mortar )
+			if ( specialAvailable && useMortar && canBomb )
 			{
 				specialAvailable = false;
 				nextSpecial = Pattern.ThrowArm;
 				await Bombard( token );
 			}
-			else if ( useSpecial )
+			else if ( specialAvailable && healthPhase == BossPhase.Red )
 			{
 				specialAvailable = false;
 				nextSpecial = Pattern.Mortar;
@@ -146,11 +176,15 @@ public sealed class MainBoss : BaseEnemyBehaviour
 	{
 		float duration = Math.Max( 0.05f, advanceDuration );
 		int fired = 0;
-		float firerate = 1f / bulletPerSecond;
-		TimeSince elapsed = 0;
+		float firerate = 1f / (bulletPerSecond + encounterBonus);
+		TimeSince elapsed;
 
 		phase = Phase.Burst;
 		Presentation.CurrentAnimation = MainBossAnimation.Shooting;
+
+		await Task.DelaySeconds( 0.25f ); // wait for the animation to be sync
+
+		elapsed = 0;
 
 		while ( CanContinue( token ) )
 		{
@@ -178,13 +212,19 @@ public sealed class MainBoss : BaseEnemyBehaviour
 	async Task Bombard( CancellationToken token )
 	{
 		float duration = Math.Max( 0.05f, bombingDuration );
+		int shellCount = Math.Max( 0, nbShell + encounterBonus );
+		float shotInterval = duration / Math.Max( 1, shellCount );
+		// BossHeavenShoot spans 25 frame intervals at 30 fps and ends in its ready pose.
+		float recoilDuration = Math.Min( 25f / 30f, shotInterval );
 		TimeSince elapsed;
 		TimeSince preparation = 0;
+		TimeSince sinceShot = 0;
 		int fired = 0;
 
 		phase = Phase.Mortar;
 		agent.Stop();
 		FaceTarget();
+		Presentation.MortarRecoil = 0f;
 		Presentation.CurrentAnimation = MainBossAnimation.Mortar;
 
 		// Local Z follows the animated barrel. Wait for its raised pose.
@@ -195,8 +235,6 @@ public sealed class MainBoss : BaseEnemyBehaviour
 			if ( !CanContinue( token ) )
 				return;
 
-			//FaceTarget();
-
 			if ( preparation > Math.Max( 2f, aimTime * 3f ) )
 				return;
 		}
@@ -206,14 +244,18 @@ public sealed class MainBoss : BaseEnemyBehaviour
 
 		while ( CanContinue( token ) )
 		{
-			//FaceTarget();
-			while ( fired < nbShell && elapsed >= ShotTime( fired, nbShell, duration ) )
+			if ( fired < shellCount && elapsed >= ShotTime( fired, shellCount, duration )
+				&& (fired == 0 || sinceShot >= recoilDuration) )
 			{
 				FireMortar();
+				sinceShot = 0;
 				fired++;
 			}
 
-			if ( elapsed >= duration )
+			if ( fired > 0 )
+				Presentation.MortarRecoil = Math.Clamp( sinceShot / recoilDuration, 0f, 1f );
+
+			if ( fired == shellCount && elapsed >= duration && (fired == 0 || sinceShot >= recoilDuration) )
 				break;
 
 			await Task.FrameEnd();
@@ -222,12 +264,20 @@ public sealed class MainBoss : BaseEnemyBehaviour
 
 	async Task ThrowAndCharge( CancellationToken token )
 	{
-		float duration = Math.Max( 0.05f, armDuration );
-		float chargeWindow = duration * 0.75f;
-		int charges = Math.Max( 1, nbDash );
-		float slot = chargeWindow / charges;
-		float firerate = 1f / bulletPerSecond;
-		int fired = 0;
+		float baseDuration = Math.Max( 0.05f, armDuration );
+		int charges = Math.Max( 1, nbDash + encounterBonus );
+		float baseSlot = baseDuration * 0.75f / charges;
+		float aimDuration = Math.Max( baseSlot * 0.3f, Math.Max( 0.01f, minChargePause ) );
+		float travelDuration = Math.Max( 0f, dashDistance ) / Math.Max( 1f, dashSpeed );
+		float slot = aimDuration + Math.Max( baseSlot * 0.7f, travelDuration );
+		float chargeWindow = charges * slot;
+		float duration = chargeWindow + baseDuration * 0.25f;
+		float bendDuration = Math.Min( 8f / 30f, aimDuration );
+		float? wallImpactTime = null;
+		float minRate = Math.Max( 0.1f, minThrowBulletsPerSecond + encounterBonus );
+		float maxRate = Math.Max( minRate, maxThrowBulletsPerSecond );
+		float landingTime = 0f;
+		float nextShot = 0f;
 		int currentCharge = -1;
 		bool grounded = false;
 		bool recovering = false;
@@ -260,17 +310,26 @@ public sealed class MainBoss : BaseEnemyBehaviour
 				grounded = arm.FlyTo( landingPoint, armThrowSpeed );
 
 				if ( grounded )
-					fired = (int)(elapsed / firerate);
+					landingTime = now;
 			}
+
+			if ( now >= chargeWindow && grounded && WorldPosition.WithZ( 0 ).Distance( landingPoint.WithZ( 0 ) ) < agent.Radius + 12f )
+				break;
 
 			if ( grounded && arm.Detached )
 			{
+				float timeOnGround = now - landingTime;
+				float progress = timeOnGround / (duration - landingTime);
+				float currentRate = minRate + (maxRate - minRate) * progress;
+				// A linear ramp schedules shots at the average rate over the elapsed time.
+				float scheduledShots = timeOnGround * (minRate + currentRate) * 0.5f;
+
 				arm.Spin( rotationSpeed );
 
-				if ( elapsed >= firerate * fired )
+				if ( scheduledShots >= nextShot )
 				{
 					arm.Shoot( gameManager, bulletSpeed, bulletDamage );
-					fired++;
+					nextShot = MathF.Floor( scheduledShots ) + 1f;
 				}
 			}
 
@@ -284,26 +343,35 @@ public sealed class MainBoss : BaseEnemyBehaviour
 				{
 					currentCharge = index;
 					phase = Phase.AimCharge;
-					Presentation.CurrentAnimation = MainBossAnimation.Walking;
+					Presentation.CurrentAnimation = MainBossAnimation.AimCharge;
 				}
 
 
-				if ( phase == Phase.AimCharge )
+				if ( Presentation.CurrentAnimation == MainBossAnimation.AimCharge )
+				{
+					float bendElapsed = wallImpactTime.HasValue ? now - wallImpactTime.Value : withinSlot;
+
+					Presentation.ChargePreparation = Math.Clamp( bendElapsed / bendDuration, 0f, 1f );
+				}
+
+				if ( phase == Phase.AimCharge && withinSlot >= aimDuration )
 				{
 					FaceTarget();
-
-					if ( withinSlot >= slot * 0.3f )
-					{
-						chargeDirection = WorldRotation.Forward;
-						chargeLeft = dashDistance;
-						phase = Phase.Charge;
-						Presentation.CurrentAnimation = MainBossAnimation.Running;
-					}
+					wallImpactTime = null;
+					chargeDirection = WorldRotation.Forward;
+					chargeLeft = dashDistance;
+					phase = Phase.Charge;
+					Presentation.CurrentAnimation = MainBossAnimation.Running;
 				}
 
 				if ( phase == Phase.Charge && chargeLeft > 0f )
 				{
-					UpdateCharge();
+					if ( UpdateCharge() )
+					{
+						wallImpactTime = now;
+						Presentation.ChargePreparation = 0f;
+						Presentation.CurrentAnimation = MainBossAnimation.AimCharge;
+					}
 				}
 				else
 				{
@@ -318,14 +386,34 @@ public sealed class MainBoss : BaseEnemyBehaviour
 				agent.UpdateRotation = true;
 				agent.MoveTo( landingPoint );
 			}
-			else if ( grounded && arm.Detached && WorldPosition.WithZ( 0 ).Distance( landingPoint.WithZ( 0 ) ) < agent.Radius + 12f )
-			{
-				arm.Attach();
-				agent.Stop();
-			}
-
 			await Task.FrameEnd();
 		}
+
+		if ( !CanContinue( token ) )
+			return;
+
+		agent.Stop();
+		Presentation.CurrentAnimation = MainBossAnimation.ChargeRest;
+		await PickUpArm( token );
+
+		while ( CanContinue( token ) && elapsed < duration )
+			await Task.FrameEnd();
+	}
+
+	async Task PickUpArm( CancellationToken token )
+	{
+		var start = arm.WorldTransform;
+		float duration = armPickupDuration;
+		TimeSince elapsed = 0;
+
+		while ( CanContinue( token ) && arm.Detached && elapsed < duration )
+		{
+			arm.MoveToSocket( start, elapsed / duration );
+			await Task.FrameEnd();
+		}
+
+		if ( CanContinue( token ) )
+			arm.Attach();
 	}
 
 	void FaceTarget()
@@ -335,6 +423,13 @@ public sealed class MainBoss : BaseEnemyBehaviour
 			WorldRotation = Rotation.LookAt( direction );
 	}
 
+	Vector3 GetMortarAimPoint()
+	{
+		Vector3 velocity = target.State.IsValid() ? target.State.Velocity.WithZ( 0 ) : Vector3.Zero;
+
+		return target.WorldPosition + velocity * durationShellTravel;
+	}
+
 	void FireMortar()
 	{
 		var gameObjectShell = mortarShell.Clone( arm.MortarPoint.WorldPosition );
@@ -342,7 +437,7 @@ public sealed class MainBoss : BaseEnemyBehaviour
 
 		shell.damage = blastDamage;
 		shell.radiusExplosion = blastRadius;
-		shell.InitProjectile( gameManager, target.WorldPosition, arcHeight, durationShellTravel );
+		shell.InitProjectile( gameManager, GetMortarAimPoint(), arcHeight, durationShellTravel );
 
 		gameObjectShell.NetworkSpawn();
 	}
@@ -412,7 +507,7 @@ public sealed class MainBoss : BaseEnemyBehaviour
 			DrawArmGizmos( aim );
 
 		if ( showMortar && arm.MortarPoint.IsValid() && (!filter || phase == Phase.Mortar) )
-			DrawMortarGizmos( aim );
+			DrawMortarGizmos( target.IsValid() ? GetMortarAimPoint() : aim );
 	}
 
 	void DrawArmGizmos( Vector3 aim )
@@ -455,7 +550,8 @@ public sealed class MainBoss : BaseEnemyBehaviour
 		Gizmo.Draw.LineSphere( aim, blastRadius );
 	}
 
-	void UpdateCharge()
+	// Returns true on the frame the dash hits a wall.
+	bool UpdateCharge()
 	{
 		float step = Math.Min( chargeLeft, Math.Max( 1, dashSpeed ) * Time.Delta );
 		var position = agent.AgentPosition;
@@ -468,10 +564,13 @@ public sealed class MainBoss : BaseEnemyBehaviour
 		chargeLeft -= step;
 
 		if ( !hit.Hit && chargeLeft > 0f )
-			return;
+			return false;
 
-		Presentation.CurrentAnimation = hit.Hit ? MainBossAnimation.HitWall : MainBossAnimation.Walking;
 		chargeLeft = 0f;
+		if ( !hit.Hit )
+			Presentation.CurrentAnimation = MainBossAnimation.ChargeRest;
+
+		return hit.Hit;
 	}
 
 	protected override void OnDisabled()

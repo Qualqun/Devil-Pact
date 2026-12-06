@@ -16,6 +16,7 @@
       "States": [
         {
           "Name": "Move",
+          "IsExitState": false,
           "Type": "BlendTree",
           "Events": [],
           "TimedEvents": [],
@@ -370,6 +371,7 @@
         },
         {
           "Name": "Dash",
+          "IsExitState": false,
           "Type": "BlendTree",
           "Events": [],
           "TimedEvents": [],
@@ -1039,112 +1041,301 @@
       "HandleOffsets": {}
     },
     {
-      "_class": "AnimationClipNode",
-      "Loop": true,
-      "SampleRootMotion": false,
-      "GraphEvents": [],
-      "PlayInReverse": {
-        "Identifier": null,
-        "Output": null
-      },
-      "ResetTime": {
-        "Identifier": null,
-        "Output": null
-      },
-      "DefaultVariationData": {
-        "AnimationName": {
-          "Id": "b23f75b5-8ed3-4b86-8dec-b01da23a889e",
-          "Path": "animgraphs/player/clips/shoot.anim"
+      "_class": "StateMachineNode",
+      "States": [
+        {
+          "Name": "Ready",
+          "IsExitState": false,
+          "Type": "Off",
+          "Events": [],
+          "TimedEvents": [],
+          "UseActualElapsedTimeInStateForTimedEvents": false,
+          "TransitionOrder": [],
+          "Position": "0,0",
+          "Graph": {
+            "Version": 1,
+            "nodes": []
+          },
+          "LayerGraph": {
+            "Version": 1,
+            "nodes": [
+              {
+                "_class": "StateLayerDataNode",
+                "LayerWeight": {
+                  "Identifier": null,
+                  "Output": null
+                },
+                "RootMotionWeight": {
+                  "Identifier": null,
+                  "Output": null
+                },
+                "BoneMask": {
+                  "Identifier": null,
+                  "Output": null
+                },
+                "Identifier": "cf313336-e39e-46e0-9849-d33148b87601",
+                "Position": "0,0",
+                "HandleOffsets": {}
+              }
+            ],
+            "Kind": "LayerData"
+          }
         },
-        "SpeedMultiplier": 1,
-        "StartSyncEventOffset": 0
+        {
+          "Name": "Recoil",
+          "IsExitState": false,
+          "Type": "BlendTree",
+          "Events": [],
+          "TimedEvents": [],
+          "UseActualElapsedTimeInStateForTimedEvents": false,
+          "TransitionOrder": [],
+          "Position": "400,0",
+          "Graph": {
+            "Version": 1,
+            "nodes": [
+              {
+                "_class": "PoseResultNode",
+                "Pose": {
+                  "Identifier": "78320951-02e9-4d28-a0b1-b655ea61970c",
+                  "Output": "Result"
+                },
+                "Identifier": "cf313336-e39e-46e0-9849-d33148b87602",
+                "Position": "960,0",
+                "HandleOffsets": {}
+              },
+              {
+                "_class": "AnimationClipNode",
+                "Loop": false,
+                "SampleRootMotion": false,
+                "GraphEvents": [],
+                "PlayInReverse": {
+                  "Identifier": null,
+                  "Output": null
+                },
+                "ResetTime": {
+                  "Identifier": "930c2722-6bd6-44c9-a426-e5288a7919bf",
+                  "Output": "Value"
+                },
+                "DefaultVariationData": {
+                  "AnimationName": {
+                    "Id": "b23f75b5-8ed3-4b86-8dec-b01da23a889e",
+                    "Path": "animgraphs/player/clips/shoot.anim"
+                  },
+                  "SpeedMultiplier": 1,
+                  "StartSyncEventOffset": 0
+                },
+                "Overrides": [],
+                "Identifier": "cee0da84-ed13-45de-a783-e51e356832f9",
+                "Position": "0,400",
+                "HandleOffsets": {}
+              },
+              {
+                "_class": "BoolParameterNode",
+                "ParameterIdentifier": "12c96a3c-eda2-4950-96e0-661c8401a2d5",
+                "ParameterName": "Shoot",
+                "Identifier": "930c2722-6bd6-44c9-a426-e5288a7919bf",
+                "Position": "-300,400",
+                "HandleOffsets": {}
+              },
+              {
+                "_class": "FloatParameterNode",
+                "ParameterIdentifier": "86182cbc-b4a4-4df3-8a07-f24026a30094",
+                "ParameterName": "ShootSpeed",
+                "Identifier": "a619c782-6a7d-4646-bd1c-ebb15501b90f",
+                "Position": "0,530",
+                "HandleOffsets": {}
+              },
+              {
+                "_class": "SpeedScaleNode",
+                "Source": {
+                  "Identifier": "cee0da84-ed13-45de-a783-e51e356832f9",
+                  "Output": "Result"
+                },
+                "Speed": {
+                  "Identifier": "a619c782-6a7d-4646-bd1c-ebb15501b90f",
+                  "Output": "Value"
+                },
+                "DefaultSpeed": 1,
+                "Identifier": "78320951-02e9-4d28-a0b1-b655ea61970c",
+                "Position": "320,400",
+                "HandleOffsets": {}
+              }
+            ]
+          },
+          "LayerGraph": {
+            "Version": 1,
+            "nodes": [
+              {
+                "_class": "StateLayerDataNode",
+                "LayerWeight": {
+                  "Identifier": null,
+                  "Output": null
+                },
+                "RootMotionWeight": {
+                  "Identifier": null,
+                  "Output": null
+                },
+                "BoneMask": {
+                  "Identifier": "47191300-6e80-49da-baff-57ade02d690c",
+                  "Output": "Mask"
+                },
+                "Identifier": "cf313336-e39e-46e0-9849-d33148b87603",
+                "Position": "0,0",
+                "HandleOffsets": {}
+              },
+              {
+                "_class": "BoneMaskNode",
+                "BoneName": "Shoot",
+                "DefaultWeight": 1,
+                "DefaultVariationData": {
+                  "MaskOverride": ""
+                },
+                "Overrides": [],
+                "Identifier": "47191300-6e80-49da-baff-57ade02d690c",
+                "Position": "-300,0",
+                "HandleOffsets": {}
+              }
+            ],
+            "Kind": "LayerData"
+          }
+        }
+      ],
+      "Conduits": [
+        {
+          "From": "Ready",
+          "To": "Recoil",
+          "Graph": {
+            "Version": 1,
+            "nodes": [
+              {
+                "_class": "BoolParameterNode",
+                "ParameterIdentifier": "12c96a3c-eda2-4950-96e0-661c8401a2d5",
+                "ParameterName": "Shoot",
+                "Identifier": "af3eaf8c-ab54-4820-951a-503b887a5b24",
+                "Position": "0,660",
+                "HandleOffsets": {}
+              },
+              {
+                "_class": "TransitionNode",
+                "Condition": {
+                  "Identifier": "af3eaf8c-ab54-4820-951a-503b887a5b24",
+                  "Output": "Value"
+                },
+                "DurationOverride": {
+                  "Identifier": null,
+                  "Output": null
+                },
+                "TimeOffsetOverride": {
+                  "Identifier": null,
+                  "Output": null
+                },
+                "StartBoneMask": {
+                  "Identifier": null,
+                  "Output": null
+                },
+                "TargetSyncID": {
+                  "Identifier": null,
+                  "Output": null
+                },
+                "TransitionName": "Ready to Recoil",
+                "Duration": 0,
+                "TimeMatch": "None",
+                "TimeOffset": 0,
+                "BlendWeightEasing": "OutCubic",
+                "RootMotionBlend": "Blend",
+                "ClampDurationToSource": false,
+                "CanBeForced": true,
+                "BoneMaskBlendInTimePercentage": 0.33,
+                "Identifier": "cf313336-e39e-46e0-9849-d33148b87604",
+                "Position": "320,0",
+                "HandleOffsets": {}
+              }
+            ],
+            "Kind": "TransitionConduit"
+          }
+        },
+        {
+          "From": "Recoil",
+          "To": "Ready",
+          "Graph": {
+            "Version": 1,
+            "nodes": [
+              {
+                "_class": "StateCompletedConditionNode",
+                "AtClipEnd": true,
+                "Identifier": "cf313336-e39e-46e0-9849-d33148b87605",
+                "Position": "0,0",
+                "HandleOffsets": {}
+              },
+              {
+                "_class": "TransitionNode",
+                "Condition": {
+                  "Identifier": "cf313336-e39e-46e0-9849-d33148b87605",
+                  "Output": "Result"
+                },
+                "DurationOverride": {
+                  "Identifier": null,
+                  "Output": null
+                },
+                "TimeOffsetOverride": {
+                  "Identifier": null,
+                  "Output": null
+                },
+                "StartBoneMask": {
+                  "Identifier": null,
+                  "Output": null
+                },
+                "TargetSyncID": {
+                  "Identifier": null,
+                  "Output": null
+                },
+                "TransitionName": "Recoil to Ready",
+                "Duration": 0.05,
+                "TimeMatch": "None",
+                "TimeOffset": 0,
+                "BlendWeightEasing": "InOutSine",
+                "RootMotionBlend": "Blend",
+                "ClampDurationToSource": false,
+                "CanBeForced": true,
+                "BoneMaskBlendInTimePercentage": 0.33,
+                "Identifier": "cf313336-e39e-46e0-9849-d33148b87606",
+                "Position": "320,0",
+                "HandleOffsets": {}
+              }
+            ],
+            "Kind": "TransitionConduit"
+          }
+        }
+      ],
+      "GlobalGraph": {
+        "Version": 1,
+        "nodes": [],
+        "Kind": "GlobalTransitions"
       },
-      "Overrides": [],
-      "Identifier": "cee0da84-ed13-45de-a783-e51e356832f9",
+      "EntryGraph": {
+        "Version": 1,
+        "nodes": [],
+        "Kind": "EntryOverrides"
+      },
+      "DefaultState": "Ready",
+      "DefaultStateIndex": 0,
+      "Identifier": "cf313336-e39e-46e0-9849-d33148b87600",
       "Position": "0,400",
-      "HandleOffsets": {}
+      "HandleOffsets": {},
+      "Title": "Upper body recoil"
     },
     {
-      "_class": "FloatParameterNode",
-      "ParameterIdentifier": "86182cbc-b4a4-4df3-8a07-f24026a30094",
-      "ParameterName": "ShootSpeed",
-      "Identifier": "a619c782-6a7d-4646-bd1c-ebb15501b90f",
-      "Position": "0,530",
-      "HandleOffsets": {}
-    },
-    {
-      "_class": "SpeedScaleNode",
-      "Source": {
-        "Identifier": "cee0da84-ed13-45de-a783-e51e356832f9",
-        "Output": "Result"
-      },
-      "Speed": {
-        "Identifier": "a619c782-6a7d-4646-bd1c-ebb15501b90f",
-        "Output": "Value"
-      },
-      "DefaultSpeed": 1,
-      "Identifier": "78320951-02e9-4d28-a0b1-b655ea61970c",
-      "Position": "320,400",
-      "HandleOffsets": {}
-    },
-    {
-      "_class": "BoolParameterNode",
-      "ParameterIdentifier": "12c96a3c-eda2-4950-96e0-661c8401a2d5",
-      "ParameterName": "Shoot",
-      "Identifier": "af3eaf8c-ab54-4820-951a-503b887a5b24",
-      "Position": "0,660",
-      "HandleOffsets": {}
-    },
-    {
-      "_class": "FloatSwitchNode",
-      "Condition": {
-        "Identifier": "af3eaf8c-ab54-4820-951a-503b887a5b24",
-        "Output": "Value"
-      },
-      "TrueValue": 1,
-      "FalseValue": 0,
-      "EaseTime": 0.15,
-      "Easing": "OutSine",
-      "Identifier": "9f95dec2-4031-4d91-82a3-a98ba9edeeb3",
-      "Position": "320,660",
-      "HandleOffsets": {}
-    },
-    {
-      "_class": "BoneMaskNode",
-      "BoneName": "Shoot",
-      "DefaultWeight": 1,
-      "DefaultVariationData": {
-        "MaskOverride": ""
-      },
-      "Overrides": [],
-      "Identifier": "47191300-6e80-49da-baff-57ade02d690c",
-      "Position": "320,790",
-      "HandleOffsets": {}
-    },
-    {
-      "_class": "LocalLayerNode",
-      "Input": {
-        "Identifier": "78320951-02e9-4d28-a0b1-b655ea61970c",
-        "Output": "Result"
-      },
-      "Weight": {
-        "Identifier": "9f95dec2-4031-4d91-82a3-a98ba9edeeb3",
-        "Output": "Result"
-      },
-      "RootMotionWeight": {
-        "Identifier": null,
-        "Output": null
-      },
-      "BoneMask": {
-        "Identifier": "47191300-6e80-49da-baff-57ade02d690c",
-        "Output": "Mask"
-      },
+      "_class": "StateMachineLayerNode",
       "BlendMode": "Overlay",
       "IsSynchronized": false,
       "IgnoreEvents": true,
       "Identifier": "a47ad9b5-bdde-42cd-82ef-0a86c6b85fd9",
       "Position": "640,400",
-      "HandleOffsets": {}
+      "HandleOffsets": {},
+      "StateMachine": {
+        "Identifier": "cf313336-e39e-46e0-9849-d33148b87600",
+        "Output": "Result"
+      }
     },
     {
       "_class": "LayerBlendNode",

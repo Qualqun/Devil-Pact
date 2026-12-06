@@ -336,7 +336,10 @@ public sealed class GameManager : Component
 		if ( !AreAllPlayersDead() )
 			return;
 
-		if ( AreAllPlayersPermanentlyDead() )
+		bool isBossRound = GameState.State == GameStateType.Playing
+			&& GameState.CurrentRound % EnemySpawner.bossSpawnRound == 0;
+
+		if ( isBossRound || AreAllPlayersPermanentlyDead() )
 		{
 			GameOver();
 			return;

@@ -116,7 +116,7 @@ public sealed class PlayerLaser : Component
 		{
 			nextShootFx = ShootFxInterval;
 			Player.playerPresentation.speedShoot = State.FireRate;
-			Player.playerPresentation.Shoot( Player.gunPoint );
+			Player.playerPresentation.Shoot( Player.gunPoint, playShootAnimation: false );
 		}
 
 		if ( nextTick <= 0f )

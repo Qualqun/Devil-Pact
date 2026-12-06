@@ -4,11 +4,11 @@
     {
       "_class": "PoseResultNode",
       "Pose": {
-        "Identifier": "35b522ca-741e-4d2b-9554-606c2a4aa527",
+        "Identifier": "cc495c23-7556-43f7-86f8-2b9fb5ed6994",
         "Output": "Result"
       },
       "Identifier": "85036e31-161c-4bad-8368-d2df47fc573d",
-      "Position": "396,0",
+      "Position": "640,0",
       "HandleOffsets": {}
     },
     {
@@ -16,6 +16,7 @@
       "States": [
         {
           "Name": "Shooting",
+          "IsExitState": false,
           "Type": "BlendTree",
           "Events": [],
           "TimedEvents": [],
@@ -28,11 +29,11 @@
               {
                 "_class": "PoseResultNode",
                 "Pose": {
-                  "Identifier": "b0362d48-ad7b-4e1c-8cbe-18707ee38c4a",
+                  "Identifier": "7f1b6a08-d718-495a-891b-e07048c98e1f",
                   "Output": "Result"
                 },
                 "Identifier": "8de64f0f-55e9-4a44-b79d-7e85465553a8",
-                "Position": "396,0",
+                "Position": "960,0",
                 "HandleOffsets": {}
               },
               {
@@ -49,13 +50,96 @@
                   "Output": null
                 },
                 "DefaultVariationData": {
-                  "AnimationName": "animation/boss/bossshoot.anim",
+                  "AnimationName": {
+                    "Id": "7b7e976c-9182-4967-8090-6640f2119b1b",
+                    "Path": "animation/boss/bossshoot.anim"
+                  },
                   "SpeedMultiplier": 1,
                   "StartSyncEventOffset": 0
                 },
                 "Overrides": [],
                 "Identifier": "b0362d48-ad7b-4e1c-8cbe-18707ee38c4a",
-                "Position": "108,-24",
+                "Position": "0,0",
+                "HandleOffsets": {}
+              },
+              {
+                "_class": "AnimationClipNode",
+                "Loop": true,
+                "SampleRootMotion": true,
+                "GraphEvents": [],
+                "PlayInReverse": {
+                  "Identifier": null,
+                  "Output": null
+                },
+                "ResetTime": {
+                  "Identifier": null,
+                  "Output": null
+                },
+                "DefaultVariationData": {
+                  "AnimationName": {
+                    "Id": "784d7cda-d0cd-4cf3-9a45-d2f9170391fa",
+                    "Path": "animation/boss/bosswalk.anim"
+                  },
+                  "SpeedMultiplier": 1,
+                  "StartSyncEventOffset": 0
+                },
+                "Overrides": [],
+                "Identifier": "f6ec2fa0-ba79-4b2f-836a-0e972e4a8fde",
+                "Position": "0,147",
+                "HandleOffsets": {}
+              },
+              {
+                "_class": "BoneMaskNode",
+                "BoneName": "UpperBody",
+                "DefaultWeight": 1,
+                "DefaultVariationData": {
+                  "MaskOverride": ""
+                },
+                "Overrides": [],
+                "Identifier": "80e03a45-280c-4e6c-8881-08c3d43dbcbe",
+                "Position": "0,294",
+                "HandleOffsets": {}
+              },
+              {
+                "_class": "LocalLayerNode",
+                "Input": {
+                  "Identifier": "b0362d48-ad7b-4e1c-8cbe-18707ee38c4a",
+                  "Output": "Result"
+                },
+                "Weight": {
+                  "Identifier": null,
+                  "Output": null
+                },
+                "RootMotionWeight": {
+                  "Identifier": null,
+                  "Output": null
+                },
+                "BoneMask": {
+                  "Identifier": "80e03a45-280c-4e6c-8881-08c3d43dbcbe",
+                  "Output": "Mask"
+                },
+                "BlendMode": "Overlay",
+                "IsSynchronized": false,
+                "IgnoreEvents": true,
+                "Identifier": "5e4dc851-c2e3-415b-8fef-4ce22aa1aca9",
+                "Position": "320,0",
+                "HandleOffsets": {}
+              },
+              {
+                "_class": "LayerBlendNode",
+                "Base": {
+                  "Identifier": "f6ec2fa0-ba79-4b2f-836a-0e972e4a8fde",
+                  "Output": "Result"
+                },
+                "Layers": [
+                  {
+                    "Identifier": "5e4dc851-c2e3-415b-8fef-4ce22aa1aca9",
+                    "Output": "Layer"
+                  }
+                ],
+                "OnlySampleBaseRootMotion": true,
+                "Identifier": "7f1b6a08-d718-495a-891b-e07048c98e1f",
+                "Position": "640,0",
                 "HandleOffsets": {}
               }
             ]
@@ -87,6 +171,7 @@
         },
         {
           "Name": "Walking",
+          "IsExitState": false,
           "Type": "BlendTree",
           "Events": [],
           "TimedEvents": [],
@@ -161,6 +246,7 @@
         },
         {
           "Name": "\nMortar",
+          "IsExitState": false,
           "Type": "BlendTree",
           "Events": [],
           "TimedEvents": [],
@@ -173,23 +259,30 @@
               {
                 "_class": "PoseResultNode",
                 "Pose": {
-                  "Identifier": "64ed1420-4460-48f0-b913-3c5886621b12",
+                  "Identifier": "83292101-13fa-4c61-a4e1-120fe4952a12",
                   "Output": "Result"
                 },
                 "Identifier": "85fb3412-92cd-420d-b9fb-266a397ef953",
-                "Position": "396,0",
+                "Position": "640,0",
                 "HandleOffsets": {}
               },
               {
-                "_class": "AnimationClipNode",
-                "Loop": true,
-                "SampleRootMotion": true,
+                "_class": "FloatParameterNode",
+                "ParameterIdentifier": "72ac292a-6065-4f5a-ace5-33baacc3283a",
+                "ParameterName": "mortarRecoil",
+                "Identifier": "d07ae349-319d-4c5d-b391-99943e2cfda1",
+                "Position": "0,0",
+                "HandleOffsets": {}
+              },
+              {
+                "_class": "TimeControlledAnimationClipNode",
+                "SampleRootMotion": false,
                 "GraphEvents": [],
-                "PlayInReverse": {
-                  "Identifier": null,
-                  "Output": null
+                "Time": {
+                  "Identifier": "d07ae349-319d-4c5d-b391-99943e2cfda1",
+                  "Output": "Value"
                 },
-                "ResetTime": {
+                "PlayInReverse": {
                   "Identifier": null,
                   "Output": null
                 },
@@ -197,13 +290,11 @@
                   "AnimationName": {
                     "Id": "93adecab-c244-44a4-af8c-30fa82babf3a",
                     "Path": "animation/boss/bossheaven.anim"
-                  },
-                  "SpeedMultiplier": 1,
-                  "StartSyncEventOffset": 0
+                  }
                 },
                 "Overrides": [],
-                "Identifier": "64ed1420-4460-48f0-b913-3c5886621b12",
-                "Position": "84,156",
+                "Identifier": "83292101-13fa-4c61-a4e1-120fe4952a12",
+                "Position": "320,0",
                 "HandleOffsets": {}
               }
             ]
@@ -235,6 +326,7 @@
         },
         {
           "Name": "Counter",
+          "IsExitState": false,
           "Type": "BlendTree",
           "Events": [],
           "TimedEvents": [],
@@ -268,7 +360,10 @@
                   "Output": null
                 },
                 "DefaultVariationData": {
-                  "AnimationName": "animation/boss/bosscounter.anim",
+                  "AnimationName": {
+                    "Id": "e814b1ae-3d1b-4cb1-92b4-78d32f45a70b",
+                    "Path": "animation/boss/bosscounter.anim"
+                  },
                   "SpeedMultiplier": 1,
                   "StartSyncEventOffset": 0
                 },
@@ -306,6 +401,7 @@
         },
         {
           "Name": "Running",
+          "IsExitState": false,
           "Type": "BlendTree",
           "Events": [],
           "TimedEvents": [],
@@ -339,7 +435,10 @@
                   "Output": null
                 },
                 "DefaultVariationData": {
-                  "AnimationName": "animation/boss/bossrun.anim",
+                  "AnimationName": {
+                    "Id": "9806235d-50e8-4cf6-bf43-eda5b38d7de3",
+                    "Path": "animation/boss/bossrun.anim"
+                  },
                   "SpeedMultiplier": 1,
                   "StartSyncEventOffset": 0
                 },
@@ -377,6 +476,7 @@
         },
         {
           "Name": "HitWall",
+          "IsExitState": false,
           "Type": "BlendTree",
           "Events": [],
           "TimedEvents": [],
@@ -451,6 +551,7 @@
         },
         {
           "Name": "ShootArm",
+          "IsExitState": false,
           "Type": "BlendTree",
           "Events": [],
           "TimedEvents": [],
@@ -1622,7 +1723,10 @@
         "Output": null
       },
       "DefaultVariationData": {
-        "AnimationName": "animation/boss/bossshoot.anim",
+        "AnimationName": {
+          "Id": "7b7e976c-9182-4967-8090-6640f2119b1b",
+          "Path": "animation/boss/bossshoot.anim"
+        },
         "SpeedMultiplier": 1,
         "StartSyncEventOffset": 0
       },
@@ -1630,13 +1734,110 @@
       "Identifier": "c1abf3c6-6a28-4e03-8936-7e220ca5c4e7",
       "Position": "576,336",
       "HandleOffsets": {}
+    },
+    {
+      "_class": "BoolParameterNode",
+      "ParameterIdentifier": "c40dba21-53e7-460d-b796-993323327ba6",
+      "ParameterName": "isAimingCharge",
+      "Identifier": "4db4ad18-51c3-45c8-bb37-ee676b059102",
+      "Position": "-640,410",
+      "HandleOffsets": {}
+    },
+    {
+      "_class": "FloatSwitchNode",
+      "Condition": {
+        "Identifier": "4db4ad18-51c3-45c8-bb37-ee676b059102",
+        "Output": "Value"
+      },
+      "TrueValue": 1,
+      "FalseValue": 0,
+      "EaseTime": 0.08,
+      "Easing": "Linear",
+      "Identifier": "b4f9960e-27da-4e3d-959d-d12c37d53c4d",
+      "Position": "-320,410",
+      "HandleOffsets": {}
+    },
+    {
+      "_class": "AnimationPoseNode",
+      "Time": {
+        "Identifier": "a1c38049-1ed1-46b3-98f5-701a111df768",
+        "Output": "Value"
+      },
+      "RemapRangeStart": 0,
+      "RemapRangeEnd": 1,
+      "FixedTime": 0,
+      "UseFramesAsInput": false,
+      "DefaultVariationData": {
+        "AnimationName": {
+          "Id": "c8ee0c38-f766-4fad-8f20-222682e84c16",
+          "Path": "animation/boss/bosschargeprepare.anim"
+        },
+        "TimeOverride": -1
+      },
+      "Overrides": [],
+      "Identifier": "3109a947-0252-4b3f-94ef-ab0d09ab52ab",
+      "Position": "-320,215",
+      "HandleOffsets": {}
+    },
+    {
+      "_class": "LocalLayerNode",
+      "Input": {
+        "Identifier": "3109a947-0252-4b3f-94ef-ab0d09ab52ab",
+        "Output": "Result"
+      },
+      "Weight": {
+        "Identifier": "b4f9960e-27da-4e3d-959d-d12c37d53c4d",
+        "Output": "Result"
+      },
+      "RootMotionWeight": {
+        "Identifier": null,
+        "Output": null
+      },
+      "BoneMask": {
+        "Identifier": null,
+        "Output": null
+      },
+      "BlendMode": "Overlay",
+      "IsSynchronized": false,
+      "IgnoreEvents": true,
+      "Identifier": "360b478c-03b5-4346-b583-38df5eb18636",
+      "Position": "0,220",
+      "HandleOffsets": {}
+    },
+    {
+      "_class": "LayerBlendNode",
+      "Base": {
+        "Identifier": "35b522ca-741e-4d2b-9554-606c2a4aa527",
+        "Output": "Result"
+      },
+      "Layers": [
+        {
+          "Identifier": "360b478c-03b5-4346-b583-38df5eb18636",
+          "Output": "Layer"
+        }
+      ],
+      "OnlySampleBaseRootMotion": true,
+      "Identifier": "cc495c23-7556-43f7-86f8-2b9fb5ed6994",
+      "Position": "320,0",
+      "HandleOffsets": {}
+    },
+    {
+      "_class": "FloatParameterNode",
+      "ParameterIdentifier": "089b4cc3-5d8c-4bea-a53f-5a287dfe545d",
+      "ParameterName": "chargePreparation",
+      "Identifier": "a1c38049-1ed1-46b3-98f5-701a111df768",
+      "Position": "-640,215",
+      "HandleOffsets": {}
     }
   ],
   "Model": {
     "Id": "06e278c8-c472-49c2-ab06-d434cc4c791a",
     "Path": "art/asset/enemies/boss.vmdl"
   },
-  "Skeleton": "art/asset/enemies/boss.skel",
+  "Skeleton": {
+    "Id": "9d80bf41-5c7b-41dd-9368-88e199c0b7be",
+    "Path": "art/asset/enemies/boss.skel"
+  },
   "parameters": [
     {
       "Identifier": "db03937e-837c-4d8f-af43-3510829f0dd9",
@@ -1752,6 +1953,72 @@
       "Identifier": "d23cba2f-6708-4928-b603-b2b2a2a9635a",
       "Type": "Bool",
       "Name": "IsShootingArm",
+      "Group": "",
+      "RuntimeDefaultFloat": 0,
+      "RuntimeDefaultBool": false,
+      "RuntimeDefaultID": "",
+      "RuntimeDefaultVector": "0,0,0",
+      "DefaultFloat": 0,
+      "Min": 0,
+      "Max": 1,
+      "DefaultBool": false,
+      "DefaultID": "",
+      "EnumTypeName": "",
+      "ExpectedValues": [],
+      "ResolvedOptions": [],
+      "DefaultVector": "0,0,0",
+      "PreviewStartTargetIsSet": false,
+      "PreviewStartTargetIsBone": false,
+      "PreviewStartBone": ""
+    },
+    {
+      "Identifier": "72ac292a-6065-4f5a-ace5-33baacc3283a",
+      "Type": "Float",
+      "Name": "mortarRecoil",
+      "Group": "",
+      "RuntimeDefaultFloat": 0,
+      "RuntimeDefaultBool": false,
+      "RuntimeDefaultID": "",
+      "RuntimeDefaultVector": "0,0,0",
+      "DefaultFloat": 0,
+      "Min": 0,
+      "Max": 1,
+      "DefaultBool": false,
+      "DefaultID": "",
+      "EnumTypeName": "",
+      "ExpectedValues": [],
+      "ResolvedOptions": [],
+      "DefaultVector": "0,0,0",
+      "PreviewStartTargetIsSet": false,
+      "PreviewStartTargetIsBone": false,
+      "PreviewStartBone": ""
+    },
+    {
+      "Identifier": "c40dba21-53e7-460d-b796-993323327ba6",
+      "Type": "Bool",
+      "Name": "isAimingCharge",
+      "Group": "",
+      "RuntimeDefaultFloat": 0,
+      "RuntimeDefaultBool": false,
+      "RuntimeDefaultID": "",
+      "RuntimeDefaultVector": "0,0,0",
+      "DefaultFloat": 0,
+      "Min": 0,
+      "Max": 1,
+      "DefaultBool": false,
+      "DefaultID": "",
+      "EnumTypeName": "",
+      "ExpectedValues": [],
+      "ResolvedOptions": [],
+      "DefaultVector": "0,0,0",
+      "PreviewStartTargetIsSet": false,
+      "PreviewStartTargetIsBone": false,
+      "PreviewStartBone": ""
+    },
+    {
+      "Identifier": "089b4cc3-5d8c-4bea-a53f-5a287dfe545d",
+      "Type": "Float",
+      "Name": "chargePreparation",
       "Group": "",
       "RuntimeDefaultFloat": 0,
       "RuntimeDefaultBool": false,

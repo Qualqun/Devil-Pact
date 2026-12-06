@@ -4,6 +4,11 @@ public sealed class MainBossArm : Component
 {
 	[Property] GameObject[] bulletPoints { get; set; }
 	[Property] public GameObject MortarPoint { get; set; }
+	[Property] ModelRenderer visual { get; set; }
+	[Property] TrailRenderer groundTrail { get; set; }
+	[Property] ParticleConeEmitter scrapeSparks { get; set; }
+	[Sync] float pivotBlend { get; set; }
+	[Sync] bool spinningOnGround { get; set; }
 
 	public void DrawBulletGizmos( float distance )
 	{
@@ -25,6 +30,72 @@ public sealed class MainBossArm : Component
 	GameObject socket;
 	Transform heldPose;
 	int nextBarrel;
+	Vector3? previousContact;
+
+	protected override void OnUpdate()
+	{
+		if ( IsProxy )
+			UpdateVisualPivot();
+
+		if ( spinningOnGround )
+			UpdateGroundTrail();
+		else
+			SetContactEmission( false );
+	}
+
+	void UpdateGroundTrail()
+	{
+		if ( !groundTrail.IsValid() )
+			return;
+
+		var anchor = groundTrail.GameObject.Parent.WorldPosition;
+		var floor = Scene.Trace.Ray( anchor + Vector3.Up * 16f, anchor + Vector3.Down * 48f )
+			.IgnoreGameObjectHierarchy( GameObject )
+			.WithoutTags( "enemy", "player", "bullet" ).Run();
+
+		if ( floor.Hit )
+		{
+			groundTrail.WorldPosition = floor.EndPosition + floor.Normal * 0.8f;
+			groundTrail.WorldRotation = Rotation.FromToRotation( Vector3.Up, floor.Normal );
+
+			if ( scrapeSparks.IsValid() )
+			{
+				var backwards = (previousContact.GetValueOrDefault( floor.EndPosition ) - floor.EndPosition).Normal;
+				var tangent = backwards - floor.Normal * Vector3.Dot( backwards, floor.Normal );
+
+				scrapeSparks.WorldPosition = floor.EndPosition + floor.Normal * 0.8f;
+				scrapeSparks.WorldRotation = Rotation.LookAt( tangent + floor.Normal * 0.85f );
+			}
+
+			previousContact = floor.EndPosition;
+		}
+
+		SetContactEmission( floor.Hit );
+	}
+
+	void SetContactEmission( bool active )
+	{
+		if ( !active )
+			previousContact = null;
+
+		if ( groundTrail.IsValid() )
+			groundTrail.Emitting = active;
+
+		if ( scrapeSparks.IsValid() )
+			scrapeSparks.Enabled = active;
+	}
+
+	void StopGroundTrail()
+	{
+		spinningOnGround = false;
+		SetContactEmission( false );
+	}
+
+	void UpdateVisualPivot()
+	{
+		if ( visual.IsValid() && visual.Model is not null )
+			visual.LocalPosition = -visual.Model.Bounds.Center * pivotBlend;
+	}
 
 	public Vector3 Detach( Vector3 drop, Vector3 forward )
 	{
@@ -35,6 +106,14 @@ public sealed class MainBossArm : Component
 
 		GameObject.SetParent( null, true );
 		WorldRotation = Rotation.LookAt( forward ) * Rotation.FromPitch( 90 );
+
+		if ( visual.IsValid() && visual.Model is not null )
+		{
+			// Move the pivot to the model center without moving the visible turret.
+			WorldPosition = visual.WorldTransform.PointToWorld( visual.Model.Bounds.Center );
+			pivotBlend = 1f;
+			UpdateVisualPivot();
+		}
 
 		floor = Scene.Trace.Ray( drop + Vector3.Up * 32f, drop + Vector3.Down * 100f )
 			.WithoutTags( "enemy", "player", "bullet" ).Run();
@@ -60,6 +139,7 @@ public sealed class MainBossArm : Component
 
 	public void Spin( float speed )
 	{
+		spinningOnGround = speed != 0f;
 		WorldRotation = Rotation.FromYaw( speed * Time.Delta ) * WorldRotation;
 	}
 
@@ -68,9 +148,22 @@ public sealed class MainBossArm : Component
 		if ( !Detached )
 			return;
 
+		StopGroundTrail();
 		GameObject.SetParent( socket, false );
 		LocalTransform = heldPose;
+		pivotBlend = 0f;
+		UpdateVisualPivot();
 		socket = null;
+	}
+
+	public void MoveToSocket( Transform start, float fraction )
+	{
+		var destination = socket.WorldTransform.ToWorld( heldPose );
+
+		StopGroundTrail();
+		WorldTransform = start.LerpTo( destination, fraction );
+		pivotBlend = 1f - fraction;
+		UpdateVisualPivot();
 	}
 
 	public void Shoot( GameManager manager, float speed, float damage )

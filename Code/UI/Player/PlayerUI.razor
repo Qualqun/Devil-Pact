@@ -63,6 +63,11 @@
 				</div>
 			}
 		</div>
+
+		@if (activeBoss.IsValid())
+		{
+			<MainBossHUD @key="activeBoss" Boss="@activeBoss" />
+		}
 	}
 
 	@if (ShowWorldArrow && arrowVisible)
@@ -113,6 +118,8 @@
 	bool hasArrowTarget;
 	bool arrowVisible;
 	string arrowStyle;
+
+	MainBossPresentation activeBoss;
 
 	const float XpNotificationDuration = 1f;
 	const float XpNotificationRiseDistance = 56f;
@@ -276,6 +283,22 @@
 		});
 	}
 
+	MainBossPresentation GetActiveBoss()
+	{
+		if (GameState?.State == GameStateType.Playing)
+		{
+			foreach (var enemy in GameState.Enemies)
+			{
+				var boss = enemy.IsValid() ? enemy.GetComponent<MainBossPresentation>() : null;
+
+				if (boss.IsValid() && boss.Health.Current > 0f)
+					return boss;
+			}
+		}
+
+		return default;
+	}
+
 	protected override void OnUpdate()
 	{
 		base.OnUpdate();
@@ -284,6 +307,8 @@
 		{
 			GameState = Scene.GetAllComponents<GameState>().FirstOrDefault();
 		}
+
+		activeBoss = GetActiveBoss();
 
 		if (!PlayerState.IsValid())
 		{
@@ -410,7 +435,8 @@
 			arrowStyle
 		),
 		TeammatesHash(),
-		LaserHash()
+		LaserHash(),
+		activeBoss
 	);
 
 	protected override void OnDisabled()
