@@ -49,18 +49,13 @@
         "bonusRate": [
           {
             "type": "XP",
-            "percent": 95,
+            "percent": 96,
             "matAssociate": "art/asset/materiaux/experiencemat.vmat"
           },
           {
             "type": "LVL_UP",
             "percent": 4,
             "matAssociate": "art/asset/materiaux/levelupmat.vmat"
-          },
-          {
-            "type": "LIFE_UP",
-            "percent": 1,
-            "matAssociate": "art/asset/materiaux/hpupmat.vmat"
           }
         ],
         "levitateAmount": 10,

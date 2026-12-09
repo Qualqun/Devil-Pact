@@ -279,7 +279,7 @@
                 "__enabled": true,
                 "Flags": 0,
                 "consecutiveFreePositions": 4,
-                "distance": 175,
+                "distance": 200,
                 "height": 40,
                 "OnComponentDestroy": null,
                 "OnComponentDisabled": null,
@@ -289,7 +289,7 @@
                 "OnComponentUpdate": null,
                 "radius": 15,
                 "showGizmo": true,
-                "spacingMultiplier": 1.78,
+                "spacingMultiplier": 1.7823741,
                 "speedFactor": 0.9
               }
             ],
@@ -348,6 +348,7 @@
                 "CreateAttachments": false,
                 "CreateBoneObjects": true,
                 "DeformationMode": "Normal",
+                "LightmapOffset": null,
                 "LodOverride": null,
                 "LowDetailAnimation": false,
                 "MaterialGroup": null,

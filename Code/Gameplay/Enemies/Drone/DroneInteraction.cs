@@ -13,203 +13,143 @@ public sealed class DroneInteraction : Component
 	[Property, Range( 1f, 2f )] float spacingMultiplier { get; set; } = 1f;
 	[Property, Group( "Debug" )] bool showGizmo = false;
 
-	PlayerBehaviour playerBehaviour { get; set; }
+	PlayerBehaviour playerBehaviour;
+	Vector3 ringCenter;
+	bool[] hitObstacle;
 
-
-
-	bool[] hitObstacle = null;
-	Vector3[] positions = null;
-
+	float AngleStep => MathX.RadianToDegree( MathF.Atan( radius / distance ) ) * spacingMultiplier;
+	int PositionCount => (int)(360f / AngleStep);
 
 	protected override void OnStart()
 	{
-		base.OnStart();
-
 		playerBehaviour = GetComponentInParent<PlayerBehaviour>();
-
+		ringCenter = WorldPosition;
 	}
 
 	protected override void OnUpdate()
 	{
-		Vector3 inversePlayerVelocity = playerBehaviour.State.Velocity.WithZ( 0 ) * -1;
-		float speedSurround = MathF.Max( playerBehaviour.State.MoveSpeed, playerBehaviour.State.Velocity.Length ) * speedFactor;
+		Vector3 playerPosition = playerBehaviour.WorldPosition;
+		Vector3 toPlayer = (playerPosition - ringCenter).WithZ( 0 );
+		float speed = MathF.Max( playerBehaviour.State.MoveSpeed, playerBehaviour.State.Velocity.Length ) * speedFactor;
+		float step = MathF.Min( speed * Time.Delta, toPlayer.Length );
 
-		LocalPosition += inversePlayerVelocity * Time.Delta;
+		ringCenter = ringCenter.WithZ( playerPosition.z ) + toPlayer.Normal * step;
+		WorldPosition = ringCenter;
+	}
 
-		if ( LocalPosition.Length > 1f )
-		{
-			LocalPosition += (LocalPosition.Normal * -1 * speedSurround) * Time.Delta;
-		}
-		else
-		{
-			LocalPosition = Vector3.Zero;
-		}
-
-		base.OnUpdate();
-
+	public Vector3 GetWorldPosition( int index )
+	{
+		return WorldPosition + Rotation.FromYaw( AngleStep * index ) * Vector3.Forward * distance;
 	}
 
 	protected override void OnFixedUpdate()
 	{
-		positions = GetSpherePosition();
-		hitObstacle = new bool[positions.Length];
+		int count = PositionCount;
 
-		for ( int i = 0; i < positions.Length; i++ )
+		if ( hitObstacle?.Length != count )
+			hitObstacle = new bool[count];
+
+		for ( int i = 0; i < count; i++ )
 		{
-			SceneTraceResult sphereTrace = Scene.Trace.Sphere( radius, WorldPosition + positions[i], WorldPosition + positions[i] ).WithoutTags( "player", "enemy" ).Run();
+			Vector3 center = GetWorldPosition( i ) + Vector3.Up * height;
 
-			hitObstacle[i] = sphereTrace.Hit;
+			hitObstacle[i] = Scene.Trace.Sphere( radius, center, center ).WithoutTags( "player", "enemy" ).Run().Hit;
 		}
-
-		base.OnFixedUpdate();
 	}
 
 	protected override void DrawGizmos()
 	{
-		base.DrawGizmos();
+		if ( !showGizmo )
+			return;
 
+		Gizmo.Transform = global::Transform.Zero;
 
-		if ( showGizmo )
+		for ( int i = 0; i < PositionCount; i++ )
 		{
-			Vector3[] positions = GetSpherePosition();
+			Vector3 center = GetWorldPosition( i ) + Vector3.Up * height;
 
-			Gizmo.Transform = global::Transform.Zero;
+			if ( hitObstacle?.Length == PositionCount )
+				Gizmo.Draw.Color = hitObstacle[i] ? Color.Red : Color.Green;
+			else
+				Gizmo.Draw.Color = i < consecutiveFreePositions ? Color.Green : Color.White;
 
-			for ( int i = 0; i < positions.Length; i++ )
-			{
-
-				if ( hitObstacle != null )
-				{
-					Gizmo.Draw.Color = hitObstacle[i] ? Color.Red : Color.Green;
-				}
-				else
-				{
-					Gizmo.Draw.Color = i < consecutiveFreePositions ? Color.Green : Color.White;
-				}
-
-
-				Gizmo.Draw.LineSphere( WorldPosition + positions[i], radius );
-			}
-
+			Gizmo.Draw.LineSphere( center, radius );
 		}
-	}
-
-	Vector3[] GetSpherePosition()
-	{
-		float anglePerSphere = MathX.RadianToDegree( MathF.Atan( radius / distance ) ) * spacingMultiplier;
-		int nbSpheres = (int)(360 / anglePerSphere);
-
-		Vector3[] positions = new Vector3[nbSpheres];
-		Vector3 startPosition = Vector3.Forward * distance + Vector3.Up * height;
-
-		for ( int i = 0; i < nbSpheres; i++ )
-		{
-			positions[i] = LocalPosition + Rotation.FromYaw( anglePerSphere * i ) * startPosition;
-		}
-
-		return positions;
 	}
 
 	int NormalizeIndex( int index )
 	{
-		return index < 0 ? positions.Length - 1 : index % positions.Length;
+		int count = hitObstacle.Length;
+
+		return ((index % count) + count) % count;
 	}
 
-	Vector3 DronePosition( Vector3 localPosition )
+	public bool IsPositionBlocked( int index )
 	{
-		return localPosition - Vector3.Up * height;
+		return hitObstacle[NormalizeIndex( index )];
 	}
 
-
-	#region Public Methods
-
-	public bool PositionIsAvailable( int index )
+	public bool TryGetClosestPosition( Vector3 dronePosition, out int index )
 	{
-		index = NormalizeIndex( index );
-
-		return hitObstacle[index];
-	}
-
-	public Vector3 GetClosestPosition( Vector3 worldPos, out int iPos )
-	{
-		Vector3 closestPos = Vector3.Zero;
-		float closestDist = float.MaxValue;
+		float closestDistance = float.MaxValue;
 
 		if ( hitObstacle == null )
 			OnFixedUpdate();
 
-		iPos = -1;
+		index = -1;
 
-		for ( int i = 0; i < positions.Length; i++ )
+		for ( int i = 0; i < hitObstacle.Length; i++ )
 		{
-			float distance = Vector3.DistanceBetween( worldPos, positions[i] );
+			float candidateDistance = dronePosition.Distance( GetWorldPosition( i ) );
 
-			if ( !hitObstacle[i] && distance < closestDist )
+			if ( !hitObstacle[i] && candidateDistance < closestDistance )
 			{
-				iPos = i;
-				closestPos = positions[i];
-				closestDist = distance;
+				closestDistance = candidateDistance;
+				index = i;
 			}
 		}
 
-		return DronePosition( closestPos );
+		return index >= 0;
 	}
 
-	public bool NextPositionAvailable( int iPos, int direction, out int nextDirection, out int iNextPos, out Vector3 nextPosition )
+	public bool NextPositionAvailable( int index, int direction, out int nextDirection, out int nextIndex )
 	{
-		iNextPos = NormalizeIndex( iPos + direction );
-
 		nextDirection = direction;
-		nextPosition = DronePosition( positions[iNextPos] );
+		nextIndex = NormalizeIndex( index + direction );
 
-		if ( !hitObstacle[iNextPos] )
+		if ( !hitObstacle[nextIndex] )
 			return true;
 
-		nextDirection *= -1;
-		iNextPos = NormalizeIndex( iPos + nextDirection );
-		nextPosition = DronePosition( positions[iNextPos] );
+		nextDirection = -direction;
+		nextIndex = NormalizeIndex( index + nextDirection );
 
-		if ( !hitObstacle[iNextPos] )
-			return true;
-
-		return false;
+		return !hitObstacle[nextIndex];
 	}
 
-	public bool GetNewPosition( int baseIPos, int direction, out int iNewPos, out Vector3 newPosition )
+	public bool GetNewPosition( int index, int direction, out int nextIndex )
 	{
-		int tempIPos = NormalizeIndex( baseIPos + positions.Length / 2 );
-		int positionsChecked = 0;
+		int candidate = NormalizeIndex( index + hitObstacle.Length / 2 );
+		int freeCount = 0;
+		int required = Math.Max( 1, consecutiveFreePositions );
 
-		iNewPos = -1;
-		newPosition = Vector3.Zero;
+		nextIndex = -1;
 
-		for ( int i = 0; i < positions.Length; i++ )
+		if ( required > hitObstacle.Length )
+			return false;
+
+		for ( int i = 0; i < hitObstacle.Length + required - 1; i++ )
 		{
-			if ( positionsChecked >= consecutiveFreePositions )
-			{
-				iNewPos = NormalizeIndex( tempIPos - consecutiveFreePositions * direction );
-				newPosition = DronePosition( positions[iNewPos] );
+			freeCount = hitObstacle[candidate] ? 0 : freeCount + 1;
 
+			if ( freeCount == required )
+			{
+				nextIndex = NormalizeIndex( candidate - (required - 1) * direction );
 				return true;
 			}
 
-			if ( !hitObstacle[tempIPos] )
-			{
-				positionsChecked++;
-			}
-			else
-			{
-				positionsChecked = 0;
-			}
-
-			tempIPos = NormalizeIndex( tempIPos + direction );
+			candidate = NormalizeIndex( candidate + direction );
 		}
 
 		return false;
-
 	}
-
-
-	#endregion
-
 }

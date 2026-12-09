@@ -700,7 +700,7 @@ public sealed class GameManager : Component
 			xpObject = BonusPrefab.Clone( spawnPoint + offSet );
 			xpBehaviour = xpObject.GetComponent<BonusBehaviour>();
 
-			xpBehaviour.InitBonus();
+			xpBehaviour.InitBonus( GameState.Players );
 			xpBehaviour.amountExperience = AmountExperienceThisRound / Math.Clamp( EnemySpawner.NbEnemyThisRound, 1, int.MaxValue);
 			xpBehaviour.offset = ExperienceSpawnDist;
 			xpBehaviour.center = spawnPoint;

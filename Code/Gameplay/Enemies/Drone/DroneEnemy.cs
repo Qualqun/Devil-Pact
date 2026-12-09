@@ -28,11 +28,14 @@ public class DroneEnemy : BaseEnemyBehaviour
 	Task moveTask = null;
 
 	DroneInteraction playerLocked = null;
+	CancellationTokenSource shootCancellation;
+	CancellationTokenSource moveCancellation;
 	CancellationTokenSource cancellation;
 
 	bool canShoot = false;
 	int rotationDir = 0;
-	int iPos;
+	int lastReachedIndex = -1;
+	bool needsReposition;
 
 	public override void InitEnemy( int roundNb )
 	{
@@ -48,26 +51,49 @@ public class DroneEnemy : BaseEnemyBehaviour
 		if ( fallTask != null )
 			return;
 
-		if ( playerLocked == null )
+		if ( playerLocked is not null && (!playerLocked.IsValid() || !target.IsValid() || target.isDead) )
 		{
-			bool isInsideDist = targetDist <= target?.droneInteraction.distance;
+			CancelLockedActions();
+			playerLocked = null;
+			lastReachedIndex = -1;
+			needsReposition = false;
+			moveTask = null;
+			canShoot = false;
+			SetRotationDir( 0 );
 
+			agent.Enabled = true;
+			agent.Stop();
+		}
+
+		if ( playerLocked is null )
+		{
 			base.OnUpdate();
+
+			if ( noTarget )
+			{
+				agent.Stop();
+				return;
+			}
 
 			FollowPlayer();
 
-			if ( isInsideDist )
+			if ( target.droneInteraction.IsValid() && targetDist <= target.droneInteraction.distance )
 			{
-				Vector3 firstPosition;
+				if ( !target.droneInteraction.TryGetClosestPosition( WorldPosition, out int firstIndex ) )
+				{
+					agent.Stop();
+					return;
+				}
+
+				shootCancellation = new CancellationTokenSource();
+				moveCancellation = new CancellationTokenSource();
 
 				playerLocked = target.droneInteraction;
 				agent.Enabled = false;
 
-				firstPosition = playerLocked.GetClosestPosition( WorldPosition, out iPos );
+				moveTask = GoTo( firstIndex, moveCancellation.Token );
 
-				moveTask = GoTo( firstPosition, iPos );
-
-				AttackBehaviour( cancellation.Token );
+				AttackBehaviour( shootCancellation.Token );
 			}
 
 
@@ -76,8 +102,16 @@ public class DroneEnemy : BaseEnemyBehaviour
 		{
 			WorldRotation = Rotation.LookAt( (target.WorldPosition - WorldPosition).WithZ( 0 ) );
 
-			if ( moveTask == null )
+			if ( moveTask == null || moveTask.IsCompleted )
 			{
+				if ( needsReposition )
+				{
+					if ( playerLocked.TryGetClosestPosition( WorldPosition, out int recoveryIndex ) )
+						moveTask = GoTo( recoveryIndex, moveCancellation.Token );
+
+					return;
+				}
+
 				if ( rotationDir == 0 )
 					SetRotationDir( 1 );
 
@@ -88,8 +122,20 @@ public class DroneEnemy : BaseEnemyBehaviour
 		}
 	}
 
+	void CancelLockedActions()
+	{
+		shootCancellation?.Cancel();
+		shootCancellation?.Dispose();
+		shootCancellation = null;
+
+		moveCancellation?.Cancel();
+		moveCancellation?.Dispose();
+		moveCancellation = null;
+	}
+
 	protected override void OnDestroy()
 	{
+		CancelLockedActions();
 		base.OnDestroy();
 
 		cancellation?.Cancel();
@@ -144,7 +190,7 @@ public class DroneEnemy : BaseEnemyBehaviour
 
 			if ( timer >= burstFrequency )
 			{
-				await BurstShoot();
+				await BurstShoot( token );
 
 				timer = 0f;
 			}
@@ -153,14 +199,14 @@ public class DroneEnemy : BaseEnemyBehaviour
 		}
 	}
 
-	async Task BurstShoot()
+	async Task BurstShoot( CancellationToken token )
 	{
 		float timer = 0f;
 		float shootDuration = burstDuration / nbBulletBurst;
 
 		int nbShoot = 0;
 
-		while ( true )
+		while ( !token.IsCancellationRequested )
 		{
 			timer += canShoot ? Time.Delta : 0f;
 
@@ -213,104 +259,81 @@ public class DroneEnemy : BaseEnemyBehaviour
 
 	bool GetNextPosition()
 	{
-		if ( playerLocked.NextPositionAvailable( iPos, rotationDir, out int direction, out int iNextPos, out Vector3 nextPosition ) )
-		{
+		if ( !playerLocked.NextPositionAvailable( lastReachedIndex, rotationDir, out int direction, out int nextIndex ) )
+			return false;
 
-			SetRotationDir( direction );
+		SetRotationDir( direction );
+		moveTask = GoTo( nextIndex, moveCancellation.Token );
 
-			moveTask = GoTo( nextPosition, iNextPos );
-			iPos = iNextPos;
-
-			return true;
-		}
-
-		return false;
+		return true;
 	}
+
 	void FindNewPosition()
 	{
-		if ( playerLocked.GetNewPosition( iPos, rotationDir, out int iNewPos, out Vector3 newLocalPosition ) )
+		if ( playerLocked.GetNewPosition( lastReachedIndex, rotationDir, out int nextIndex ) )
 		{
-			float distance = Vector3.DistanceBetween( newLocalPosition.WithZ( 0 ), LocalPosition.WithZ( 0 ) );
-
-			Vector3 droneLocalPositon = (WorldPosition - target.WorldPosition).WithZ( 0 );
-			Vector3 direction = (newLocalPosition - droneLocalPositon).WithZ( 0 ).Normal;
-			Vector3 control = droneLocalPositon + direction * distance / 2f + Vector3.Up * heightFly;
-
-			moveTask = GoToHoverHead( newLocalPosition, control, iNewPos );
-			iPos = iNewPos;
+			moveTask = GoTo( nextIndex, moveCancellation.Token, flyOverhead: true );
 		}
 	}
 
-	async Task GoTo( Vector3 localTarget, int iNextPos )
+	async Task GoTo( int index, CancellationToken token, bool flyOverhead = false )
 	{
-		Vector3 startPosition = WorldPosition - target.WorldPosition;
-		Vector3 endPosition = localTarget;
+		Vector3 start = WorldPosition;
+		Vector3 initialDestination = playerLocked.GetWorldPosition( index );
+		Vector3 firstControl = start;
+		Vector3 secondControl = initialDestination;
+		float duration = start.Distance( initialDestination ) / rotationSpeed;
+		float elapsed = 0f;
 
-		float timer = 0f;
-		float duration = Vector3.DistanceBetween( startPosition, endPosition ) / rotationSpeed;
+		if ( !needsReposition )
+			canShoot = !flyOverhead;
 
-		while ( timer <= duration )
+		if ( flyOverhead )
 		{
-			float t = timer / duration;
+			float diameter = 2f * playerLocked.distance;
+			float span = (initialDestination - start).WithZ( 0 ).Length;
+			float height = diameter > 0f ? heightFly * Math.Clamp( span / diameter, 0f, 1f ) : 0f;
 
-			WorldPosition = target.WorldPosition + Vector3.Lerp( startPosition, endPosition, t );
-			timer += Time.Delta;
+			firstControl = Vector3.Lerp( start, initialDestination, 1f / 3f ) + Vector3.Up * height;
+			secondControl = Vector3.Lerp( start, initialDestination, 2f / 3f ) + Vector3.Up * height;
 
-			canShoot = true;
+			duration = (start.Distance( firstControl ) + firstControl.Distance( secondControl ) + secondControl.Distance( initialDestination )) / flightSpeed;
+			enemyPresentation.FlyOverHead( duration );
+		}
 
-			if ( playerLocked.PositionIsAvailable( iNextPos ) )
+		while ( !token.IsCancellationRequested && playerLocked.IsValid() )
+		{
+			Vector3 destination = playerLocked.GetWorldPosition( index );
+
+			if ( playerLocked.IsPositionBlocked( index ) )
 			{
-				FindNewPosition();
-
+				needsReposition = true;
 				return;
 			}
 
-
-			await Task.FrameEnd();
-		}
-
-		WorldPosition = target.WorldPosition + localTarget;
-		moveTask = null;
-
-	}
-	async Task GoToHoverHead( Vector3 localTarget, Vector3 localControl, int iNextPos )
-	{
-		Vector3 startPosition = WorldPosition - target.WorldPosition;
-		Vector3 endPosition = localTarget;
-
-		float timer = 0f;
-		float duration = Vector3.DistanceBetween( startPosition, endPosition ) / flightSpeed;
-
-		enemyPresentation.FlyOverHead( duration );
-
-		while ( timer <= duration )
-		{
-			float t = timer / duration;
-			float easedT = 1f - (float)Math.Pow( 1f - t, 3f );
-
-			WorldPosition = target.WorldPosition + Vector3.CubicBezier( startPosition, endPosition, localControl, localControl, t );
-
-			timer += Time.Delta;
-			canShoot = false;
-
-			if ( playerLocked.PositionIsAvailable( iNextPos ) )
+			if ( elapsed >= duration )
 			{
-				FindNewPosition();
-
-				return;
+				WorldPosition = destination;
+				lastReachedIndex = index;
+				needsReposition = false;
+				canShoot = true;
+				break;
 			}
 
+			float t = elapsed / duration;
+			Vector3 ringDisplacement = destination - initialDestination;
+			Vector3 pathPosition = flyOverhead
+				? Vector3.CubicBezier( start, initialDestination, firstControl, secondControl, t )
+				: Vector3.Lerp( start, initialDestination, t );
 
+			WorldPosition = pathPosition + ringDisplacement;
+
+			elapsed += Time.Delta;
 			await Task.FrameEnd();
 		}
 
-		enemyPresentation.Move( rotationDir );
-
-		WorldPosition = target.WorldPosition + localTarget;
-		moveTask = null;
+		if ( flyOverhead && !token.IsCancellationRequested )
+			enemyPresentation.Move( rotationDir );
 	}
 	#endregion
-
-
-
 }

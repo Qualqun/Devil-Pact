@@ -207,6 +207,7 @@
 
 		Random rng = new Random();
 		var player = GetLocalPlayer();
+		bool guaranteeExtraLife = player?.ClaimedBoosts.Count == 4;
 
 		// With the laser, bullet powers do nothing, and the laser itself only needs taking once
 		if (player != null && player.HasLaser)
@@ -217,7 +218,12 @@
 
 		for (int i = 0; i < 3 && pool.Count > 0; i++)
 		{
-			var power = RollPower(pool, rng);
+			// On the player's fifth draw, reserve the last slot if Extra Life hasn't appeared.
+			var power = guaranteeExtraLife && i == 2
+				? pool.FirstOrDefault(p => p.BoostType == BoostType.Lives)
+				: null;
+
+			power ??= RollPower(pool, rng);
 			pool.Remove(power);
 
 			Slots.Add(new CardSlot

@@ -18,7 +18,8 @@ public enum BoostType
 	Bounce,
 	Explosion,
 	HomingShot,
-	Laser
+	Laser,
+	OrbMagnet
 }
 
 public enum ModifierType
@@ -41,9 +42,11 @@ public sealed class PlayerState : Component
 	[Sync( SyncFlags.FromHost )] public int Lives { get; set; } = 5;
 	[Property, Sync] public int Experience { get; set; } = 0;
 	[Property, Sync] public bool Dead { get; set; } = false;
-	[Property, Sync] public int MaxExperience { get; set; } = 100;
+	[Property, Sync, Group( "Pact XP" ), Title( "Starting XP Threshold" )] public int MaxExperience { get; set; } = 100;
+	[Property, Group( "Pact XP" ), Title( "Growth per Card (%)" )] public float ExperienceGrowthPercent { get; set; } = 10f;
 	[Property, Sync] public int XpMultiplier { get; set; } = 3;
 	[Property, Sync] public float MoveSpeed { get; set; } = 250f;
+	[Property, Sync, Group( "XP Orbs" )] public float AttractionRadius { get; set; } = 120f;
 	[Property, Sync] public float TimeInvulnerability { get; set; } = 1f;
 	[Property, Sync] public float BaseFireRate { get; set; } = 4f;
 	[Property, Sync] public float BaseBulletDamage { get; set; } = 20f;
@@ -71,6 +74,8 @@ public sealed class PlayerState : Component
 	int spawnMaxExperience;
 	int spawnXpMultiplier;
 	float spawnMoveSpeed;
+	float spawnAttractionRadius;
+	const float OrbMagnetRangeBonus = 50f;
 	float spawnTimeInvulnerability;
 	float spawnBaseFireRate;
 	float spawnBaseBulletDamage;
@@ -98,9 +103,11 @@ public sealed class PlayerState : Component
 		spawnMaxHp = MaxHp;
 		spawnMaxLives = MaxLives;
 		spawnExperience = Experience;
-		spawnMaxExperience = MaxExperience;
+		spawnMaxExperience = System.Math.Max( 1, MaxExperience );
+		MaxExperience = spawnMaxExperience;
 		spawnXpMultiplier = XpMultiplier;
 		spawnMoveSpeed = MoveSpeed;
+		spawnAttractionRadius = AttractionRadius;
 		spawnTimeInvulnerability = TimeInvulnerability;
 		spawnBaseFireRate = BaseFireRate;
 		spawnBaseBulletDamage = BaseBulletDamage;
@@ -272,16 +279,17 @@ public sealed class PlayerState : Component
 	
 	public bool AddExperience( int amount )
 	{
-		Experience += amount;
+		long totalExperience = (long)Experience + amount;
+		int units = (int)(totalExperience / MaxExperience);
 
-		if( Experience >= MaxExperience)
-		{
-			Experience -= MaxExperience;
-			XpMultiplier += 1;
-			return true;
-		}
+		Experience = (int)(totalExperience % MaxExperience);
+		XpMultiplier += units;
 
-		return false;
+		// The pickup notification counts the first level gained.
+		if ( units > 1 && !IsProxy )
+			LevelsGained += units - 1;
+
+		return units > 0;
 	}
 
 	
@@ -345,6 +353,7 @@ public sealed class PlayerState : Component
 		MaxLives = spawnMaxLives;
 		MaxExperience = spawnMaxExperience;
 		MoveSpeed = spawnMoveSpeed;
+		AttractionRadius = spawnAttractionRadius;
 		TimeInvulnerability = spawnTimeInvulnerability;
 
 		BaseFireRate = spawnBaseFireRate;
@@ -376,10 +385,15 @@ public sealed class PlayerState : Component
 	[Authority]
 	public void ApplyBoost( BoostType boost )
 	{
+		double growthFactor = 1d + System.Math.Max( 0f, ExperienceGrowthPercent ) / 100d;
+
 		Host_ConsumeLevel();
 		Host_ApplyBoost( boost );
 
 		ClaimedBoosts.Add( boost );
+		double threshold = spawnMaxExperience * System.Math.Pow( growthFactor, ClaimedBoosts.Count );
+		MaxExperience = (int)System.Math.Min( int.MaxValue, System.Math.Round( threshold, System.MidpointRounding.AwayFromZero ) );
+
 		RunAchievements.OnPowerClaimed( ClaimedBoosts );
 
 		switch ( boost )
@@ -392,6 +406,9 @@ public sealed class PlayerState : Component
 				break;
 			case BoostType.MoveSpeed:
 				MoveSpeed += 25f;
+				break;
+			case BoostType.OrbMagnet:
+				AttractionRadius += OrbMagnetRangeBonus;
 				break;
 			case BoostType.FireRate:
 				BaseFireRate += 1f;
@@ -465,6 +482,9 @@ public sealed class PlayerState : Component
 				break;
 			case BoostType.MoveSpeed:
 				Add( "Move Speed", MoveSpeed, MoveSpeed + 25f );
+				break;
+			case BoostType.OrbMagnet:
+				Add( "Collection Range", AttractionRadius, AttractionRadius + OrbMagnetRangeBonus );
 				break;
 			case BoostType.FireRate:
 				Add( "Fire Rate", FireRate, (BaseFireRate + 1f) * FireRateMultiplier );
