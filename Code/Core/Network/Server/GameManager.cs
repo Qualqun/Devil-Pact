@@ -243,7 +243,17 @@ public sealed class GameManager : Component
 		playerBehaviour.gameManager = this;
 
 		player.NetworkSpawn( connection );
+		RefreshPlayerReadiness();
 		Log.Info( $"[GameManager] Spawned player for {connection.DisplayName}" );
+	}
+
+	public void RemoveDisconnectedPlayer( Connection connection )
+	{
+		if ( !Networking.IsHost || !GameState.IsValid() )
+			return;
+
+		GameState.Players.RemoveAll( player => !player.IsValid() || player.Network.OwnerId == connection.Id );
+		RefreshPlayerReadiness();
 	}
 
 	public void PlayerEnteredStartArea( PlayerBehaviour player )
@@ -258,17 +268,7 @@ public sealed class GameManager : Component
 			return;
 
 		player.isInStartZone = true;
-		GameState.Server_SetPlayerReadyCount( GameState.PlayerReadyCount + 1 );
-
-		if ( GameState.State == GameStateType.WaitingForPlayers )
-		{
-			if ( GameState.Players.Count > 0 && GameState.PlayerReadyCount >= GameState.Players.Count )
-			{
-				GameState.Server_SetPhaseTimer( TimeStart );
-				GameState.Server_SetGameState( GameStateType.Starting );
-				Log.Info( "[GameManager] Game starting countdown..." );
-			}
-		}
+		RefreshPlayerReadiness();
 	}
 
 	public void PlayerLeftStartArea( PlayerBehaviour player )
@@ -283,16 +283,28 @@ public sealed class GameManager : Component
 			return;
 
 		player.isInStartZone = false;
-		GameState.Server_SetPlayerReadyCount( GameState.PlayerReadyCount - 1 );
+		RefreshPlayerReadiness();
+	}
 
-		if ( GameState.State == GameStateType.Starting )
+	void RefreshPlayerReadiness()
+	{
+		var players = GameState.Players;
+		int readyCount = players.Count( player => player.IsValid() && player.isInStartZone );
+		int playerCount = players.Count( player => player.IsValid() );
+		bool allReady = playerCount > 0 && readyCount == playerCount;
+
+		GameState.Server_SetPlayerCount( playerCount );
+		GameState.Server_SetPlayerReadyCount( readyCount );
+
+		if ( GameState.State == GameStateType.WaitingForPlayers && allReady )
 		{
-			if ( GameState.PlayerReadyCount < GameState.Players.Count )
-			{
-				GameState.Server_SetPhaseTimer( 0f );
-				GameState.Server_SetGameState( GameStateType.WaitingForPlayers );
-				Log.Info( "[GameManager] Game starting countdown canceled." );
-			}
+			GameState.Server_SetPhaseTimer( TimeStart );
+			GameState.Server_SetGameState( GameStateType.Starting );
+		}
+		else if ( GameState.State == GameStateType.Starting && !allReady )
+		{
+			GameState.Server_SetPhaseTimer( 0f );
+			GameState.Server_SetGameState( GameStateType.WaitingForPlayers );
 		}
 	}
 
@@ -644,30 +656,35 @@ public sealed class GameManager : Component
 
 
 	[Rpc.Host]
-	public void EnemyTakeDamage( GameObject enemyObj, float amount )
+	public void EnemyTakeDamage( GameObject enemyObj, float amount, Vector3 hitPosition , PlayerState playerState = null )
 	{
-		if ( enemyObj == null || !enemyObj.IsValid ) return;
+		if ( !enemyObj.IsValid() )
+			return;
 
 		BaseEnemyBehaviour enemy = enemyObj.GetComponent<BaseEnemyBehaviour>();
 
-		if ( enemy == null )
+		if ( enemy == null || enemy.hp <= 0f )
 			return;
 
-		// The enemy is only destroyed at the end of the frame, so two bullets can land on a dead one
-		bool wasAlive = enemy.hp > 0f;
+		bool isCritical = false;
+		float damage = amount;
 
-		enemy.TakeDamage( amount );
+		if ( playerState.IsValid() )
+		{
+			isCritical = Game.Random.NextDouble() < playerState.CritChance;
+			damage *= playerState.CritMultiplier;
 
-		if ( wasAlive && enemy.hp <= 0f )
-			GetPlayerOwnedBy( Rpc.Caller )?.State?.Owner_AddKill();
-	}
+			playerState.AddDamageDealt( damage );
+		}
 
-	PlayerBehaviour GetPlayerOwnedBy( Connection connection )
-	{
-		if ( connection == null )
-			return null;
 
-		return GetAllPlayers().FirstOrDefault( player => player.Network.OwnerId == connection.Id );
+
+		UiManager?.HitNumbers?.ShowNumberForEnemy( damage, hitPosition, enemyObj, isCritical );
+		enemy.TakeDamage( damage );
+
+
+		if ( enemy.hp <= 0f && playerState.IsValid() )
+			playerState.Owner_AddKill();
 	}
 
 	#endregion
@@ -701,7 +718,7 @@ public sealed class GameManager : Component
 			xpBehaviour = xpObject.GetComponent<BonusBehaviour>();
 
 			xpBehaviour.InitBonus( GameState.Players );
-			xpBehaviour.amountExperience = AmountExperienceThisRound / Math.Clamp( EnemySpawner.NbEnemyThisRound, 1, int.MaxValue);
+			xpBehaviour.amountExperience = AmountExperienceThisRound / Math.Clamp( EnemySpawner.NbEnemyThisRound, 1, int.MaxValue );
 			xpBehaviour.offset = ExperienceSpawnDist;
 			xpBehaviour.center = spawnPoint;
 			xpBehaviour.angle = angle * i;

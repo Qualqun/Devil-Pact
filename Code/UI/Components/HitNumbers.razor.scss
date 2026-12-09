@@ -11,8 +11,9 @@ HitNumbers
 	.hit-number
 	{
 		position: absolute;
-		transform: translate(-50%, -100%);
-		transform-origin: 50% 100%;
+		flex-direction: column;
+		align-items: center;
+		transform-origin: 100% 100%;
 		font-family: Poppins;
 		font-size: 38px;
 		font-weight: 800;
@@ -21,5 +22,18 @@ HitNumbers
 		text-shadow: 0px 2px 3px rgba(0, 0, 0, 0.95);
 		white-space: nowrap;
 		pointer-events: none;
+	}
+
+	.hit-number.critical
+	{
+		transform-origin: 0% 100%;
+		color: #ffdf00;
+
+		.crit-caption
+		{
+			font-family: 'Demonized';
+			flex-shrink: 0;
+			font-weight: 400;
+		}
 	}
 }

@@ -54,6 +54,8 @@ public sealed class PlayerState : Component
 	[Property, Sync] public float BaseBulletSpeed { get; set; } = 700f;
 	[Property, Sync( SyncFlags.FromHost )] public bool RewardTaken { get; set; } = false;
 	[Property, Sync] public float FireRateMultiplier { get; set; } = 1f;
+	[Property, Sync, Range( 0f, 1f )] public float CritChance { get; set; } = 0.05f;
+	[Property, Sync] public float CritMultiplier { get; set; } = 1.4f;
 	[Property, Sync] public float DamageMultiplier { get; set; } = 1f;
 	[Property, Sync] public float SizeMultiplier { get; set; } = 1f;
 	[Property, Sync] public NetList<ModifierType> ActiveModifiers { get; set; } = new();
@@ -79,6 +81,8 @@ public sealed class PlayerState : Component
 	float spawnTimeInvulnerability;
 	float spawnBaseFireRate;
 	float spawnBaseBulletDamage;
+	float spawnCritChance;
+	float spawnCritMultiplier;
 	float spawnBaseBulletSize;
 	float spawnBaseBulletSpeed;
 
@@ -111,6 +115,8 @@ public sealed class PlayerState : Component
 		spawnTimeInvulnerability = TimeInvulnerability;
 		spawnBaseFireRate = BaseFireRate;
 		spawnBaseBulletDamage = BaseBulletDamage;
+		spawnCritChance = CritChance;
+		spawnCritMultiplier = CritMultiplier;
 		spawnBaseBulletSize = BaseBulletSize;
 		spawnBaseBulletSpeed = BaseBulletSpeed;
 	}
@@ -126,6 +132,7 @@ public sealed class PlayerState : Component
 	public int LevelsGained { get; private set; }
 	public List<BoostType> ClaimedBoosts { get; private set; } = new();
 
+	[Rpc.Owner]
 	public void AddDamageDealt( float amount ) => DamageDealt += amount;
 	public void AddDeath() => Deaths++;
 	public void AddLevelGained() => LevelsGained++;
@@ -358,6 +365,8 @@ public sealed class PlayerState : Component
 
 		BaseFireRate = spawnBaseFireRate;
 		BaseBulletDamage = spawnBaseBulletDamage;
+		CritChance = spawnCritChance;
+		CritMultiplier = spawnCritMultiplier;
 		BaseBulletSize = spawnBaseBulletSize;
 		BaseBulletSpeed = spawnBaseBulletSpeed;
 

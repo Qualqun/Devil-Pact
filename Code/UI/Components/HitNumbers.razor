@@ -11,7 +11,13 @@
 	{
 		if ( number.Visible )
 		{
-			<div @key="number" class="hit-number" style="@number.Style">@number.Text</div>
+			<div @key="number" class="hit-number @(number.IsCritical ? "critical" : "")" style="@number.Style">
+				@if ( number.IsCritical )
+				{
+					<label class="crit-caption" style="@number.CaptionStyle">Crit</label>
+				}
+				<label>@number.Text</label>
+			</div>
 		}
 	}
 </root>
@@ -31,9 +37,8 @@
 	[Property] public float SizeSensitivity { get; set; } = 0.75f;
 
 	private readonly List<FloatingNumber> numbers = new();
-	private readonly Dictionary<GameObject, EnemyHistory> histories = new();
-	private readonly List<GameObject> expiredEnemies = new();
-	private readonly Random random = new();
+	private readonly Dictionary<(GameObject Enemy, bool IsCritical), EnemyHistory> histories = new();
+	private readonly List<(GameObject Enemy, bool IsCritical)> expiredHistories = new();
 	private bool contentChanged;
 
 	private sealed class EnemyHistory
@@ -45,6 +50,7 @@
 
 	private sealed class FloatingNumber
 	{
+		public bool IsCritical;
 		public string Text;
 		public double Value;
 		public Vector3 WorldPosition;
@@ -53,6 +59,7 @@
 		public float Height;
 		public float SolidRatio;
 		public float FontSize;
+		public string CaptionStyle => FormattableString.Invariant( $"font-size: {FontSize * 0.67f:0.##}px;" );
 		public float Punch;
 		public float PunchTime;
 		public float HorizontalTravel;
@@ -70,15 +77,15 @@
 	// Use instead of ShowNumber when the caller can supply the actual hit object.
 		// Never call both for one impact. Position alone cannot identify an enemy.
 	[Rpc.Broadcast]
-	public void ShowNumberForEnemy( float value, Vector3 worldPosition, GameObject enemy )
+	public void ShowNumberForEnemy( float value, Vector3 worldPosition, GameObject enemy, bool isCritical = false )
 	{
-		AddNumber( value, worldPosition, enemy );
+		AddNumber( value, worldPosition, enemy, isCritical );
 	}
 
 	private static float Setting( float value, float fallback, float min, float max )
 		=> float.IsFinite( value ) ? Math.Clamp( value, min, max ) : fallback;
 
-	private void AddNumber( float value, Vector3 worldPosition, GameObject enemy )
+	private void AddNumber( float value, Vector3 worldPosition, GameObject enemy, bool isCritical = false )
 	{
 		if ( !float.IsFinite( value ) || !float.IsFinite( worldPosition.x )
 			|| !float.IsFinite( worldPosition.y ) || !float.IsFinite( worldPosition.z ) )
@@ -90,10 +97,12 @@
 		float fontSize = Setting( BaseFontSize, 38f, minSize, maxSize );
 		if ( enemy.IsValid() )
 		{
-			if ( !histories.TryGetValue( enemy, out history ) )
+			var key = (enemy, isCritical);
+
+			if ( !histories.TryGetValue( key, out history ) )
 			{
 				history = new EnemyHistory();
-				histories.Add( enemy, history );
+				histories.Add( key, history );
 			}
 
 			int capacity = Math.Clamp( DamageHistorySize, 1, 256 );
@@ -131,6 +140,7 @@
 		var number = new FloatingNumber
 		{
 			Value = value,
+			IsCritical = isCritical,
 			Text = value.ToString( "0.##", CultureInfo.InvariantCulture ),
 			WorldPosition = worldPosition,
 			Lifetime = Setting( HitLifetime, 0.8f, 0.01f, 60f ),
@@ -139,12 +149,13 @@
 			FontSize = fontSize,
 			Punch = Setting( PunchIntensity, 0.28f, 0f, 2f ),
 			PunchTime = Setting( PunchDuration, 0.16f, 0.01f, 10f ),
-			HorizontalTravel = (random.Next( 2 ) == 0 ? -1f : 1f)
+			HorizontalTravel = (isCritical ? 1f : -1f)
 				* Setting( HorizontalSpread, 30f, 0f, 2000f )
 		};
 		numbers.Add( number );
 		contentChanged = true;
-		if ( history != null ) history.Current = number;
+		if ( history != null )
+			history.Current = number;
 	}
 
 	protected override void OnPreRender()
@@ -154,12 +165,12 @@
 		// Histories survive individual numbers, but never retain destroyed enemies.
 		foreach ( var entry in histories )
 		{
-			if ( !entry.Key.IsValid() ) expiredEnemies.Add( entry.Key );
+			if ( !entry.Key.Enemy.IsValid() ) expiredHistories.Add( entry.Key );
 			else if ( entry.Value.Current is { } current && current.Age >= current.Lifetime * current.SolidRatio )
 				entry.Value.Current = null;
 		}
-		foreach ( var enemy in expiredEnemies ) histories.Remove( enemy );
-		expiredEnemies.Clear();
+		foreach ( var key in expiredHistories ) histories.Remove( key );
+		expiredHistories.Clear();
 
 		if ( numbers.Count == 0 )
 			return;
@@ -203,12 +214,13 @@
 			float scale = 1f + number.Punch * MathF.Sin( punchProgress * MathF.PI );
 			// Linear time progression: peak height at half-life, then return to the starting level.
 			// Parameters and horizontal direction are fixed at birth, including during accumulation.
-			float offsetX = number.HorizontalTravel * progress;
+			int anchorX = number.IsCritical ? 0 : -100;
+			float offsetX = (number.IsCritical ? 6f : -6f) + number.HorizontalTravel * progress;
 			float offsetY = -4f * number.Height * progress * (1f - progress);
 
 			// Percentages preserve world projection across UI resolutions; the rise is in UI pixels.
 			string style = FormattableString.Invariant(
-				$"left: {screen.x * 100f:0.###}%; top: {screen.y * 100f:0.###}%; margin-left: {offsetX:0.##}px; margin-top: {offsetY:0.##}px; font-size: {number.FontSize:0.##}px; transform: translate(-50%, -100%) scale({scale:0.###}); opacity: {opacity:0.###};" );
+				$"left: {screen.x * 100f:0.###}%; top: {screen.y * 100f:0.###}%; margin-left: {offsetX:0.##}px; margin-top: {offsetY:0.##}px; font-size: {number.FontSize:0.##}px; transform: translate({anchorX}%, -100%) scale({scale:0.###}); opacity: {opacity:0.###};" );
 			changed |= number.Style != style;
 			number.Style = style;
 		}
@@ -233,7 +245,7 @@
 	{
 		numbers.Clear();
 		histories.Clear();
-		expiredEnemies.Clear();
+		expiredHistories.Clear();
 		contentChanged = false;
 	}
 }

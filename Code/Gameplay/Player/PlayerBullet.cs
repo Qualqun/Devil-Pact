@@ -138,12 +138,7 @@ public sealed class PlayerBullet : Component
 
 
 				enemyHit.Add( collideObj );
-				gameManager.EnemyTakeDamage( collideObj, bulletInfo.damage );
-				gameManager.UiManager.HitNumbers.ShowNumberForEnemy( bulletInfo.damage, traceResult.HitPosition, collideObj );
-
-				bulletInfo.shooter?.AddDamageDealt( bulletInfo.damage );
-
-
+				gameManager.EnemyTakeDamage( collideObj, bulletInfo.damage, traceResult.HitPosition, bulletInfo.shooter );
 			}
 
 			if ( updateNextStep )

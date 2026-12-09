@@ -31,21 +31,9 @@ public sealed class PlayerLaser : Component
 
 	#endregion
 
-	#region Hit numbers
-
-	// Many small ticks would flood the screen with numbers, so each enemy's ticks are summed and shown this often
-	const float NumberInterval = 0.25f;
-
-	class HitNumber
-	{
-		public float Damage;
-		public Vector3 Position;
-		public TimeSince SinceShown;
-	}
-
-	readonly Dictionary<GameObject, HitNumber> hitNumbers = new();
-
-	#endregion
+	const float HitFxInterval = 0.25f;
+	GameObject lastHitFxTarget;
+	TimeUntil nextHitFx;
 
 	#region Heat gauge
 
@@ -102,7 +90,7 @@ public sealed class PlayerLaser : Component
 
 		if ( !firing )
 		{
-			FlushHitNumbers( Vector3.Zero, true );
+			lastHitFxTarget = null;
 			return;
 		}
 
@@ -121,8 +109,6 @@ public sealed class PlayerLaser : Component
 
 		if ( nextTick <= 0f )
 			Tick( target, end );
-
-		FlushHitNumbers( direction, false );
 	}
 
 	void UpdateHeat( ref bool firing )
@@ -179,45 +165,13 @@ public sealed class PlayerLaser : Component
 		if ( target == null )
 			return;
 
-		Player.gameManager.EnemyTakeDamage( target, damage );
-		State.AddDamageDealt( damage );
+		Player.gameManager.EnemyTakeDamage( target, damage, position, State );
 
-		if ( !hitNumbers.TryGetValue( target, out var number ) )
+		if ( target != lastHitFxTarget || nextHitFx <= 0f )
 		{
-			// A new target shows its first number right away
-			number = new HitNumber { SinceShown = NumberInterval };
-			hitNumbers[target] = number;
-		}
-
-		number.Damage += damage;
-		number.Position = position;
-	}
-
-	// Shows each enemy's summed damage as one number, with the impact FX, every NumberInterval
-	void FlushHitNumbers( Vector3 direction, bool all )
-	{
-		if ( hitNumbers.Count == 0 )
-			return;
-
-		foreach ( var enemy in hitNumbers.Keys.ToList() )
-		{
-			var number = hitNumbers[enemy];
-			bool valid = enemy.IsValid();
-
-			if ( valid && number.Damage > 0f && (all || number.SinceShown >= NumberInterval) )
-			{
-				Player.gameManager.UiManager.HitNumbers.ShowNumberForEnemy( number.Damage, number.Position, enemy );
-
-				if ( !all )
-					GameObject.GetPrefab( HitFxPrefab )?.Clone( number.Position, Rotation.LookAt( -direction ) );
-
-				number.Damage = 0f;
-				number.SinceShown = 0f;
-			}
-
-			// Forget enemies that died or left the beam once their last number is out
-			if ( !valid || all || (number.Damage <= 0f && number.SinceShown > NumberInterval * 2f) )
-				hitNumbers.Remove( enemy );
+			GameObject.GetPrefab( HitFxPrefab )?.Clone( position, Rotation.LookAt( -Player.AimDirection ) );
+			lastHitFxTarget = target;
+			nextHitFx = HitFxInterval;
 		}
 	}
 }

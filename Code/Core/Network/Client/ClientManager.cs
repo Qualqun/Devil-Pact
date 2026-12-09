@@ -32,14 +32,15 @@ public class ClientManager : Component, Component.INetworkListener
 		Log.Info( $"[ClientManager] New player active: {connection.DisplayName} | Is local : {connection == Connection.Local} | Is host {connection == Connection.Host}" );
 
 		GameManager?.SpawnPlayer( connection );
-		GameManager?.GameState?.Server_SetPlayerCount( Connection.All.Count );
-
 	}
 
 	// When a player is disconnected
 	public void OnDisconnected( Connection connection )
 	{
 		Log.Info( $"[ClientManager] Player disconnected: {connection.DisplayName}" );
+
+		if ( Networking.IsHost )
+			GameManager?.RemoveDisconnectedPlayer( connection );
 	}
 
 	// When a client became a host (in case it was a simple client)
