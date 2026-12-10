@@ -19,7 +19,9 @@ public enum BoostType
 	Explosion,
 	HomingShot,
 	Laser,
-	OrbMagnet
+	OrbMagnet,
+	Flamethrower,
+	FlameWidth
 }
 
 public enum ModifierType
@@ -31,7 +33,8 @@ public enum ModifierType
 	Bounce,
 	Explosion,
 	HomingShot,
-	Laser
+	Laser,
+	Flamethrower
 }
 
 public sealed class PlayerState : Component
@@ -184,25 +187,25 @@ public sealed class PlayerState : Component
 		base.OnStart();
 
 		if ( !IsProxy )
-			GiveDebugLaser();
+			GiveDebugWeapon();
 	}
 
-	void GiveDebugLaser()
+	void GiveDebugWeapon()
 	{
-		if ( DebugStartWithLaser && !HasLaser )
+		if ( DebugStartWithFlamethrower && !HasFlamethrower )
+			AddModifier( ModifierType.Flamethrower );
+		else if ( DebugStartWithLaser && !HasLaser )
 			AddModifier( ModifierType.Laser );
 	}
 
-	[Description( "Powers that shape or change bullets, which a continuous beam has no use for. The beam never goes through enemies, so Piercing is one of them." )]
+	[Description( "Powers that shape or change bullets, which a continuous beam has no use for. Piercing and Bounce are kept: the beam goes through enemies and bounces off walls with them." )]
 	public static bool IsIncompatibleWithLaser( BoostType boost )
 	{
 		switch ( boost )
 		{
-			case BoostType.Percing:
 			case BoostType.Shotgun:
 			case BoostType.Uzi:
 			case BoostType.Sniper:
-			case BoostType.Bounce:
 			case BoostType.HomingShot:
 			case BoostType.Explosion:
 				return true;
@@ -246,9 +249,12 @@ public sealed class PlayerState : Component
 	{
 		int sniperStacks = ActiveModifiers.Count( m => m == ModifierType.Sniper );
 
-		// The Sniper card also gave bullet speed, take it back with it (its Piercing goes with the others)
+		// The Sniper card also gave bullet speed and a Piercing stack, take both back with it
 		for ( int i = 0; i < sniperStacks; i++ )
+		{
 			BaseBulletSpeed -= 100f;
+			ActiveModifiers.Remove( ModifierType.Percing );
+		}
 
 		foreach ( BoostType boost in GetLaserRemovals() )
 		{
@@ -262,6 +268,72 @@ public sealed class PlayerState : Component
 		FireRateMultiplier = 1f;
 		DamageMultiplier = 1f;
 	}
+
+	#endregion
+
+	#region Flamethrower
+
+	[Description( "Direct flamethrower damage per second compared to the gun. Lower than the gun because it hits a whole cone and leaves a burn on top." )]
+	public const float FlamethrowerDpsFactor = 0.8f;
+
+	public bool HasFlamethrower => ActiveModifiers.Contains( ModifierType.Flamethrower );
+
+	public float FlamethrowerDps => BulletDamage * FireRate * FlamethrowerDpsFactor;
+
+	[Property, Group( "Debug" ), Description( "Spawns the player already holding the Flamethrower, to test it. Remove before committing." )]
+	public bool DebugStartWithFlamethrower { get; set; } = false;
+
+	public const float FlameBaseRange = 200f;
+	[Description( "Range each Bullet Speed card gives while holding the Flamethrower." )]
+	public const float FlameRangeBonus = 40f;
+
+	// Half of the cone: 15 means a 30° cone
+	public const float FlameBaseHalfAngle = 15f;
+	[Description( "Half-angle each Wide Nozzle card adds, so +8° on the whole cone." )]
+	public const float FlameHalfAngleBonus = 4f;
+	public const float FlameMaxHalfAngle = 45f;
+
+	[Sync] public float FlameRange { get; set; } = FlameBaseRange;
+	[Sync] public float FlameHalfAngle { get; set; } = FlameBaseHalfAngle;
+
+	public bool FlameWidthMaxed => FlameHalfAngle >= FlameMaxHalfAngle;
+
+	[Description( "Powers the player holds right now that taking the Flamethrower would remove: the Laser and every bullet power." )]
+	public List<BoostType> GetFlamethrowerRemovals()
+	{
+		var removals = new List<BoostType>();
+
+		if ( HasLaser )
+			removals.Add( BoostType.Laser );
+
+		foreach ( BoostType boost in System.Enum.GetValues<BoostType>() )
+		{
+			var modifier = ToModifier( boost );
+
+			if ( modifier.HasValue && ActiveModifiers.Contains( modifier.Value ) )
+				removals.Add( boost );
+		}
+
+		return removals;
+	}
+
+	void RemoveFlamethrowerIncompatibles()
+	{
+		int sniperStacks = ActiveModifiers.Count( m => m == ModifierType.Sniper );
+
+		// The Sniper card also gave bullet speed, take it back with it
+		BaseBulletSpeed -= 100f * sniperStacks;
+
+		foreach ( ModifierType modifier in ActiveModifiers.Where( m => m != ModifierType.Flamethrower ).ToList() )
+			ActiveModifiers.Remove( modifier );
+
+		// Only the weapon cards touch the multipliers
+		FireRateMultiplier = 1f;
+		DamageMultiplier = 1f;
+	}
+
+	[Description( "Powers that shape or change bullets. The flames ignore all of them." )]
+	public static bool IsBulletPower( BoostType boost ) => ToModifier( boost ).HasValue;
 
 	#endregion
 
@@ -374,10 +446,13 @@ public sealed class PlayerState : Component
 		DamageMultiplier = 1f;
 		SizeMultiplier = 1f;
 
+		FlameRange = FlameBaseRange;
+		FlameHalfAngle = FlameBaseHalfAngle;
+
 		Dead = false;
 
 		ActiveModifiers.Clear();
-		GiveDebugLaser();
+		GiveDebugWeapon();
 		ResetRunStats();
 	}
 
@@ -428,8 +503,12 @@ public sealed class PlayerState : Component
 			case BoostType.BulletDamage:
 				BaseBulletDamage += 5f;
 				break;
+			// The flames have no bullets: the card makes them reach further instead
 			case BoostType.BulletSpeed:
-				BaseBulletSpeed += 100f;
+				if ( HasFlamethrower )
+					FlameRange += FlameRangeBonus;
+				else
+					BaseBulletSpeed += 100f;
 				break;
 
 			case BoostType.Shotgun:
@@ -465,7 +544,19 @@ public sealed class PlayerState : Component
 
 			case BoostType.Laser:
 				RemoveLaserIncompatibles();
+
+				while ( ActiveModifiers.Contains( ModifierType.Flamethrower ) )
+					ActiveModifiers.Remove( ModifierType.Flamethrower );
+
 				AddModifier( ModifierType.Laser );
+				break;
+
+			case BoostType.Flamethrower:
+				RemoveFlamethrowerIncompatibles();
+				AddModifier( ModifierType.Flamethrower );
+				break;
+			case BoostType.FlameWidth:
+				FlameHalfAngle = System.MathF.Min( FlameHalfAngle + FlameHalfAngleBonus, FlameMaxHalfAngle );
 				break;
 		}
 	}
@@ -505,7 +596,10 @@ public sealed class PlayerState : Component
 				Add( "Damage", BulletDamage, (BaseBulletDamage + 5f) * DamageMultiplier );
 				break;
 			case BoostType.BulletSpeed:
-				Add( "Bullet Speed", BulletSpeed, BulletSpeed + 100f );
+				if ( HasFlamethrower )
+					Add( "Flame Range", FlameRange, FlameRange + FlameRangeBonus );
+				else
+					Add( "Bullet Speed", BulletSpeed, BulletSpeed + 100f );
 				break;
 
 			case BoostType.Shotgun:
@@ -544,6 +638,19 @@ public sealed class PlayerState : Component
 				Add( "DPS", gunDps, laserDps );
 				break;
 			}
+
+			// Direct damage per second against the current weapon, before the burn it leaves
+			case BoostType.Flamethrower:
+			{
+				float currentDps = HasLaser ? LaserDps : BulletDamage * FireRate;
+				float flameDps = BaseBulletDamage * BaseFireRate * FlamethrowerDpsFactor;
+
+				Add( "DPS", currentDps, flameDps );
+				break;
+			}
+			case BoostType.FlameWidth:
+				Add( "Flame Cone", FlameHalfAngle * 2f, System.MathF.Min( FlameHalfAngle + FlameHalfAngleBonus, FlameMaxHalfAngle ) * 2f );
+				break;
 		}
 
 		return lines;

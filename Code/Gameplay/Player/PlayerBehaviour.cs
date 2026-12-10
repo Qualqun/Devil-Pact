@@ -29,6 +29,7 @@ public sealed class PlayerBehaviour : Component, Component.ICollisionListener
 
 	// The Laser power has its own component, fed from Fire() once the player holds it
 	PlayerLaser laser;
+	PlayerFlamethrower flamethrower;
 
 	[Description( "Whether the gun may fire right now: not dead and not locked by a pending fire rate timer." )]
 	public bool CanShoot => canShoot && !isDead;
@@ -43,6 +44,7 @@ public sealed class PlayerBehaviour : Component, Component.ICollisionListener
 
 		droneInteraction = GetComponentInChildren<DroneInteraction>();
 		laser = Components.Get<PlayerLaser>();
+		flamethrower = Components.Get<PlayerFlamethrower>();
 
 		if ( laser == null )
 			Log.Warning( "[PlayerBehaviour] No PlayerLaser on the player prefab, the Laser power won't fire" );
@@ -147,6 +149,12 @@ public sealed class PlayerBehaviour : Component, Component.ICollisionListener
 		if ( State.HasLaser && laser.IsValid() )
 		{
 			laser.Fire();
+			return;
+		}
+
+		if ( State.HasFlamethrower && flamethrower.IsValid() )
+		{
+			flamethrower.Fire();
 			return;
 		}
 

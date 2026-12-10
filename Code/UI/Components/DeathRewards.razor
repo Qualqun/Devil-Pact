@@ -102,15 +102,20 @@
 {
 	[Property] public PlayerState PlayerState { get; set; }
 
-	// "REMOVES UZI · RICOCHET" on the laser card when the player holds powers it doesn't work with
-	private static string LaserRemovalTag(PlayerState player, Power power)
+	// "REMOVES UZI · RICOCHET" on a weapon card when the player holds powers it doesn't work with
+	private static string WeaponRemovalTag(PlayerState player, Power power)
 	{
-		if (player == null || power.BoostType != BoostType.Laser)
+		if (player == null)
 			return null;
 
-		var removals = player.GetLaserRemovals();
+		var removals = power.BoostType switch
+		{
+			BoostType.Laser => player.GetLaserRemovals(),
+			BoostType.Flamethrower => player.GetFlamethrowerRemovals(),
+			_ => null
+		};
 
-		if (removals.Count == 0)
+		if (removals == null || removals.Count == 0)
 			return null;
 
 		var powers = ResourceLibrary.GetAll<Power>().Where(p => p != null).ToList();
@@ -213,6 +218,14 @@
 		if (player != null && player.HasLaser)
 			pool.RemoveAll(p => p.BoostType == BoostType.Laser || PlayerState.IsIncompatibleWithLaser(p.BoostType));
 
+		// The flamethrower ignores every bullet power, the laser would fight it for the trigger, and it only needs taking once
+		if (player != null && player.HasFlamethrower)
+			pool.RemoveAll(p => p.BoostType == BoostType.Laser || p.BoostType == BoostType.Flamethrower || PlayerState.IsBulletPower(p.BoostType));
+
+		// Wide Nozzle only shapes the flames: offered while holding the flamethrower, until the cone is as wide as it gets
+		if (player == null || !player.HasFlamethrower || player.FlameWidthMaxed)
+			pool.RemoveAll(p => p.BoostType == BoostType.FlameWidth);
+
 		Slots = new List<CardSlot>();
 		handTaps = 0;
 
@@ -229,7 +242,7 @@
 			Slots.Add(new CardSlot
 			{
 				Power = power,
-				Tag = LaserRemovalTag(player, power),
+				Tag = WeaponRemovalTag(player, power),
 				Preview = player?.GetBoostPreview(power.BoostType) ?? new List<(string Label, string From, string To)>(),
 				DealAt = DealDelay + i * DealStagger
 			});

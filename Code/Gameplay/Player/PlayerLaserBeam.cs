@@ -14,11 +14,11 @@ public sealed class PlayerLaserBeam : Component
 	public PlayerLaser Laser { get; set; }
 	public GameObject GunPoint { get; set; }
 
-	GameObject beam;
+	// One beam per straight stretch, more are spawned the first time the laser bounces further
+	readonly List<(GameObject Go, BeamEffect[] Effects)> beams = new();
 	GameObject impact;
 	GameObject muzzle;
 
-	BeamEffect[] beamEffects = Array.Empty<BeamEffect>();
 	(PointLight Light, float Intensity)[] lights = Array.Empty<(PointLight, float)>();
 
 	// Grows in when the trigger is pressed and fades out on release instead of popping
@@ -40,11 +40,8 @@ public sealed class PlayerLaserBeam : Component
 
 	void Build()
 	{
-		beam = Spawn( BeamPrefab );
 		impact = Spawn( ImpactPrefab );
 		muzzle = Spawn( MuzzlePrefab );
-
-		beamEffects = beam?.GetComponentsInChildren<BeamEffect>( true ).ToArray() ?? Array.Empty<BeamEffect>();
 
 		// Remember each light's authored intensity so the fade scales it instead of overwriting it
 		lights = new[] { impact, muzzle }
@@ -78,7 +75,9 @@ public sealed class PlayerLaserBeam : Component
 		bool firing = Laser.IsFiring;
 		strength = strength.Approach( firing ? 1f : 0f, Time.Delta * (firing ? 12f : 8f) );
 
-		if ( strength <= 0.05f )
+		var points = Laser.BeamPoints;
+
+		if ( strength <= 0.05f || points.Count == 0 )
 		{
 			SetVisible( false );
 			return;
@@ -87,20 +86,41 @@ public sealed class PlayerLaserBeam : Component
 		SetVisible( true );
 
 		Vector3 start = GunPoint.WorldPosition;
-		Vector3 end = Laser.BeamEnd;
-
-		if ( beam != null )
-		{
-			beam.WorldPosition = start;
-
-			foreach ( var effect in beamEffects )
-				effect.TargetPosition = end;
-		}
 
 		if ( muzzle != null )
 			muzzle.WorldPosition = start;
 
-		// The impact faces back towards the gun, so its sparks spray at the shooter's side of the hit
+		while ( beams.Count < points.Count )
+		{
+			var go = Spawn( BeamPrefab );
+
+			if ( go == null )
+				break;
+
+			beams.Add( (go, go.GetComponentsInChildren<BeamEffect>( true ).ToArray()) );
+		}
+
+		for ( int i = 0; i < beams.Count; i++ )
+		{
+			var (go, effects) = beams[i];
+			go.Enabled = i < points.Count;
+
+			if ( !go.Enabled )
+				continue;
+
+			go.WorldPosition = start;
+
+			foreach ( var effect in effects )
+				effect.TargetPosition = points[i];
+
+			// The last stretch leaves `start` on its origin, for the impact below
+			if ( i < points.Count - 1 )
+				start = points[i];
+		}
+
+		Vector3 end = points[points.Count - 1];
+
+		// The impact faces back along the beam, so its sparks spray at the shooter's side of the hit
 		if ( impact != null )
 		{
 			impact.WorldPosition = end;
@@ -120,7 +140,13 @@ public sealed class PlayerLaserBeam : Component
 
 		visible = show;
 
-		if ( beam != null ) beam.Enabled = show;
+		// Showing only turns on the stretches in use, which OnUpdate does
+		if ( !show )
+		{
+			foreach ( var (go, _) in beams )
+				go.Enabled = false;
+		}
+
 		if ( impact != null ) impact.Enabled = show;
 		if ( muzzle != null ) muzzle.Enabled = show;
 	}

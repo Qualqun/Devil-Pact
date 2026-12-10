@@ -46,6 +46,10 @@ public class BaseEnemyPresentation : Component
 	[Rpc.Broadcast]
 	public virtual void TakeHit()
 	{
+		// Fire hits many times a second: the white flash would never stop and would hide the flames and the charring
+		if ( Components.Get<EnemyBurnVisual>()?.Burning == true )
+			return;
+
 		hit = true;
 
 		if ( visualHitTask == null )
@@ -53,6 +57,12 @@ public class BaseEnemyPresentation : Component
 			visualHitTask = VisualTakeHit();
 			_ = Shake( model.GameObject );	
 		}
+	}
+
+	[Rpc.Broadcast]
+	public void Ignite( float duration )
+	{
+		EnemyBurnVisual.Ignite( GameObject, model, duration );
 	}
 
 	protected async Task VisualTakeHit()

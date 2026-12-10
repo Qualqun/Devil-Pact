@@ -3,10 +3,11 @@ using System;
 
 /// <summary>
 /// The Laser power: a continuous beam fired while the button is held, with a heat gauge that
-/// overheats when drained. Lives on the player prefab next to PlayerBehaviour, which only forwards
+/// overheats when drained. Piercing lets it go through enemies and Bounce reflects it off walls,
+/// one per stack like the bullets. Lives on the player prefab next to PlayerBehaviour, which only forwards
 /// Fire() here once the player has the Laser.
 /// </summary>
-public sealed class PlayerLaser : Component
+public sealed class PlayerLaser : Component, IHeatWeapon
 {
 	[Property, Group( "Refs" )] public PlayerBehaviour Player { get; set; }
 
@@ -14,7 +15,8 @@ public sealed class PlayerLaser : Component
 
 	// Written by the owner, read by every machine to draw the beam
 	[Sync] public bool IsFiring { get; set; }
-	[Sync] public Vector3 BeamEnd { get; set; }
+	[Description( "Where each straight stretch of the beam ends: one point per bounce, then the end of the beam." )]
+	[Sync] public NetList<Vector3> BeamPoints { get; set; } = new();
 
 	const float Range = 3000f;
 	const float Radius = 12f;
@@ -29,27 +31,22 @@ public sealed class PlayerLaser : Component
 	TimeSince sinceTick;
 	TimeUntil nextShootFx;
 
+	// Result of the last Trace, reused every frame
+	readonly List<Vector3> points = new();
+	readonly List<(GameObject Enemy, Vector3 Position)> targets = new();
+
 	#endregion
 
+	// Firing drains the gauge and draining it completely overheats the laser, see HeatGauge
+	readonly HeatGauge heat = new();
+
+	// The host shows the damage numbers, the laser only throttles its impact FX
 	const float HitFxInterval = 0.25f;
-	GameObject lastHitFxTarget;
 	TimeUntil nextHitFx;
 
-	#region Heat gauge
-
-	// Firing drains the gauge, releasing refills it after a short delay.
-	// Draining it completely overheats the laser, which then stays locked until the gauge is full again.
-	const float DrainTime = 3f;
-	const float RefillTime = 2f;
-	const float RefillDelay = 0.3f;
-
 	[Description( "Charge left, 1 is full. Local to the owner, read by its HUD." )]
-	public float Charge { get; private set; } = 1f;
-	public bool Overheated { get; private set; }
-
-	TimeSince sinceFired;
-
-	#endregion
+	public float Charge => heat.Charge;
+	public bool Overheated => heat.Overheated;
 
 	PlayerState State => Player?.State;
 
@@ -81,24 +78,18 @@ public sealed class PlayerLaser : Component
 
 	void UpdateBeam()
 	{
-		bool firing = triggerHeld && State.HasLaser && Player.CanShoot && !Overheated;
+		bool firing = heat.Update( triggerHeld && State.HasLaser && Player.CanShoot );
 		triggerHeld = false;
-
-		UpdateHeat( ref firing );
 
 		IsFiring = firing;
 
 		if ( !firing )
-		{
-			lastHitFxTarget = null;
 			return;
-		}
 
 		Vector3 start = Player.gunPoint.WorldPosition;
 		Vector3 direction = Player.AimDirection;
-		var (end, target) = Trace( start, direction );
-
-		BeamEnd = end;
+		Trace( start, direction );
+		SyncPoints();
 
 		if ( nextShootFx <= 0f )
 		{
@@ -108,53 +99,95 @@ public sealed class PlayerLaser : Component
 		}
 
 		if ( nextTick <= 0f )
-			Tick( target, end );
+			Tick();
 	}
 
-	void UpdateHeat( ref bool firing )
-	{
-		if ( firing )
-		{
-			sinceFired = 0f;
-			Charge = MathF.Max( 0f, Charge - Time.Delta / DrainTime );
+	int Stacks( ModifierType modifier ) => State.ActiveModifiers.Count( m => m == modifier );
 
-			if ( Charge <= 0f )
+	// Follows the beam into `points` and lists the enemies it burns in `targets`.
+	// Each Piercing stack lets it through one more enemy, each Bounce stack reflects it off one more wall.
+	void Trace( Vector3 start, Vector3 direction )
+	{
+		points.Clear();
+		targets.Clear();
+
+		int pierces = Stacks( ModifierType.Percing );
+		int bounces = Stacks( ModifierType.Bounce );
+		float range = Range;
+
+		while ( true )
+		{
+			var hits = Scene.Trace.Sphere( Radius, start, start + direction * range )
+				.WithoutTags( IgnoredTags )
+				.RunAll()
+				.OrderBy( hit => hit.Distance );
+
+			SceneTraceResult? stop = null;
+
+			foreach ( SceneTraceResult hit in hits )
 			{
-				Overheated = true;
-				firing = false;
+				GameObject hitObj = hit.Collider?.GameObject;
+
+				if ( hitObj == null )
+					continue;
+
+				if ( hit.HasTag( "enemy" ) )
+				{
+					// Met again after a bounce: it neither takes damage twice nor uses up a pierce
+					if ( targets.Any( target => target.Enemy == hitObj ) )
+						continue;
+
+					targets.Add( (hitObj, hit.HitPosition) );
+
+					if ( pierces > 0 )
+					{
+						pierces--;
+						continue;
+					}
+				}
+
+				stop = hit;
+				break;
 			}
-		}
-		else if ( sinceFired > RefillDelay )
-		{
-			Charge = MathF.Min( 1f, Charge + Time.Delta / RefillTime );
 
-			if ( Charge >= 1f )
-				Overheated = false;
+			if ( stop is not SceneTraceResult wall )
+			{
+				points.Add( start + direction * range );
+				return;
+			}
+
+			points.Add( wall.HitPosition );
+
+			// Bounces stay flat like the bullets' do
+			Vector3 reflected = Vector3.Reflect( direction, wall.Normal ).WithZ( 0f );
+			range -= wall.Distance;
+
+			if ( wall.HasTag( "enemy" ) || bounces <= 0 || range <= 0f || reflected.Length < 0.01f )
+				return;
+
+			bounces--;
+
+			// Leave from just off the wall, so the next stretch doesn't start inside it
+			start += direction * wall.Distance + wall.Normal;
+			direction = reflected.Normal;
 		}
 	}
 
-	// The beam stops on the first thing it meets, enemy or wall, and only an enemy takes damage
-	(Vector3 End, GameObject Target) Trace( Vector3 start, Vector3 direction )
+	void SyncPoints()
 	{
-		var hits = Scene.Trace.Sphere( Radius, start, start + direction * Range )
-			.WithoutTags( IgnoredTags )
-			.RunAll()
-			.OrderBy( hit => hit.Distance );
+		while ( BeamPoints.Count > points.Count )
+			BeamPoints.RemoveAt( BeamPoints.Count - 1 );
 
-		foreach ( SceneTraceResult hit in hits )
+		for ( int i = 0; i < points.Count; i++ )
 		{
-			GameObject hitObj = hit.Collider?.GameObject;
-
-			if ( hitObj == null )
-				continue;
-
-			return (hit.HitPosition, hit.HasTag( "enemy" ) ? hitObj : null);
+			if ( i < BeamPoints.Count )
+				BeamPoints[i] = points[i];
+			else
+				BeamPoints.Add( points[i] );
 		}
-
-		return (start + direction * Range, null);
 	}
 
-	void Tick( GameObject target, Vector3 position )
+	void Tick()
 	{
 		// Damage follows the time really spent since the last tick, so frame timing never eats into the DPS
 		float damage = State.LaserDps * MathF.Min( sinceTick, 1f / TicksPerSecond );
@@ -162,16 +195,18 @@ public sealed class PlayerLaser : Component
 		nextTick = 1f / TicksPerSecond;
 		sinceTick = 0f;
 
-		if ( target == null )
-			return;
+		bool showFx = nextHitFx <= 0f;
 
-		Player.gameManager.EnemyTakeDamage( target, damage, position, State );
-
-		if ( target != lastHitFxTarget || nextHitFx <= 0f )
-		{
-			GameObject.GetPrefab( HitFxPrefab )?.Clone( position, Rotation.LookAt( -Player.AimDirection ) );
-			lastHitFxTarget = target;
+		if ( showFx )
 			nextHitFx = HitFxInterval;
+
+		foreach ( var (enemy, position) in targets )
+		{
+			Player.gameManager.EnemyTakeDamage( enemy, damage, position, State );
+
+			// The impact faces back along the aim, at the shooter's side of the hit
+			if ( showFx )
+				GameObject.GetPrefab( HitFxPrefab )?.Clone( position, Rotation.LookAt( -Player.AimDirection ) );
 		}
 	}
 }

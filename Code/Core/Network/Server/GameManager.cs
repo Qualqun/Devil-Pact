@@ -687,6 +687,17 @@ public sealed class GameManager : Component
 			playerState.Owner_AddKill();
 	}
 
+	[Rpc.Host, Description( "Damage from fire: the enemy also keeps burning for burnDps during burnDuration." )]
+	public void EnemyTakeBurn( GameObject enemyObj, float amount, Vector3 hitPosition, PlayerState playerState, float burnDps, float burnDuration )
+	{
+		EnemyTakeDamage( enemyObj, amount, hitPosition, playerState );
+
+		BaseEnemyBehaviour enemy = enemyObj.IsValid() ? enemyObj.GetComponent<BaseEnemyBehaviour>() : null;
+
+		if ( enemy != null && enemy.hp > 0f )
+			EnemyBurn.Ignite( enemy, burnDps, burnDuration, playerState );
+	}
+
 	#endregion
 
 	#region Experience methods
