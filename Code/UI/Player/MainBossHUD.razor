@@ -4,16 +4,36 @@
 @inherits Panel
 @namespace Sandbox
 
-<root>
+<root class="@(IsLastSegment ? "last" : "")">
 	@if (health.RemainingSegments > 0)
 	{
-		var backdrop = health.NextSegmentColor?.Hex ?? health.EmptyBackgroundColor.Hex;
-
-		<div class="boss-health-track" style="background-color: @backdrop;">
-			<div class="boss-health-buffer" style="width: @(Percent(bufferFill))%;"></div>
-			<div class="boss-health-fill" style="width: @(Percent(health.SegmentFill))%; background-color: @health.SegmentColor.Hex;"></div>
+		<div class="boss-nameplate">
+			<div class="boss-line left"></div>
+			<div class="boss-gem"></div>
+			<div class="boss-name">@Boss.DisplayName</div>
+			<div class="boss-gem"></div>
+			<div class="boss-line right"></div>
 		</div>
-		<div class="boss-health-frame"></div>
+		<div class="boss-subtitle">@Boss.DisplayTitle</div>
+
+		<div class="boss-frame">
+			<div class="boss-glow"></div>
+			<div class="boss-bar">
+				<div class="boss-buffer" style="width: @(Percent(bufferFill))%;"></div>
+				<div class="boss-fill" style="width: @(Percent(health.SegmentFill))%; @FillStyle">
+					<div class="boss-edge"></div>
+				</div>
+				<div class="boss-shine"></div>
+			</div>
+			<div class="boss-overlay"></div>
+		</div>
+
+		<div class="boss-segments">
+			@for (int i = 0; i < health.SegmentCount; i++)
+			{
+				<div class="boss-pip @(i < health.RemainingSegments ? "alive" : "")" style="@(i < health.RemainingSegments ? PipStyle : DeadPipStyle)"></div>
+			}
+		</div>
 	}
 </root>
 
@@ -30,7 +50,28 @@
 	float drainAt;
 	float latestDrainAt;
 
+	// The last segment pulses so the final stretch of the fight reads at a glance
+	bool IsLastSegment => health.RemainingSegments == 1;
+
 	static string Percent(float fill) => (fill * 100f).ToString("0.###", CultureInfo.InvariantCulture);
+
+	// The fill takes the boss's segment colour: FullColor on the first segment, MiddleColor halfway, LastColor at the end
+	string FillStyle
+	{
+		get
+		{
+			var c = health.SegmentColor;
+			return $"background: linear-gradient(90deg, {Rgba(c, 0.35f)} 0%, {Rgba(c, 0.75f)} 55%, {Rgba(c, 1f)} 100%); box-shadow: 0 0 18px {Rgba(c, 1f, 0.7f)};";
+		}
+	}
+
+	// Dead pips need an explicit style: an empty style attribute leaves the previous inline colour in place
+	const string DeadPipStyle = "background-color: rgba(255, 255, 255, 0.06); box-shadow: none;";
+
+	string PipStyle => $"background-color: {Rgba(health.SegmentColor, 1f)}; box-shadow: 0 0 10px {Rgba(health.SegmentColor, 1f, 0.9f)};";
+
+	static string Rgba(Color c, float brightness, float alpha = 1f) => string.Format(CultureInfo.InvariantCulture,
+		"rgba({0}, {1}, {2}, {3})", (int)(c.r * brightness * 255f), (int)(c.g * brightness * 255f), (int)(c.b * brightness * 255f), alpha);
 
 	public override void Tick()
 	{

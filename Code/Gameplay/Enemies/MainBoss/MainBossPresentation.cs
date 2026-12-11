@@ -53,6 +53,9 @@ public sealed class MainBossPresentation : BaseEnemyPresentation
 {
 	[Property, Group( "Health bar" )] public Color EmptyBackgroundColor { get; set; } = Color.FromBytes( 23, 19, 27 );
 
+	[Property, Group( "Health bar" )] public string DisplayName { get; set; } = "Moloch";
+	[Property, Group( "Health bar" )] public string DisplayTitle { get; set; } = "Warden of the Pit";
+
 	[Sync( SyncFlags.FromHost )] public BossHealth Health { get; set; }
 
 	/// <summary>Set on the host. Use HitWall after Running when a dash hits an obstacle.</summary>
