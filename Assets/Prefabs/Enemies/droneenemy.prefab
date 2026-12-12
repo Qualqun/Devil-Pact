@@ -195,6 +195,36 @@
             "OwnerTransfer": 1,
             "Components": [
               {
+                "__type": "Sandbox.HighlightOutline",
+                "__guid": "78312a70-646b-4129-aa8e-2f655bf80084",
+                "__enabled": true,
+                "Flags": 0,
+                "Color": "0,0,0,0",
+                "InsideColor": "0,0,0,0",
+                "InsideObscuredColor": "1,0,0,1",
+                "Material": {
+                  "Id": "3304c647-9a91-40ab-b9b3-0b45ac7e6d5f",
+                  "Path": "art/materials/playerxray.vmat"
+                },
+                "ObscuredColor": "0,0,0,0",
+                "OnComponentDestroy": null,
+                "OnComponentDisabled": null,
+                "OnComponentEnabled": null,
+                "OnComponentFixedUpdate": null,
+                "OnComponentStart": null,
+                "OnComponentUpdate": null,
+                "OverrideTargets": true,
+                "Targets": [
+                  {
+                    "_type": "component",
+                    "component_id": "55877364-1eab-4af3-a53b-76223c029f8a",
+                    "go": "28e70bda-3ad6-4279-a730-d78983df1236",
+                    "component_type": "SkinnedModelRenderer"
+                  }
+                ],
+                "Width": 0.1
+              },
+              {
                 "__type": "Sandbox.SkinnedModelRenderer",
                 "__guid": "55877364-1eab-4af3-a53b-76223c029f8a",
                 "__enabled": true,

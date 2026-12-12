@@ -300,7 +300,7 @@
                 "Radius": 400,
                 "ShadowBias": 0,
                 "ShadowHardness": 0.18018018,
-                "Shadows": true
+                "Shadows": false
               }
             ],
             "Children": []
@@ -340,7 +340,7 @@
                 "Radius": 400,
                 "ShadowBias": 0,
                 "ShadowHardness": 0.18018018,
-                "Shadows": true
+                "Shadows": false
               }
             ],
             "Children": []

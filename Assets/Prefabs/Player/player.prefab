@@ -205,15 +205,19 @@
         "__enabled": true,
         "Flags": 0,
         "ActiveModifiers": [],
+        "AttractionRadius": 120,
         "BaseBulletDamage": 15,
         "BaseBulletSize": 1,
         "BaseBulletSpeed": 700,
         "BaseFireRate": 1,
+        "CritChance": 0.05,
+        "CritMultiplier": 1.4,
         "DamageMultiplier": 1,
         "Dead": false,
         "DebugStartWithFlamethrower": false,
         "DebugStartWithLaser": false,
         "Experience": 0,
+        "ExperienceGrowthPercent": 10,
         "FireRateMultiplier": 1,
         "MaxExperience": 100,
         "MaxHp": 100,
@@ -349,6 +353,29 @@
             "NetworkTransmit": true,
             "OwnerTransfer": 1,
             "Components": [
+              {
+                "__type": "Sandbox.HighlightOutline",
+                "__guid": "f8f16c82-cec5-449e-8070-2575d53e4b18",
+                "__enabled": true,
+                "Flags": 0,
+                "Color": "0,0,0,0",
+                "InsideColor": "0,0,0,0",
+                "InsideObscuredColor": "0,1,1,1",
+                "Material": {
+                  "Id": "3304c647-9a91-40ab-b9b3-0b45ac7e6d5f",
+                  "Path": "art/materials/playerxray.vmat"
+                },
+                "ObscuredColor": "0,0,0,0",
+                "OnComponentDestroy": null,
+                "OnComponentDisabled": null,
+                "OnComponentEnabled": null,
+                "OnComponentFixedUpdate": null,
+                "OnComponentStart": null,
+                "OnComponentUpdate": null,
+                "OverrideTargets": false,
+                "Targets": null,
+                "Width": 0.1
+              },
               {
                 "__type": "Sandbox.SkinnedModelRenderer",
                 "__guid": "e5728d85-77e1-4852-a22c-6cda78821502",
@@ -2331,6 +2358,18 @@
                 "ZNear": 10
               },
               {
+                "__type": "Sandbox.Highlight",
+                "__guid": "96daab9f-8e0c-438a-90fd-d24dbeec9f27",
+                "__enabled": true,
+                "Flags": 0,
+                "OnComponentDestroy": null,
+                "OnComponentDisabled": null,
+                "OnComponentEnabled": null,
+                "OnComponentFixedUpdate": null,
+                "OnComponentStart": null,
+                "OnComponentUpdate": null
+              },
+              {
                 "__type": "Sandbox.Bloom",
                 "__guid": "6ff9f2bc-f7db-47bd-be9c-459674ead88d",
                 "__enabled": false,
@@ -2343,6 +2382,9 @@
                 "OnComponentFixedUpdate": null,
                 "OnComponentStart": null,
                 "OnComponentUpdate": null,
+                "Saturation": 1,
+                "Scatter": 0.7,
+                "SoftKnee": 0.5,
                 "Strength": 3,
                 "Threshold": 0.5,
                 "Tint": "1,1,1,1"
@@ -2486,7 +2528,7 @@
         "AgentMaxDrop": 192,
         "AgentMaxJumpDistance": 250,
         "AgentMaxJumpHeight": 80,
-        "ExcludedBodies": "",
+        "ExcludedBodies": "nonav",
         "IncludedBodies": "",
         "DeferGeneration": false,
         "CustomBounds": false

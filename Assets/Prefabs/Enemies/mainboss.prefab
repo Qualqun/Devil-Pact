@@ -193,6 +193,36 @@
             "OwnerTransfer": 1,
             "Components": [
               {
+                "__type": "Sandbox.HighlightOutline",
+                "__guid": "eaa2c2ce-2392-4b3f-9879-16fe24fd2a58",
+                "__enabled": true,
+                "Flags": 0,
+                "Color": "0,0,0,0",
+                "InsideColor": "0,0,0,0",
+                "InsideObscuredColor": "1,0,0,1",
+                "Material": {
+                  "Id": "3304c647-9a91-40ab-b9b3-0b45ac7e6d5f",
+                  "Path": "art/materials/playerxray.vmat"
+                },
+                "ObscuredColor": "0,0,0,0",
+                "OnComponentDestroy": null,
+                "OnComponentDisabled": null,
+                "OnComponentEnabled": null,
+                "OnComponentFixedUpdate": null,
+                "OnComponentStart": null,
+                "OnComponentUpdate": null,
+                "OverrideTargets": true,
+                "Targets": [
+                  {
+                    "_type": "component",
+                    "component_id": "55877364-1eab-4af3-a53b-76223c029f8a",
+                    "go": "28e70bda-3ad6-4279-a730-d78983df1236",
+                    "component_type": "SkinnedModelRenderer"
+                  }
+                ],
+                "Width": 0.1
+              },
+              {
                 "__type": "Sandbox.SkinnedModelRenderer",
                 "__guid": "55877364-1eab-4af3-a53b-76223c029f8a",
                 "__enabled": true,
@@ -583,6 +613,36 @@
                                                 "NetworkTransmit": true,
                                                 "OwnerTransfer": 1,
                                                 "Components": [
+                                                  {
+                                                    "__type": "Sandbox.HighlightOutline",
+                                                    "__guid": "46aa72e6-c8a1-4023-b31d-3e6bb55a2d82",
+                                                    "__enabled": true,
+                                                    "Flags": 0,
+                                                    "Color": "0,0,0,0",
+                                                    "InsideColor": "0,0,0,0",
+                                                    "InsideObscuredColor": "1,0,0,1",
+                                                    "Material": {
+                                                      "Id": "3304c647-9a91-40ab-b9b3-0b45ac7e6d5f",
+                                                      "Path": "art/materials/playerxray.vmat"
+                                                    },
+                                                    "ObscuredColor": "0,0,0,0",
+                                                    "OnComponentDestroy": null,
+                                                    "OnComponentDisabled": null,
+                                                    "OnComponentEnabled": null,
+                                                    "OnComponentFixedUpdate": null,
+                                                    "OnComponentStart": null,
+                                                    "OnComponentUpdate": null,
+                                                    "OverrideTargets": true,
+                                                    "Targets": [
+                                                      {
+                                                        "_type": "component",
+                                                        "component_id": "fffcd762-3b99-4508-a447-088dc002984f",
+                                                        "go": "64f128d1-d1ae-4e11-b58a-0bdb309ddcec",
+                                                        "component_type": "ModelRenderer"
+                                                      }
+                                                    ],
+                                                    "Width": 0.1
+                                                  },
                                                   {
                                                     "__type": "Sandbox.ModelRenderer",
                                                     "__guid": "fffcd762-3b99-4508-a447-088dc002984f",

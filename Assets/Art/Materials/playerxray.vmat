@@ -1,0 +1,5 @@
+Layer0
+{
+	shader "art/shaders/playerxray.shader"
+	DepthTolerance "5.0"
+}
