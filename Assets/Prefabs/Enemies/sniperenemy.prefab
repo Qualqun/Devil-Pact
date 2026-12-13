@@ -184,12 +184,12 @@
                 "Flags": 0,
                 "Color": "0,0,0,0",
                 "InsideColor": "0,0,0,0",
-                "InsideObscuredColor": "1,0,0,1",
+                "InsideObscuredColor": "1,0,0,0",
                 "Material": {
                   "Id": "3304c647-9a91-40ab-b9b3-0b45ac7e6d5f",
                   "Path": "art/materials/playerxray.vmat"
                 },
-                "ObscuredColor": "0,0,0,0",
+                "ObscuredColor": "1,0,0,1",
                 "OnComponentDestroy": null,
                 "OnComponentDisabled": null,
                 "OnComponentEnabled": null,

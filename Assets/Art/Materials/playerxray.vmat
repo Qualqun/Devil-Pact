@@ -2,4 +2,5 @@ Layer0
 {
 	shader "art/shaders/playerxray.shader"
 	DepthTolerance "5.0"
+	OutlinePixels "2.0"
 }
