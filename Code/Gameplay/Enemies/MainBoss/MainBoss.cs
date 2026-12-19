@@ -59,14 +59,20 @@ public sealed class MainBoss : BaseEnemyBehaviour
 	float chargeLeft;
 	int encounterBonus;
 
-	public void SetEncounter( int encounter )
+	float teamHealthFactor = 1f;
+	TimeUntil attackStart;
+
+	public void SetEncounter( int encounter, int index, int players, int bosses )
 	{
 		encounterBonus = Math.Max( 0, encounter - 1 );
+		teamHealthFactor = 1f + (players / (float)bosses - 1f) * 0.5f;
+		attackStart = index * 0.75f;
 	}
 
 	public override void InitEnemy( int roundNb )
 	{
-		base.InitEnemy( roundNb );
+		hp *= teamHealthFactor;
+		base.InitEnemy( encounterBonus + 1 );
 
 		Presentation.Health = new BossHealth( hp, hp, Math.Max( 3, HealthSegments ), FullColor, MiddleColor, LastColor, Presentation.EmptyBackgroundColor );
 	}
@@ -98,7 +104,7 @@ public sealed class MainBoss : BaseEnemyBehaviour
 			return;
 		}
 
-		if ( activePattern is { IsCompleted: false } )
+		if ( attackStart > 0f || activePattern is { IsCompleted: false } )
 			return;
 
 		if ( activePattern?.Exception is { } error )

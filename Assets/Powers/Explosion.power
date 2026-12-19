@@ -40,7 +40,7 @@
     },
     "compiled": null
   },
-  "Description": "Bullets explode on impact",
+  "Description": "Fire 4 fragments on impact. Each deals 15% of bullet damage per stack.",
   "__references": [],
   "__version": 0
 }

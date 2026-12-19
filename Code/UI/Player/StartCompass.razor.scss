@@ -1,0 +1,28 @@
+.start-compass {
+	width: 100%;
+	height: 100%;
+	align-items: center;
+	justify-content: center;
+	pointer-events: none;
+}
+
+.compass-pointer {
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	filter: drop-shadow(0 12px 14px rgba(0, 0, 0, 0.95));
+	animation: compass-pulse 0.75s ease-in-out infinite alternate;
+}
+
+.chevron {
+	width: 140px;
+	height: 140px;
+	border-top: 44px solid #ffda47;
+	border-left: 44px solid #ffda47;
+	transform: rotate(45deg);
+}
+
+@keyframes compass-pulse {
+	from { opacity: 0.75; }
+	to { opacity: 1; }
+}

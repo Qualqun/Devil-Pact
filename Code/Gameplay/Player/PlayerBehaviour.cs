@@ -1,5 +1,5 @@
 using System;
-using System.Threading;
+using System.Linq;
 using System.Threading.Tasks;
 
 
@@ -25,7 +25,7 @@ public sealed class PlayerBehaviour : Component, Component.ICollisionListener
 
 	PoolManager poolManager { get; set; }
 	bool canShoot = true;
-	CancellationTokenSource cancellation;
+	TimeUntil nextShot;
 
 	// The Laser power has its own component, fed from Fire() once the player holds it
 	PlayerLaser laser;
@@ -111,18 +111,6 @@ public sealed class PlayerBehaviour : Component, Component.ICollisionListener
 		return newBulletInfo;
 	}
 
-	async Task StartTimer( CancellationToken token )
-	{
-		float fireRate = (1f / State.FireRate).Clamp( 0.01f, float.MaxValue );
-		canShoot = false;
-		await Task.DelaySeconds( fireRate );
-
-		if ( token.IsCancellationRequested )
-			return;
-
-		canShoot = true;
-	}
-
 	async Task TimerHit()
 	{
 		Broadcast_SetInvulnerability( true );
@@ -158,63 +146,42 @@ public sealed class PlayerBehaviour : Component, Component.ICollisionListener
 			return;
 		}
 
-		// canShoot is local, a pending fire rate timer would hand the gun back to a ghost
-		if ( canShoot && !isDead )
+		if ( !CanShoot || nextShot > 0f )
+			return;
+
+		int stacks = State.ActiveModifiers.Count( m => m == ModifierType.Shotgun );
+		int pellets = stacks == 0 ? 1 : stacks + 2;
+		float rate = MathF.Min( State.FireRate, MathF.Min( 20f, 60f / pellets ) );
+		float remaining = nextShot;
+		BulletInfo bullet = InitBaseBullet();
+		List<BulletInfo> bullets = new();
+
+		// Bundle excess shots into the same volley without capping upgrade damage.
+		bullet.damage *= State.FireRate / rate;
+		nextShot = 1f / rate + (remaining >= -Time.Delta ? remaining : 0f);
+
+		playerPresentation.speedShoot = rate;
+		playerPresentation.Shoot( gunPoint );
+
+		if ( stacks > 0 )
 		{
-			List<BulletInfo> bullets = new();
-			List<GunOutPut> gunModifiers = new();
+			var shotgun = new ShotgunOutPut { level = stacks };
 
-			BulletInfo baseBullet = InitBaseBullet();
+			shotgun.OutPutBehaviour( bullet, bullets );
+		}
+		else
+		{
+			bullets.Add( bullet );
+		}
 
-			playerPresentation.speedShoot = State.FireRate;
-			playerPresentation.Shoot( gunPoint );
+		foreach ( BulletInfo info in bullets )
+		{
+			GameObject projectile = poolManager.playerBullet.GetObject();
+			PlayerBullet behaviour = projectile.GetComponent<PlayerBullet>();
 
-			bullets.Add( baseBullet );
-
-			foreach ( ModifierType mod in State.ActiveModifiers )
-			{
-				if ( mod == ModifierType.Shotgun )
-				{
-					GunOutPut shotgunMod = new ShotgunOutPut();
-					bool levelUp = false;
-
-					foreach ( GunOutPut modifier in gunModifiers )
-					{
-						if ( modifier.modifierType == shotgunMod.modifierType )
-						{
-							modifier.AddLevel();
-							levelUp = true;
-							break;
-						}
-					}
-
-					if ( !levelUp )
-					{
-						gunModifiers.Add( shotgunMod );
-					}
-				}
-			}
-
-			foreach ( GunOutPut mod in gunModifiers )
-			{
-				List<BulletInfo> newBullets = new();
-				mod.OutPutBehaviour( baseBullet, newBullets );
-				bullets = newBullets;
-			}
-
-			foreach ( BulletInfo bulletInfo in bullets )
-			{
-				GameObject newBullet = poolManager.playerBullet.GetObject();
-				PlayerBullet bulletBehaviour = newBullet.GetComponent<PlayerBullet>();
-
-				newBullet.WorldPosition = gunPoint.WorldPosition;
-
-				bulletBehaviour.InitBall( bulletInfo, gameManager );
-				bulletBehaviour.poolManager = poolManager;
-			}
-
-			cancellation = new CancellationTokenSource();
-			_ = StartTimer( cancellation.Token );
+			projectile.WorldPosition = gunPoint.WorldPosition;
+			behaviour.InitBall( info, gameManager );
+			behaviour.poolManager = poolManager;
 		}
 	}
 
@@ -260,6 +227,7 @@ public sealed class PlayerBehaviour : Component, Component.ICollisionListener
 	public void Broadcast_Revive( float hp, float maxHp )
 	{
 		canShoot = true;
+		nextShot = 0f;
 		Tags.Remove( "invulnerability" );
 
 		playerPresentation.ResetTint();
@@ -271,6 +239,7 @@ public sealed class PlayerBehaviour : Component, Component.ICollisionListener
 	public void Broadcast_FullReset( Vector3 spawnPosition )
 	{
 		canShoot = true;
+		nextShot = 0f;
 		Tags.Remove( "invulnerability" );
 
 		playerPresentation.ResetTint();
@@ -363,10 +332,6 @@ public sealed class PlayerBehaviour : Component, Component.ICollisionListener
 
 		isPermanentlyDead = State.Lives <= 0;
 		mustDevilPact = !isPermanentlyDead;
-
-		cancellation?.Cancel();
-		cancellation?.Dispose();
-		cancellation = null;
 
 		Broadcast_SetDead( isPermanentlyDead );
 		Broadcast_RefreshHealth( State.Hp, State.MaxHp );

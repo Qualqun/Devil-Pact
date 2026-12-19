@@ -144,7 +144,7 @@ public class EndExplosion : EndModifier
 			int nbBullets = 4;
 			int anglePerBullet = 360 / nbBullets;
 
-			bulletInfo.damage = (bulletInfo.damage / 10f * level).Clamp( 0.5f, float.MaxValue );
+			bulletInfo.damage = bulletInfo.damage * 0.15f * level;
 			bulletInfo.endModifiers = null;
 			bulletInfo.size /= 2f;
 			bulletInfo.direction = Vector3.Forward;
@@ -160,8 +160,6 @@ public class EndExplosion : EndModifier
 				bulletBehaviour.poolManager = bullet.poolManager;
 
 				bulletInfo.direction = Rotation.FromYaw( anglePerBullet ) * bulletInfo.direction;
-
-				newBullet.NetworkSpawn();
 			}
 
 		}
@@ -173,6 +171,6 @@ public class EndExplosion : EndModifier
 
 	public override EndExplosion Clone()
 	{
-		return new EndExplosion();
+		return new EndExplosion { level = this.level };
 	}
 }

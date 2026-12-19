@@ -3,6 +3,7 @@ using Sandbox;
 public enum PowerRarity
 {
 	Common,
+	Uncommon,
 	Rare,
 	Epic,
 	Legendary
@@ -31,6 +32,8 @@ public partial class Power : GameResource
 	{
 		switch ( rarity )
 		{
+			case PowerRarity.Uncommon:
+				return 35f;
 			case PowerRarity.Rare:
 				return 28f;
 			case PowerRarity.Epic:

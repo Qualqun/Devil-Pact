@@ -40,7 +40,7 @@
     },
     "compiled": null
   },
-  "Description": "Bullets home in on enemies",
+  "Description": "Bullets steer toward enemies. Each stack strengthens tracking.",
   "__references": [],
   "__version": 0
 }

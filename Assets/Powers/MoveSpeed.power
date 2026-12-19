@@ -40,7 +40,7 @@
     },
     "compiled": "textures/generated/imagefile/cef1eba8256501be.vtex"
   },
-  "Description": "+25 Speed",
+  "Description": "+15 Move Speed (max 400)",
   "__references": [],
   "__version": 0
 }

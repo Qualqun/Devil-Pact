@@ -21,7 +21,9 @@ public enum BoostType
 	Laser,
 	OrbMagnet,
 	Flamethrower,
-	FlameWidth
+	FlameWidth,
+	CritChance,
+	CritDamage
 }
 
 public enum ModifierType
@@ -48,21 +50,41 @@ public sealed class PlayerState : Component
 	[Property, Sync, Group( "Pact XP" ), Title( "Starting XP Threshold" )] public int MaxExperience { get; set; } = 100;
 	[Property, Group( "Pact XP" ), Title( "Growth per Card (%)" )] public float ExperienceGrowthPercent { get; set; } = 10f;
 	[Property, Sync] public int XpMultiplier { get; set; } = 3;
-	[Property, Sync] public float MoveSpeed { get; set; } = 250f;
+	[Property, Sync] public float MoveSpeed { get; set; } = 220f;
 	[Property, Sync, Group( "XP Orbs" )] public float AttractionRadius { get; set; } = 120f;
 	[Property, Sync] public float TimeInvulnerability { get; set; } = 1f;
-	[Property, Sync] public float BaseFireRate { get; set; } = 4f;
-	[Property, Sync] public float BaseBulletDamage { get; set; } = 20f;
+	[Property, Sync] public float BaseFireRate { get; set; } = 1.25f;
+	[Property, Sync] public float BaseBulletDamage { get; set; } = 12f;
 	[Property, Sync] public float BaseBulletSize { get; set; } = 1f;
-	[Property, Sync] public float BaseBulletSpeed { get; set; } = 700f;
+	[Property, Sync] public float BaseBulletSpeed { get; set; } = 650f;
 	[Property, Sync( SyncFlags.FromHost )] public bool RewardTaken { get; set; } = false;
 	[Property, Sync] public float FireRateMultiplier { get; set; } = 1f;
-	[Property, Sync, Range( 0f, 1f )] public float CritChance { get; set; } = 0.05f;
-	[Property, Sync] public float CritMultiplier { get; set; } = 1.4f;
+	[Property, Sync, Range( 0f, 0.75f )] public float CritChance { get; set; } = 0.05f;
+	[Property, Sync] public float CritMultiplier { get; set; } = 2f;
 	[Property, Sync] public float DamageMultiplier { get; set; } = 1f;
 	[Property, Sync] public float SizeMultiplier { get; set; } = 1f;
 	[Property, Sync] public NetList<ModifierType> ActiveModifiers { get; set; } = new();
 	[Sync] public Vector3 Velocity { get; set; } = Vector3.Zero;
+
+	const float CritChanceBonus = 0.02f;
+	const float CritMultiplierBonus = 0.3f;
+
+	const float DamageGrowth = 1.20f;
+	const float FireRateGrowth = 1.15f;
+
+	float NextMoveSpeed => System.MathF.Min( MoveSpeed + 15f, 400f );
+	float NextAttractionRadius => System.MathF.Min( AttractionRadius + OrbMagnetRangeBonus, 500f );
+	float NextInvulnerability => System.MathF.Min( TimeInvulnerability + 0.25f, 2.5f );
+	float NextCritChance => System.MathF.Min( System.MathF.Round( CritChance + CritChanceBonus, 4 ), 0.75f );
+
+	public bool IsBoostMaxed( BoostType boost ) => boost switch
+	{
+		BoostType.MoveSpeed => MoveSpeed >= NextMoveSpeed,
+		BoostType.OrbMagnet => AttractionRadius >= NextAttractionRadius,
+		BoostType.TimeInvulnerability => TimeInvulnerability >= NextInvulnerability,
+		BoostType.CritChance => CritChance >= NextCritChance,
+		_ => false
+	};
 
 	public float FireRate => BaseFireRate * FireRateMultiplier;
 	public float BulletDamage => BaseBulletDamage * DamageMultiplier;
@@ -173,7 +195,7 @@ public sealed class PlayerState : Component
 	#region Laser
 
 	[Description( "Laser damage per second compared to the gun, a bit higher since taking it drops the bullet modifiers." )]
-	public const float LaserDpsFactor = 1.2f;
+	public const float LaserDpsFactor = 1.6f;
 
 	public bool HasLaser => ActiveModifiers.Contains( ModifierType.Laser );
 
@@ -274,7 +296,7 @@ public sealed class PlayerState : Component
 	#region Flamethrower
 
 	[Description( "Direct flamethrower damage per second compared to the gun. Lower than the gun because it hits a whole cone and leaves a burn on top." )]
-	public const float FlamethrowerDpsFactor = 0.8f;
+	public const float FlamethrowerDpsFactor = 0.9f;
 
 	public bool HasFlamethrower => ActiveModifiers.Contains( ModifierType.Flamethrower );
 
@@ -403,7 +425,7 @@ public sealed class PlayerState : Component
 		switch ( boost )
 		{
 			case BoostType.Hp:
-				Hp += 30f;
+				Hp += 25f;
 				break;
 			case BoostType.Lives:
 				Lives += 1;
@@ -466,9 +488,21 @@ public sealed class PlayerState : Component
 
 	#region Authority Methods
 
+	(float Rate, float Damage) WeaponFactors( BoostType boost ) => boost switch
+	{
+		BoostType.Uzi => (1.5f, 0.8f),
+		BoostType.Shotgun when !ActiveModifiers.Contains( ModifierType.Shotgun ) => (0.8f, 0.65f),
+		BoostType.Sniper when !ActiveModifiers.Contains( ModifierType.Sniper ) => (0.65f, 1.8f),
+		BoostType.Sniper => (1f, 1.15f),
+		_ => (1f, 1f)
+	};
+
 	[Authority]
 	public void ApplyBoost( BoostType boost )
 	{
+		if ( IsBoostMaxed( boost ) )
+			return;
+
 		double growthFactor = 1d + System.Math.Max( 0f, ExperienceGrowthPercent ) / 100d;
 
 		Host_ConsumeLevel();
@@ -483,25 +517,31 @@ public sealed class PlayerState : Component
 		switch ( boost )
 		{
 			case BoostType.Hp:
-				MaxHp += 30f;
+				MaxHp += 25f;
 				break;
 			case BoostType.Lives:
 				MaxLives += 1;
 				break;
 			case BoostType.MoveSpeed:
-				MoveSpeed += 25f;
+				MoveSpeed = NextMoveSpeed;
 				break;
 			case BoostType.OrbMagnet:
-				AttractionRadius += OrbMagnetRangeBonus;
+				AttractionRadius = NextAttractionRadius;
 				break;
 			case BoostType.FireRate:
-				BaseFireRate += 1f;
+				BaseFireRate *= FireRateGrowth;
 				break;
 			case BoostType.TimeInvulnerability:
-				TimeInvulnerability += 1f;
+				TimeInvulnerability = NextInvulnerability;
 				break;
 			case BoostType.BulletDamage:
-				BaseBulletDamage += 5f;
+				BaseBulletDamage *= DamageGrowth;
+				break;
+			case BoostType.CritChance:
+				CritChance = NextCritChance;
+				break;
+			case BoostType.CritDamage:
+				CritMultiplier += CritMultiplierBonus;
 				break;
 			// The flames have no bullets: the card makes them reach further instead
 			case BoostType.BulletSpeed:
@@ -512,22 +552,22 @@ public sealed class PlayerState : Component
 				break;
 
 			case BoostType.Shotgun:
-				FireRateMultiplier *= 0.75f;
-				DamageMultiplier *= 0.75f;
-				AddModifier( ModifierType.Shotgun );
-				break;
 			case BoostType.Uzi:
-				FireRateMultiplier *= 2f;
-				DamageMultiplier *= 0.6f;
-				AddModifier( ModifierType.Uzi );
-				break;
 			case BoostType.Sniper:
-				FireRateMultiplier *= 0.4f;
-				DamageMultiplier *= 1.9f;
-				BaseBulletSpeed += 100f;
-				AddModifier( ModifierType.Sniper );
-				AddModifier( ModifierType.Percing );
+			{
+				var factors = WeaponFactors( boost );
+
+				FireRateMultiplier *= factors.Rate;
+				DamageMultiplier *= factors.Damage;
+				AddModifier( ToModifier( boost ).Value );
+
+				if ( boost == BoostType.Sniper )
+				{
+					BaseBulletSpeed += 100f;
+					AddModifier( ModifierType.Percing );
+				}
 				break;
+			}
 
 			case BoostType.Percing:
 				AddModifier( ModifierType.Percing );
@@ -575,25 +615,31 @@ public sealed class PlayerState : Component
 		switch ( boost )
 		{
 			case BoostType.Hp:
-				Add( "Max HP", MaxHp, MaxHp + 30f );
+				Add( "Max HP", MaxHp, MaxHp + 25f );
 				break;
 			case BoostType.Lives:
 				Add( "Lives", MaxLives, MaxLives + 1 );
 				break;
 			case BoostType.MoveSpeed:
-				Add( "Move Speed", MoveSpeed, MoveSpeed + 25f );
+				Add( "Move Speed", MoveSpeed, NextMoveSpeed );
 				break;
 			case BoostType.OrbMagnet:
-				Add( "Collection Range", AttractionRadius, AttractionRadius + OrbMagnetRangeBonus );
+				Add( "Collection Range", AttractionRadius, NextAttractionRadius );
 				break;
 			case BoostType.FireRate:
-				Add( "Fire Rate", FireRate, (BaseFireRate + 1f) * FireRateMultiplier );
+				Add( "Fire Rate", FireRate, FireRate * FireRateGrowth );
 				break;
 			case BoostType.TimeInvulnerability:
-				Add( "Invulnerability", TimeInvulnerability, TimeInvulnerability + 1f );
+				Add( "Invulnerability", TimeInvulnerability, NextInvulnerability );
 				break;
 			case BoostType.BulletDamage:
-				Add( "Damage", BulletDamage, (BaseBulletDamage + 5f) * DamageMultiplier );
+				Add( "Damage", BulletDamage, BulletDamage * DamageGrowth );
+				break;
+			case BoostType.CritChance:
+				lines.Add( ("Crit Chance", $"{CritChance * 100f:0.##}%", $"{NextCritChance * 100f:0.##}%") );
+				break;
+			case BoostType.CritDamage:
+				lines.Add( ("Crit Multiplier", $"×{CritMultiplier:0.##}", $"×{CritMultiplier + CritMultiplierBonus:0.##}") );
 				break;
 			case BoostType.BulletSpeed:
 				if ( HasFlamethrower )
@@ -603,18 +649,28 @@ public sealed class PlayerState : Component
 				break;
 
 			case BoostType.Shotgun:
-				Add( "Fire Rate", FireRate, FireRate * 0.75f );
-				Add( "Damage", BulletDamage, BulletDamage * 0.75f );
-				break;
 			case BoostType.Uzi:
-				Add( "Fire Rate", FireRate, FireRate * 2f );
-				Add( "Damage", BulletDamage, BulletDamage * 0.6f );
-				break;
 			case BoostType.Sniper:
-				Add( "Fire Rate", FireRate, FireRate * 0.4f );
-				Add( "Damage", BulletDamage, BulletDamage * 1.9f );
-				Add( "Bullet Speed", BulletSpeed, BulletSpeed + 100f );
+			{
+				var factors = WeaponFactors( boost );
+
+				if ( factors.Rate != 1f )
+					Add( "Fire Rate", FireRate, FireRate * factors.Rate );
+
+				if ( factors.Damage != 1f )
+					Add( "Damage", BulletDamage, BulletDamage * factors.Damage );
+
+				if ( boost == BoostType.Sniper )
+					Add( "Bullet Speed", BulletSpeed, BulletSpeed + 100f );
+
+				if ( boost == BoostType.Shotgun )
+				{
+					int stacks = ActiveModifiers.Count( m => m == ModifierType.Shotgun );
+
+					Add( "Pellets", stacks == 0 ? 1 : stacks + 2, stacks + 3 );
+				}
 				break;
+			}
 
 			case BoostType.Percing:
 				AddStacks( ModifierType.Percing );

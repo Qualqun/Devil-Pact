@@ -28,7 +28,7 @@
         "AutoTraverseLinks": true,
         "ForbiddenAreas": [],
         "Height": 64,
-        "MaxSpeed": 120,
+        "MaxSpeed": 100,
         "OnComponentDestroy": null,
         "OnComponentDisabled": null,
         "OnComponentEnabled": null,
@@ -78,8 +78,8 @@
           "go": "550d6052-1a2e-4f07-8865-e53e4716cea7",
           "component_type": "NavMeshAgent"
         },
-        "bulletDamage": 6,
-        "bulletSpeed": 500,
+        "bulletDamage": 5,
+        "bulletSpeed": 400,
         "burstDuration": 1,
         "burstFrequency": 2,
         "enemyPresentation": {
@@ -95,8 +95,8 @@
           "go": "cad6d1e8-8a64-4022-aa07-2d709ef97ad2"
         },
         "heightFly": 200,
-        "hp": 25,
-        "hpPerRound": 25,
+        "hp": 24,
+        "HealthGrowthPercent": 6,
         "meleDamage": 8,
         "nbBulletBurst": 3,
         "OnComponentDestroy": null,
@@ -107,7 +107,7 @@
         "OnComponentUpdate": null,
         "projectileType": "PISTOL",
         "repathDistance": 64,
-        "rotationSpeed": 250,
+        "rotationSpeed": 190,
         "showGizmo": true,
         "spawnType": "Air"
       },

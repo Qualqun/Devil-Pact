@@ -26,7 +26,7 @@
         "AutoTraverseLinks": true,
         "ForbiddenAreas": [],
         "Height": 64,
-        "MaxSpeed": 120,
+        "MaxSpeed": 90,
         "OnComponentDestroy": null,
         "OnComponentDisabled": null,
         "OnComponentEnabled": null,
@@ -77,8 +77,8 @@
           "component_type": "NavMeshAgent"
         },
         "aimTime": 0.4,
-        "bulletDamage": 6,
-        "bulletSpeed": 750,
+        "bulletDamage": 12,
+        "bulletSpeed": 700,
         "enemyPresentation": {
           "_type": "component",
           "component_id": "52538c48-3e97-457b-b81c-d7e16167eda0",
@@ -89,8 +89,8 @@
           "_type": "gameobject",
           "go": "0847bc44-9917-41af-a64c-d6173528996b"
         },
-        "hp": 25,
-        "hpPerRound": 25,
+        "hp": 30,
+        "HealthGrowthPercent": 6,
         "lineOfSightOrigin": {
           "_type": "gameobject",
           "go": "68a4fc6b-f2e6-4808-8678-b148936bfeec"
@@ -103,7 +103,7 @@
         "OnComponentStart": null,
         "OnComponentUpdate": null,
         "projectileType": "NORMAL",
-        "range": 300,
+        "range": 480,
         "reloadTime": 1.4,
         "repathDistance": 64,
         "shootTime": 1.2,

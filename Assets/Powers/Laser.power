@@ -39,7 +39,7 @@
       "FormatOverride": "RGBA8888"
     }
   },
-  "Description": "Continuous beam that never misses. Stops on the first enemy or wall it meets. Removes bullet powers.",
+  "Description": "Continuous beam with heat buildup. Keeps Piercing and Ricochet. Removes incompatible bullet powers.",
   "__references": [],
   "__version": 0
 }

@@ -1,7 +1,7 @@
 {
   "Title": "Sniper",
   "BoostType": "Sniper",
-  "Rarity": "Rare",
+  "Rarity": "Epic",
   "Image": {
     "$compiler": "texture",
     "$source": "imagefile",
@@ -40,7 +40,7 @@
     },
     "compiled": "textures/generated/imagefile/cef1eba8256501be.vtex"
   },
-  "Description": "Fire 60% slower, deal 90% more damage. +100 Bullet Speed",
+  "Description": "First pick: +80% damage, -35% fire rate. Further picks: +15% damage. Each pick adds one pierce and +100 bullet speed.",
   "__references": [],
   "__version": 0
 }

@@ -3,8 +3,6 @@ using Sandbox.Network;
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Threading;
-using System.Threading.Tasks;
 using static Sandbox.UI.PanelTransform;
 
 public struct StatsPerRound
@@ -20,7 +18,9 @@ public sealed class GameManager : Component
 
 
 	[Description( "Phases timer values" )]
-	[Property, Group( "Timers" )] public float TimePerRound { get; private set; }
+	[Property, Group( "Timers" )] public float TimePerRound { get; private set; } = 30f;
+	[Property, Group( "Timers" )] public float RoundDurationStep { get; set; } = 30f;
+	[Property, Group( "Timers" )] public int RoundsPerTier { get; set; } = 5;
 
 	[Property, Group( "Timers" )] public float TimePerWaitingRound { get; private set; }
 
@@ -42,7 +42,7 @@ public sealed class GameManager : Component
 	[Property, Group( "Refs" )] GameObject PlayerPrefab { get; set; }
 	[Property, Group( "Refs" )] GameObject BonusPrefab { get; set; }
 
-	CancellationTokenSource Cancellation;
+	int experienceRemainder;
 	bool enemyCountShown;
 	TimeSince timeSinceRunStart;
 
@@ -90,7 +90,7 @@ public sealed class GameManager : Component
 
 		// Alive enemies plus the ones the spawner still has to send this round (none once it is stopped)
 		int aliveEnemies = GameState.Enemies.Count( enemy => enemy != null && enemy.IsValid() );
-		int enemiesToCome = Cancellation != null ? EnemySpawner.EnemiesLeftToSpawn : 0;
+		int enemiesToCome = GameState.State == GameStateType.Playing ? EnemySpawner.EnemiesLeftToSpawn : 0;
 		GameState.Server_SetEnemyCount( aliveEnemies + enemiesToCome );
 
 		switch ( GameState.State )
@@ -349,7 +349,7 @@ public sealed class GameManager : Component
 			return;
 
 		bool isBossRound = GameState.State == GameStateType.Playing
-			&& GameState.CurrentRound % EnemySpawner.bossSpawnRound == 0;
+			&& EnemySpawner.IsBossRound;
 
 		if ( isBossRound || AreAllPlayersPermanentlyDead() )
 		{
@@ -375,7 +375,6 @@ public sealed class GameManager : Component
 		if ( GameState.State == GameStateType.GameOver || GameState.State == GameStateType.WaitingForPlayers )
 			return;
 
-		StopRoundSpawner();
 		RemoveAllEnemies();
 		Broadcast_HideEnemyCount();
 		Broadcast_HideAllPanels();
@@ -396,7 +395,6 @@ public sealed class GameManager : Component
 		if ( GameState == null )
 			return;
 
-		StopRoundSpawner();
 		RemoveAllEnemies();
 		Broadcast_HideEnemyCount();
 		Broadcast_HideAllPanels();
@@ -434,7 +432,6 @@ public sealed class GameManager : Component
 		GameState.Server_SetGameState( GameStateType.WaitingForNextRound );
 		Broadcast_RoundEnded( roundLost );
 
-		StopRoundSpawner();
 		RemoveAllEnemies();
 		Broadcast_HideEnemyCount();
 
@@ -486,9 +483,14 @@ public sealed class GameManager : Component
 			timeSinceRunStart = 0;
 
 		GameState.Server_SetCurrentRound( GameState.CurrentRound + 1 );
-		GameState.Server_SetPhaseTimer( TimePerRound );
+
+		int tier = (GameState.CurrentRound - 1) / Math.Max( 1, RoundsPerTier );
+		float duration = Math.Max( 1f, TimePerRound + tier * RoundDurationStep );
+
+		experienceRemainder = 0;
+		GameState.Server_SetPhaseTimer( duration );
 		GameState.Server_SetGameState( GameStateType.Playing );
-		StartRoundSpawner();
+		EnemySpawner.StartRound( duration );
 	}
 
 	void StartRoutine()
@@ -524,10 +526,10 @@ public sealed class GameManager : Component
 
 	private void PlayRoutine()
 	{
+		EnemySpawner.SpawnDueEnemies( GameState.PhaseTimer );
+
 		if ( GameState.PhaseTimer > 0f )
 			return;
-
-		StopRoundSpawner();
 
 		if ( !enemyCountShown )
 		{
@@ -608,22 +610,6 @@ public sealed class GameManager : Component
 		}
 	}
 
-	void StartRoundSpawner()
-	{
-		StopRoundSpawner();
-		Cancellation = new CancellationTokenSource();
-
-		_ = EnemySpawner.RoundSpawner( Cancellation.Token );
-	}
-
-	public void StopRoundSpawner()
-	{
-		if ( Cancellation == null ) return;
-		Cancellation.Cancel();
-		Cancellation.Dispose();
-		Cancellation = null;
-	}
-
 	#endregion
 
 	[Rpc.Host]
@@ -672,7 +658,9 @@ public sealed class GameManager : Component
 		if ( playerState.IsValid() )
 		{
 			isCritical = Game.Random.NextDouble() < playerState.CritChance;
-			damage *= playerState.CritMultiplier;
+
+			if ( isCritical )
+				damage *= playerState.CritMultiplier;
 
 			playerState.AddDamageDealt( damage );
 		}
@@ -712,7 +700,20 @@ public sealed class GameManager : Component
 
 		if ( GameState == null || GameState.State != GameStateType.Playing ) return;
 
+		int count = Math.Max( 1, EnemySpawner.NbEnemyThisRound );
+		int experience = AmountExperienceThisRound / count;
+
+		// Carry the fractional share across kills, not across competing players.
+		experienceRemainder += AmountExperienceThisRound % count;
+		if ( experienceRemainder >= count )
+		{
+			experience++;
+			experienceRemainder -= count;
+		}
+
 		nbPlayer = GameState.Players.Count;
+		if ( nbPlayer == 0 ) return;
+
 		offSet = Vector3.Forward * ExperienceSpawnDist;
 		angle = 360f / nbPlayer;
 
@@ -729,7 +730,7 @@ public sealed class GameManager : Component
 			xpBehaviour = xpObject.GetComponent<BonusBehaviour>();
 
 			xpBehaviour.InitBonus( GameState.Players );
-			xpBehaviour.amountExperience = AmountExperienceThisRound / Math.Clamp( EnemySpawner.NbEnemyThisRound, 1, int.MaxValue );
+			xpBehaviour.amountExperience = experience;
 			xpBehaviour.offset = ExperienceSpawnDist;
 			xpBehaviour.center = spawnPoint;
 			xpBehaviour.angle = angle * i;

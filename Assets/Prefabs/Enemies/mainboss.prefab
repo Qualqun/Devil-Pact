@@ -28,7 +28,7 @@
         "AutoTraverseLinks": true,
         "ForbiddenAreas": [],
         "Height": 64,
-        "MaxSpeed": 180,
+        "MaxSpeed": 145,
         "OnComponentDestroy": null,
         "OnComponentDisabled": null,
         "OnComponentEnabled": null,
@@ -98,7 +98,7 @@
         "bulletPerSecond": 2,
         "bulletSpeed": 500,
         "dashDistance": 300,
-        "dashSpeed": 600,
+        "dashSpeed": 525,
         "durationShellTravel": 1,
         "enemyPresentation": {
           "_type": "component",
@@ -107,9 +107,9 @@
           "component_type": "MainBossPresentation"
         },
         "HealthSegments": 5,
-        "hp": 300,
-        "hpPerRound": 25,
-        "maxThrowBulletsPerSecond": 40,
+        "hp": 600,
+        "HealthGrowthPercent": 50,
+        "maxThrowBulletsPerSecond": 24,
         "meleDamage": 8,
         "minThrowBulletsPerSecond": 4,
         "mortarShell": {

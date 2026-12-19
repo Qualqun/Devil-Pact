@@ -40,7 +40,7 @@
     },
     "compiled": "textures/generated/imagefile/e26a852029b5ccfc.vtex"
   },
-  "Description": "Fire 100% faster, deal 40% less damage",
+  "Description": "+50% fire rate, -20% damage per stack",
   "__references": [],
   "__version": 0
 }

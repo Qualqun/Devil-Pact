@@ -1,5 +1,5 @@
 using Sandbox;
-using System.Net.NetworkInformation;
+using System;
 
 public class OnAirModifier
 {
@@ -33,6 +33,8 @@ public class HomingShot : OnAirModifier
 
 	}
 
+	public override OnAirModifier Clone() => new HomingShot { level = this.level };
+
 	public override Vector3 GetNewDirection( Vector3 baseDirection, PlayerBullet bullet )
 	{
 		Vector3 newDirection = baseDirection;
@@ -50,7 +52,7 @@ public class HomingShot : OnAirModifier
 			Vector3 bulletPos = bullet.WorldPosition;
 
 			float targetDist = float.MaxValue;
-			float powerHoming = level * Time.Delta;
+			float powerHoming = 1f - MathF.Exp( -level * Time.Delta );
 
 			foreach ( GameObject enemyObj in manager.GameState.Enemies )
 			{

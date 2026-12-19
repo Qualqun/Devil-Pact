@@ -20,13 +20,15 @@
         "__guid": "3f407b4f-97bf-4207-a23c-9309ce46c792",
         "__enabled": true,
         "Flags": 0,
-        "Acceleration": 250000,
+        "Acceleration": 1200,
+        "AllowAllLinkTypes": true,
         "AllowDefaultArea": true,
         "AllowedAreas": [],
+        "AllowedLinkTypes": [],
         "AutoTraverseLinks": true,
         "ForbiddenAreas": [],
         "Height": 64,
-        "MaxSpeed": 180,
+        "MaxSpeed": 125,
         "OnComponentDestroy": null,
         "OnComponentDisabled": null,
         "OnComponentEnabled": null,
@@ -76,18 +78,28 @@
           "go": "550d6052-1a2e-4f07-8865-e53e4716cea7",
           "component_type": "NavMeshAgent"
         },
-        "projectileType": "NORMAL",
+        "bodyRotationSpeed": 180,
         "bulletDamage": 6,
-        "bulletSpeed": 500,
+        "bulletSpeed": 400,
         "burstDuration": 3,
         "burstFrequency": 1.2,
-        "enemyPresentation": null,
-        "gunPoint": {
-          "_type": "gameobject",
-          "go": "b27e8303-144e-4eb9-8e61-a763e4f20aa5"
+        "enemyPresentation": {
+          "_type": "component",
+          "component_id": "527b1499-44df-4251-83eb-80de2cc83eec",
+          "go": "550d6052-1a2e-4f07-8865-e53e4716cea7",
+          "component_type": "PistolEnemyPresentation"
         },
-        "hp": 25,
-        "hpPerRound": 25,
+        "gunPointLeft": {
+          "_type": "gameobject",
+          "go": "a30e35eb-87bf-48ec-8a1c-ccd40c140712"
+        },
+        "gunPointRight": {
+          "_type": "gameobject",
+          "go": "9d66aa2d-d7d1-4c80-8fa2-ec81c7d2a7f5"
+        },
+        "hp": 30,
+        "HealthGrowthPercent": 6,
+        "maxSpineAngle": 45,
         "meleDamage": 8,
         "nbBulletBurst": 3,
         "OnComponentDestroy": null,
@@ -96,9 +108,41 @@
         "OnComponentFixedUpdate": null,
         "OnComponentStart": null,
         "OnComponentUpdate": null,
+        "projectileType": "NORMAL",
         "range": 300,
         "repathDistance": 64,
-        "spawnType": "Doors"
+        "spawnType": "Doors",
+        "wanderRadius": 500
+      },
+      {
+        "__type": "PistolEnemyPresentation",
+        "__guid": "527b1499-44df-4251-83eb-80de2cc83eec",
+        "__enabled": true,
+        "Flags": 0,
+        "model": {
+          "_type": "component",
+          "component_id": "55877364-1eab-4af3-a53b-76223c029f8a",
+          "go": "28e70bda-3ad6-4279-a730-d78983df1236",
+          "component_type": "SkinnedModelRenderer"
+        },
+        "OnComponentDestroy": null,
+        "OnComponentDisabled": null,
+        "OnComponentEnabled": null,
+        "OnComponentFixedUpdate": null,
+        "OnComponentStart": null,
+        "OnComponentUpdate": null,
+        "spine": {
+          "_type": "gameobject",
+          "go": "849ba9ad-a183-417b-88b5-d7c003d6c431"
+        },
+        "spineRotationSpeed": 360,
+        "vibration": {
+          "size": "2.5,2.5,0",
+          "nbVibration": 10,
+          "time": 0.5,
+          "random": true
+        },
+        "visualHitDuration": 0.1
       }
     ],
     "Children": [
@@ -170,16 +214,22 @@
                 "__guid": "55877364-1eab-4af3-a53b-76223c029f8a",
                 "__enabled": true,
                 "Flags": 0,
+                "Animation": {
+                  "Graph": null,
+                  "Parameters": {}
+                },
                 "AnimationGraph": {
-                  "Id": "ea57bafb-0f24-4615-b524-1965a19ba216",
-                  "Path": "animgraphs/ennemi1.vanmgrph"
+                  "Id": "6fcb5e06-bd43-48c6-bb5c-8e6a88db1891",
+                  "Path": "animgraphs/ennemi3.vanmgrph"
                 },
                 "BodyGroups": 18446744073709551615,
                 "BoneMergeTarget": null,
                 "CreateAttachments": false,
-                "CreateBoneObjects": false,
+                "CreateBoneObjects": true,
                 "DeformationMode": "Normal",
+                "LightmapOffset": null,
                 "LodOverride": null,
+                "LowDetailAnimation": false,
                 "MaterialGroup": null,
                 "MaterialOverride": {
                   "Id": "1460e9d3-9411-4841-9b92-1f21d09d5749",
@@ -187,8 +237,8 @@
                 },
                 "Materials": null,
                 "Model": {
-                  "Id": "a7ae34aa-b7b2-4001-886e-de5651cfd574",
-                  "Path": "art/asset/player/ennemi1.vmdl"
+                  "Id": "242817df-0268-4e92-8baf-017a1465bda6",
+                  "Path": "art/asset/enemies/doubletrigger.vmdl"
                 },
                 "Morphs": {},
                 "OnComponentDestroy": null,
@@ -198,7 +248,7 @@
                 "OnComponentStart": null,
                 "OnComponentUpdate": null,
                 "Parameters": {},
-                "PlaybackRate": 1.5,
+                "PlaybackRate": 1,
                 "RenderOptions": {
                   "GameLayer": true,
                   "OverlayLayer": false,
@@ -215,25 +265,704 @@
                 "UseAnimGraph": true
               }
             ],
-            "Children": []
-          },
-          {
-            "__guid": "b27e8303-144e-4eb9-8e61-a763e4f20aa5",
-            "__version": 2,
-            "Flags": 0,
-            "Name": "GunPoint",
-            "Position": "0,5.2863574,44.3651161",
-            "Rotation": "0,0,0,1",
-            "Scale": "1,1,1",
-            "Tags": "",
-            "Enabled": true,
-            "NetworkMode": 2,
-            "NetworkFlags": 0,
-            "NetworkOrphaned": 0,
-            "NetworkTransmit": true,
-            "OwnerTransfer": 1,
-            "Components": [],
-            "Children": []
+            "Children": [
+              {
+                "__guid": "0a9d29c1-e21c-44a7-85b4-67708778e1ed",
+                "__version": 2,
+                "Flags": 0,
+                "Name": "Hips",
+                "Position": "0,0,0",
+                "Rotation": "0,0,0,1",
+                "Scale": "1,1,1",
+                "Tags": "",
+                "Enabled": true,
+                "NetworkMode": 2,
+                "NetworkFlags": 0,
+                "NetworkOrphaned": 0,
+                "NetworkTransmit": true,
+                "OwnerTransfer": 1,
+                "Components": [],
+                "Children": [
+                  {
+                    "__guid": "849ba9ad-a183-417b-88b5-d7c003d6c431",
+                    "__version": 2,
+                    "Flags": 1024,
+                    "Name": "Spine",
+                    "Position": "6.85453415E-07,1.34374642,-1.62864375",
+                    "Rotation": "-0.230039418,-1.82629563E-07,7.06330496E-08,0.973181367",
+                    "Scale": "1,1,1",
+                    "Tags": "",
+                    "Enabled": true,
+                    "NetworkMode": 2,
+                    "NetworkFlags": 0,
+                    "NetworkOrphaned": 0,
+                    "NetworkTransmit": true,
+                    "OwnerTransfer": 1,
+                    "Components": [],
+                    "Children": [
+                      {
+                        "__guid": "44a906ff-fc57-4a00-81c5-04468c8c8ec1",
+                        "__version": 2,
+                        "Flags": 0,
+                        "Name": "Spine1",
+                        "Position": "0,0,0",
+                        "Rotation": "0,0,0,1",
+                        "Scale": "1,1,1",
+                        "Tags": "",
+                        "Enabled": true,
+                        "NetworkMode": 2,
+                        "NetworkFlags": 0,
+                        "NetworkOrphaned": 0,
+                        "NetworkTransmit": true,
+                        "OwnerTransfer": 1,
+                        "Components": [],
+                        "Children": [
+                          {
+                            "__guid": "eba87641-39f2-4b1e-9f50-4562265588ed",
+                            "__version": 2,
+                            "Flags": 0,
+                            "Name": "Spine2",
+                            "Position": "0,0,0",
+                            "Rotation": "0,0,0,1",
+                            "Scale": "1,1,1",
+                            "Tags": "",
+                            "Enabled": true,
+                            "NetworkMode": 2,
+                            "NetworkFlags": 0,
+                            "NetworkOrphaned": 0,
+                            "NetworkTransmit": true,
+                            "OwnerTransfer": 1,
+                            "Components": [],
+                            "Children": [
+                              {
+                                "__guid": "c8a1d845-4822-4bba-b0c9-7fa9ce44e034",
+                                "__version": 2,
+                                "Flags": 0,
+                                "Name": "Neck",
+                                "Position": "0,0,0",
+                                "Rotation": "0,0,0,1",
+                                "Scale": "1,1,1",
+                                "Tags": "",
+                                "Enabled": true,
+                                "NetworkMode": 2,
+                                "NetworkFlags": 0,
+                                "NetworkOrphaned": 0,
+                                "NetworkTransmit": true,
+                                "OwnerTransfer": 1,
+                                "Components": [],
+                                "Children": []
+                              },
+                              {
+                                "__guid": "88251ace-a270-4d7f-a8f3-e6df62fa74f0",
+                                "__version": 2,
+                                "Flags": 0,
+                                "Name": "LeftShoulder",
+                                "Position": "0,0,0",
+                                "Rotation": "0,0,0,1",
+                                "Scale": "1,1,1",
+                                "Tags": "",
+                                "Enabled": true,
+                                "NetworkMode": 2,
+                                "NetworkFlags": 0,
+                                "NetworkOrphaned": 0,
+                                "NetworkTransmit": true,
+                                "OwnerTransfer": 1,
+                                "Components": [],
+                                "Children": [
+                                  {
+                                    "__guid": "325c45cc-7701-4dfd-9c1e-519e13a307fb",
+                                    "__version": 2,
+                                    "Flags": 0,
+                                    "Name": "LeftArm",
+                                    "Position": "0,0,0",
+                                    "Rotation": "0,0,0,1",
+                                    "Scale": "1,1,1",
+                                    "Tags": "",
+                                    "Enabled": true,
+                                    "NetworkMode": 2,
+                                    "NetworkFlags": 0,
+                                    "NetworkOrphaned": 0,
+                                    "NetworkTransmit": true,
+                                    "OwnerTransfer": 1,
+                                    "Components": [],
+                                    "Children": [
+                                      {
+                                        "__guid": "3b5683e5-bc2d-4e41-9f77-440b288f2fd4",
+                                        "__version": 2,
+                                        "Flags": 0,
+                                        "Name": "LeftForeArm",
+                                        "Position": "0,0,0",
+                                        "Rotation": "0,0,0,1",
+                                        "Scale": "1,1,1",
+                                        "Tags": "",
+                                        "Enabled": true,
+                                        "NetworkMode": 2,
+                                        "NetworkFlags": 0,
+                                        "NetworkOrphaned": 0,
+                                        "NetworkTransmit": true,
+                                        "OwnerTransfer": 1,
+                                        "Components": [],
+                                        "Children": [
+                                          {
+                                            "__guid": "a30e35eb-87bf-48ec-8a1c-ccd40c140712",
+                                            "__version": 2,
+                                            "Flags": 0,
+                                            "Name": "GunPointLeft",
+                                            "Position": "0.899999976,22,-0.200000003",
+                                            "Rotation": "0,0,0.707106769,0.707106769",
+                                            "Scale": "1,1,1",
+                                            "Tags": "",
+                                            "Enabled": true,
+                                            "NetworkMode": 2,
+                                            "NetworkFlags": 0,
+                                            "NetworkOrphaned": 0,
+                                            "NetworkTransmit": true,
+                                            "OwnerTransfer": 1,
+                                            "Components": [],
+                                            "Children": []
+                                          }
+                                        ]
+                                      }
+                                    ]
+                                  }
+                                ]
+                              },
+                              {
+                                "__guid": "a6e12751-2b95-410d-aefe-69e46e0c022b",
+                                "__version": 2,
+                                "Flags": 0,
+                                "Name": "RightShoulder",
+                                "Position": "0,0,0",
+                                "Rotation": "0,0,0,1",
+                                "Scale": "1,1,1",
+                                "Tags": "",
+                                "Enabled": true,
+                                "NetworkMode": 2,
+                                "NetworkFlags": 0,
+                                "NetworkOrphaned": 0,
+                                "NetworkTransmit": true,
+                                "OwnerTransfer": 1,
+                                "Components": [],
+                                "Children": [
+                                  {
+                                    "__guid": "e57b5315-960b-4bdc-b791-d61e88c901be",
+                                    "__version": 2,
+                                    "Flags": 0,
+                                    "Name": "RightArm",
+                                    "Position": "0,0,0",
+                                    "Rotation": "0,0,0,1",
+                                    "Scale": "1,1,1",
+                                    "Tags": "",
+                                    "Enabled": true,
+                                    "NetworkMode": 2,
+                                    "NetworkFlags": 0,
+                                    "NetworkOrphaned": 0,
+                                    "NetworkTransmit": true,
+                                    "OwnerTransfer": 1,
+                                    "Components": [],
+                                    "Children": [
+                                      {
+                                        "__guid": "83b0a4dc-258b-47ac-ba6f-f40c54c4fca9",
+                                        "__version": 2,
+                                        "Flags": 0,
+                                        "Name": "RightForeArm",
+                                        "Position": "0,0,0",
+                                        "Rotation": "0,0,0,1",
+                                        "Scale": "1,1,1",
+                                        "Tags": "",
+                                        "Enabled": true,
+                                        "NetworkMode": 2,
+                                        "NetworkFlags": 0,
+                                        "NetworkOrphaned": 0,
+                                        "NetworkTransmit": true,
+                                        "OwnerTransfer": 1,
+                                        "Components": [],
+                                        "Children": [
+                                          {
+                                            "__guid": "9d66aa2d-d7d1-4c80-8fa2-ec81c7d2a7f5",
+                                            "__version": 2,
+                                            "Flags": 0,
+                                            "Name": "GunPointRight",
+                                            "Position": "-0.699999988,22,-0.200000003",
+                                            "Rotation": "0,0,0.707106769,0.707106769",
+                                            "Scale": "1,1,1",
+                                            "Tags": "",
+                                            "Enabled": true,
+                                            "NetworkMode": 2,
+                                            "NetworkFlags": 0,
+                                            "NetworkOrphaned": 0,
+                                            "NetworkTransmit": true,
+                                            "OwnerTransfer": 1,
+                                            "Components": [],
+                                            "Children": []
+                                          }
+                                        ]
+                                      }
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "__guid": "8fb04b3b-2464-4a2a-b7ae-ab5b3f78d693",
+                        "__version": 2,
+                        "Flags": 0,
+                        "Name": "TubeL1",
+                        "Position": "0,0,0",
+                        "Rotation": "0,0,0,1",
+                        "Scale": "1,1,1",
+                        "Tags": "",
+                        "Enabled": true,
+                        "NetworkMode": 2,
+                        "NetworkFlags": 0,
+                        "NetworkOrphaned": 0,
+                        "NetworkTransmit": true,
+                        "OwnerTransfer": 1,
+                        "Components": [],
+                        "Children": [
+                          {
+                            "__guid": "a45b3a7d-cdb0-4bbc-9411-9087e94176fe",
+                            "__version": 2,
+                            "Flags": 0,
+                            "Name": "TubeL2",
+                            "Position": "0,0,0",
+                            "Rotation": "0,0,0,1",
+                            "Scale": "1,1,1",
+                            "Tags": "",
+                            "Enabled": true,
+                            "NetworkMode": 2,
+                            "NetworkFlags": 0,
+                            "NetworkOrphaned": 0,
+                            "NetworkTransmit": true,
+                            "OwnerTransfer": 1,
+                            "Components": [],
+                            "Children": [
+                              {
+                                "__guid": "4d7afd2b-55ef-4038-b0af-625caa805ae2",
+                                "__version": 2,
+                                "Flags": 0,
+                                "Name": "TubeL3",
+                                "Position": "0,0,0",
+                                "Rotation": "0,0,0,1",
+                                "Scale": "1,1,1",
+                                "Tags": "",
+                                "Enabled": true,
+                                "NetworkMode": 2,
+                                "NetworkFlags": 0,
+                                "NetworkOrphaned": 0,
+                                "NetworkTransmit": true,
+                                "OwnerTransfer": 1,
+                                "Components": [],
+                                "Children": [
+                                  {
+                                    "__guid": "89539072-c502-4c63-af42-a1ce400bfa4f",
+                                    "__version": 2,
+                                    "Flags": 0,
+                                    "Name": "TubeL4",
+                                    "Position": "0,0,0",
+                                    "Rotation": "0,0,0,1",
+                                    "Scale": "1,1,1",
+                                    "Tags": "",
+                                    "Enabled": true,
+                                    "NetworkMode": 2,
+                                    "NetworkFlags": 0,
+                                    "NetworkOrphaned": 0,
+                                    "NetworkTransmit": true,
+                                    "OwnerTransfer": 1,
+                                    "Components": [],
+                                    "Children": [
+                                      {
+                                        "__guid": "5143d90e-8a3e-4afe-9c2d-5f6210531293",
+                                        "__version": 2,
+                                        "Flags": 0,
+                                        "Name": "TubeL5",
+                                        "Position": "0,0,0",
+                                        "Rotation": "0,0,0,1",
+                                        "Scale": "1,1,1",
+                                        "Tags": "",
+                                        "Enabled": true,
+                                        "NetworkMode": 2,
+                                        "NetworkFlags": 0,
+                                        "NetworkOrphaned": 0,
+                                        "NetworkTransmit": true,
+                                        "OwnerTransfer": 1,
+                                        "Components": [],
+                                        "Children": [
+                                          {
+                                            "__guid": "406c5e31-fbbc-4874-a24d-13e688f5cd75",
+                                            "__version": 2,
+                                            "Flags": 0,
+                                            "Name": "TubeL6",
+                                            "Position": "0,0,0",
+                                            "Rotation": "0,0,0,1",
+                                            "Scale": "1,1,1",
+                                            "Tags": "",
+                                            "Enabled": true,
+                                            "NetworkMode": 2,
+                                            "NetworkFlags": 0,
+                                            "NetworkOrphaned": 0,
+                                            "NetworkTransmit": true,
+                                            "OwnerTransfer": 1,
+                                            "Components": [],
+                                            "Children": [
+                                              {
+                                                "__guid": "5e1c3b53-eb38-4499-a9f7-2e4c115efcca",
+                                                "__version": 2,
+                                                "Flags": 0,
+                                                "Name": "TubeL7",
+                                                "Position": "0,0,0",
+                                                "Rotation": "0,0,0,1",
+                                                "Scale": "1,1,1",
+                                                "Tags": "",
+                                                "Enabled": true,
+                                                "NetworkMode": 2,
+                                                "NetworkFlags": 0,
+                                                "NetworkOrphaned": 0,
+                                                "NetworkTransmit": true,
+                                                "OwnerTransfer": 1,
+                                                "Components": [],
+                                                "Children": [
+                                                  {
+                                                    "__guid": "2455fc81-0211-423f-bb63-9a85b8cb2c79",
+                                                    "__version": 2,
+                                                    "Flags": 0,
+                                                    "Name": "TubeL8",
+                                                    "Position": "0,0,0",
+                                                    "Rotation": "0,0,0,1",
+                                                    "Scale": "1,1,1",
+                                                    "Tags": "",
+                                                    "Enabled": true,
+                                                    "NetworkMode": 2,
+                                                    "NetworkFlags": 0,
+                                                    "NetworkOrphaned": 0,
+                                                    "NetworkTransmit": true,
+                                                    "OwnerTransfer": 1,
+                                                    "Components": [],
+                                                    "Children": []
+                                                  }
+                                                ]
+                                              }
+                                            ]
+                                          }
+                                        ]
+                                      }
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "__guid": "0b328cad-0f71-44ef-9984-ac559f8491d4",
+                        "__version": 2,
+                        "Flags": 0,
+                        "Name": "TubeR1",
+                        "Position": "0,0,0",
+                        "Rotation": "0,0,0,1",
+                        "Scale": "1,1,1",
+                        "Tags": "",
+                        "Enabled": true,
+                        "NetworkMode": 2,
+                        "NetworkFlags": 0,
+                        "NetworkOrphaned": 0,
+                        "NetworkTransmit": true,
+                        "OwnerTransfer": 1,
+                        "Components": [],
+                        "Children": [
+                          {
+                            "__guid": "b0cf03e2-2eed-46dd-8f7c-9c3d3d5675b0",
+                            "__version": 2,
+                            "Flags": 0,
+                            "Name": "TubeR2",
+                            "Position": "0,0,0",
+                            "Rotation": "0,0,0,1",
+                            "Scale": "1,1,1",
+                            "Tags": "",
+                            "Enabled": true,
+                            "NetworkMode": 2,
+                            "NetworkFlags": 0,
+                            "NetworkOrphaned": 0,
+                            "NetworkTransmit": true,
+                            "OwnerTransfer": 1,
+                            "Components": [],
+                            "Children": [
+                              {
+                                "__guid": "99a9e2f5-f1bd-4f78-a633-b6e9a2818990",
+                                "__version": 2,
+                                "Flags": 0,
+                                "Name": "TubeR3",
+                                "Position": "0,0,0",
+                                "Rotation": "0,0,0,1",
+                                "Scale": "1,1,1",
+                                "Tags": "",
+                                "Enabled": true,
+                                "NetworkMode": 2,
+                                "NetworkFlags": 0,
+                                "NetworkOrphaned": 0,
+                                "NetworkTransmit": true,
+                                "OwnerTransfer": 1,
+                                "Components": [],
+                                "Children": [
+                                  {
+                                    "__guid": "12c5e814-e436-4051-851b-a3d4083edd4b",
+                                    "__version": 2,
+                                    "Flags": 0,
+                                    "Name": "TubeR4",
+                                    "Position": "0,0,0",
+                                    "Rotation": "0,0,0,1",
+                                    "Scale": "1,1,1",
+                                    "Tags": "",
+                                    "Enabled": true,
+                                    "NetworkMode": 2,
+                                    "NetworkFlags": 0,
+                                    "NetworkOrphaned": 0,
+                                    "NetworkTransmit": true,
+                                    "OwnerTransfer": 1,
+                                    "Components": [],
+                                    "Children": [
+                                      {
+                                        "__guid": "dc55bd20-35ed-4bf9-8949-4c4a76743eb4",
+                                        "__version": 2,
+                                        "Flags": 0,
+                                        "Name": "TubeR5",
+                                        "Position": "0,0,0",
+                                        "Rotation": "0,0,0,1",
+                                        "Scale": "1,1,1",
+                                        "Tags": "",
+                                        "Enabled": true,
+                                        "NetworkMode": 2,
+                                        "NetworkFlags": 0,
+                                        "NetworkOrphaned": 0,
+                                        "NetworkTransmit": true,
+                                        "OwnerTransfer": 1,
+                                        "Components": [],
+                                        "Children": [
+                                          {
+                                            "__guid": "bdd82363-4b45-44c8-a8d6-d49e0e0b40fa",
+                                            "__version": 2,
+                                            "Flags": 0,
+                                            "Name": "TubeR6",
+                                            "Position": "0,0,0",
+                                            "Rotation": "0,0,0,1",
+                                            "Scale": "1,1,1",
+                                            "Tags": "",
+                                            "Enabled": true,
+                                            "NetworkMode": 2,
+                                            "NetworkFlags": 0,
+                                            "NetworkOrphaned": 0,
+                                            "NetworkTransmit": true,
+                                            "OwnerTransfer": 1,
+                                            "Components": [],
+                                            "Children": [
+                                              {
+                                                "__guid": "185e603e-8cfe-4b36-ab90-bf916e0db416",
+                                                "__version": 2,
+                                                "Flags": 0,
+                                                "Name": "TubeR7",
+                                                "Position": "0,0,0",
+                                                "Rotation": "0,0,0,1",
+                                                "Scale": "1,1,1",
+                                                "Tags": "",
+                                                "Enabled": true,
+                                                "NetworkMode": 2,
+                                                "NetworkFlags": 0,
+                                                "NetworkOrphaned": 0,
+                                                "NetworkTransmit": true,
+                                                "OwnerTransfer": 1,
+                                                "Components": [],
+                                                "Children": [
+                                                  {
+                                                    "__guid": "a7da8fbc-8da1-49d1-939e-a5f17dbfa158",
+                                                    "__version": 2,
+                                                    "Flags": 0,
+                                                    "Name": "TubeR8",
+                                                    "Position": "0,0,0",
+                                                    "Rotation": "0,0,0,1",
+                                                    "Scale": "1,1,1",
+                                                    "Tags": "",
+                                                    "Enabled": true,
+                                                    "NetworkMode": 2,
+                                                    "NetworkFlags": 0,
+                                                    "NetworkOrphaned": 0,
+                                                    "NetworkTransmit": true,
+                                                    "OwnerTransfer": 1,
+                                                    "Components": [],
+                                                    "Children": []
+                                                  }
+                                                ]
+                                              }
+                                            ]
+                                          }
+                                        ]
+                                      }
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "__guid": "f4ce1f40-b252-4f1c-b390-da7b5edbad27",
+                    "__version": 2,
+                    "Flags": 0,
+                    "Name": "LeftUpLeg",
+                    "Position": "0,0,0",
+                    "Rotation": "0,0,0,1",
+                    "Scale": "1,1,1",
+                    "Tags": "",
+                    "Enabled": true,
+                    "NetworkMode": 2,
+                    "NetworkFlags": 0,
+                    "NetworkOrphaned": 0,
+                    "NetworkTransmit": true,
+                    "OwnerTransfer": 1,
+                    "Components": [],
+                    "Children": [
+                      {
+                        "__guid": "25f7a734-10d1-4f81-9d20-182254f91770",
+                        "__version": 2,
+                        "Flags": 0,
+                        "Name": "LeftLeg",
+                        "Position": "0,0,0",
+                        "Rotation": "0,0,0,1",
+                        "Scale": "1,1,1",
+                        "Tags": "",
+                        "Enabled": true,
+                        "NetworkMode": 2,
+                        "NetworkFlags": 0,
+                        "NetworkOrphaned": 0,
+                        "NetworkTransmit": true,
+                        "OwnerTransfer": 1,
+                        "Components": [],
+                        "Children": [
+                          {
+                            "__guid": "98ba5cef-6b56-4f1d-a043-e84babbfe74d",
+                            "__version": 2,
+                            "Flags": 0,
+                            "Name": "LeftFoot",
+                            "Position": "0,0,0",
+                            "Rotation": "0,0,0,1",
+                            "Scale": "1,1,1",
+                            "Tags": "",
+                            "Enabled": true,
+                            "NetworkMode": 2,
+                            "NetworkFlags": 0,
+                            "NetworkOrphaned": 0,
+                            "NetworkTransmit": true,
+                            "OwnerTransfer": 1,
+                            "Components": [],
+                            "Children": [
+                              {
+                                "__guid": "042d6ba6-19fe-402c-bc79-1d8926f4be08",
+                                "__version": 2,
+                                "Flags": 0,
+                                "Name": "LeftToeBase",
+                                "Position": "0,0,0",
+                                "Rotation": "0,0,0,1",
+                                "Scale": "1,1,1",
+                                "Tags": "",
+                                "Enabled": true,
+                                "NetworkMode": 2,
+                                "NetworkFlags": 0,
+                                "NetworkOrphaned": 0,
+                                "NetworkTransmit": true,
+                                "OwnerTransfer": 1,
+                                "Components": [],
+                                "Children": []
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "__guid": "673f259e-a39c-4278-941e-9ab89b95afc7",
+                    "__version": 2,
+                    "Flags": 0,
+                    "Name": "RightUpLeg",
+                    "Position": "0,0,0",
+                    "Rotation": "0,0,0,1",
+                    "Scale": "1,1,1",
+                    "Tags": "",
+                    "Enabled": true,
+                    "NetworkMode": 2,
+                    "NetworkFlags": 0,
+                    "NetworkOrphaned": 0,
+                    "NetworkTransmit": true,
+                    "OwnerTransfer": 1,
+                    "Components": [],
+                    "Children": [
+                      {
+                        "__guid": "099a2fe7-58d5-4be9-bcd6-344620f68360",
+                        "__version": 2,
+                        "Flags": 0,
+                        "Name": "RightLeg",
+                        "Position": "0,0,0",
+                        "Rotation": "0,0,0,1",
+                        "Scale": "1,1,1",
+                        "Tags": "",
+                        "Enabled": true,
+                        "NetworkMode": 2,
+                        "NetworkFlags": 0,
+                        "NetworkOrphaned": 0,
+                        "NetworkTransmit": true,
+                        "OwnerTransfer": 1,
+                        "Components": [],
+                        "Children": [
+                          {
+                            "__guid": "a5dea609-4ef4-40a5-b329-e2962b1b2cca",
+                            "__version": 2,
+                            "Flags": 0,
+                            "Name": "RightFoot",
+                            "Position": "0,0,0",
+                            "Rotation": "0,0,0,1",
+                            "Scale": "1,1,1",
+                            "Tags": "",
+                            "Enabled": true,
+                            "NetworkMode": 2,
+                            "NetworkFlags": 0,
+                            "NetworkOrphaned": 0,
+                            "NetworkTransmit": true,
+                            "OwnerTransfer": 1,
+                            "Components": [],
+                            "Children": [
+                              {
+                                "__guid": "81b43d4c-07cb-4e3e-ba06-b1fc812e52b9",
+                                "__version": 2,
+                                "Flags": 0,
+                                "Name": "RightToeBase",
+                                "Position": "0,0,0",
+                                "Rotation": "0,0,0,1",
+                                "Scale": "1,1,1",
+                                "Tags": "",
+                                "Enabled": true,
+                                "NetworkMode": 2,
+                                "NetworkFlags": 0,
+                                "NetworkOrphaned": 0,
+                                "NetworkTransmit": true,
+                                "OwnerTransfer": 1,
+                                "Components": [],
+                                "Children": []
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
           }
         ]
       }
@@ -253,7 +982,11 @@
         "AgentRadius": 16,
         "AgentStepSize": 18,
         "AgentMaxSlope": 40,
-        "ExcludedBodies": "",
+        "GenerateLinks": false,
+        "AgentMaxDrop": 192,
+        "AgentMaxJumpDistance": 250,
+        "AgentMaxJumpHeight": 80,
+        "ExcludedBodies": "nonav",
         "IncludedBodies": "",
         "DeferGeneration": false,
         "CustomBounds": false

@@ -38,7 +38,7 @@ public sealed class PlayerLaser : Component, IHeatWeapon
 	#endregion
 
 	// Firing drains the gauge and draining it completely overheats the laser, see HeatGauge
-	readonly HeatGauge heat = new();
+	readonly HeatGauge heat = new() { RefillTime = 1.5f };
 
 	// The host shows the damage numbers, the laser only throttles its impact FX
 	const float HitFxInterval = 0.25f;

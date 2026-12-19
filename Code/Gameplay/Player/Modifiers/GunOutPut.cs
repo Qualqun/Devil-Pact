@@ -1,4 +1,5 @@
 using Sandbox;
+using System.Linq;
 
 public class GunOutPut
 {
@@ -33,6 +34,9 @@ public class ShotgunOutPut : GunOutPut
 
 		for ( int i = 0; i < nbBullets - 1; i++ )
 		{
+			// Each pellet consumes its own bounces and pierces.
+			bulletInfo.endModifiers = baseInfo.endModifiers.Select( m => m.Clone() ).ToList();
+			bulletInfo.onAirModifier = baseInfo.onAirModifier.Select( m => m.Clone() ).ToList();
 			bulletInfo.direction = Rotation.FromYaw( Game.Random.Float( degRange ) ) * startDirection;
 			bullets.Add( bulletInfo );
 		}

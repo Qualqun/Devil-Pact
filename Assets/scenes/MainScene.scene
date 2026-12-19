@@ -191,6 +191,8 @@
           },
           "TimeGameOver": 5,
           "TimePerRound": 30,
+          "RoundDurationStep": 30,
+          "RoundsPerTier": 5,
           "TimePerWaitingRound": 5,
           "TimeStart": 3,
           "UiManager": {
@@ -234,6 +236,10 @@
               "enemiesPrefabs": [
                 {
                   "_type": "gameobject",
+                  "prefab": "prefabs/enemies/pistolenemy.prefab"
+                },
+                {
+                  "_type": "gameobject",
                   "prefab": "prefabs/enemies/droneenemy.prefab"
                 },
                 {
@@ -245,7 +251,8 @@
                   "prefab": "prefabs/enemies/sniperenemy.prefab"
                 }
               ],
-              "factorEnemyPerRound": 1.4,
+              "factorEnemyPerRound": 1.1,
+              "ExtraPlayerFactor": 0.75,
               "hightSpawnAirEnemies": 400,
               "OnComponentDestroy": null,
               "OnComponentDisabled": null,
@@ -343,6 +350,7 @@
               "AnimationSpeed": 1,
               "AnimationTimeOffset": 0,
               "BakeLightIndex": -1,
+              "BakeLightIndexScale": 1,
               "ContactShadows": true,
               "Contribution": "Diffuse, Specular, Transmissive",
               "FogMode": "Enabled",
@@ -408,7 +416,7 @@
               "__guid": "f3e304db-baab-4c1a-a4ec-8442585c2d62",
               "__enabled": true,
               "Flags": 0,
-              "__version": 1,
+              "__version": 2,
               "BakedTexture": null,
               "Bounds": {
                 "Mins": "-1155.19312,-1133.34839,-512",
@@ -427,7 +435,7 @@
               "OnComponentStart": null,
               "OnComponentUpdate": null,
               "Priority": 0,
-              "Projection": "Sphere",
+              "Projection": "Box",
               "RenderExcludeTags": "",
               "Resolution": "Small",
               "Texture": "textures/cubemaps/default2.vtex",
@@ -7264,6 +7272,7 @@
                   "AnimationTimeOffset": 0,
                   "Attenuation": 0.8943089,
                   "BakeLightIndex": -1,
+                  "BakeLightIndexScale": 1,
                   "ConeInner": 63.658535,
                   "ConeOuter": 68.04878,
                   "Contribution": "Diffuse, Specular, Transmissive",
@@ -7350,6 +7359,7 @@
                   "AnimationTimeOffset": 0,
                   "Attenuation": 0.8943089,
                   "BakeLightIndex": -1,
+                  "BakeLightIndexScale": 1,
                   "ConeInner": 63.658535,
                   "ConeOuter": 68.04878,
                   "Contribution": "Diffuse, Specular, Transmissive",
@@ -7436,6 +7446,7 @@
                   "AnimationTimeOffset": 0,
                   "Attenuation": 0.8943089,
                   "BakeLightIndex": -1,
+                  "BakeLightIndexScale": 1,
                   "ConeInner": 63.658535,
                   "ConeOuter": 68.04878,
                   "Contribution": "Diffuse, Specular, Transmissive",
@@ -7522,6 +7533,7 @@
                   "AnimationTimeOffset": 0,
                   "Attenuation": 0.81300807,
                   "BakeLightIndex": -1,
+                  "BakeLightIndexScale": 1,
                   "ConeInner": 42.439026,
                   "ConeOuter": 46.829266,
                   "Contribution": "Diffuse, Specular, Transmissive",
@@ -7608,6 +7620,7 @@
                   "AnimationTimeOffset": 0,
                   "Attenuation": 0.81300807,
                   "BakeLightIndex": -1,
+                  "BakeLightIndexScale": 1,
                   "ConeInner": 42.439026,
                   "ConeOuter": 46.829266,
                   "Contribution": "Diffuse, Specular, Transmissive",
@@ -7694,6 +7707,7 @@
                   "AnimationTimeOffset": 0,
                   "Attenuation": 0.81300807,
                   "BakeLightIndex": -1,
+                  "BakeLightIndexScale": 1,
                   "ConeInner": 42.439026,
                   "ConeOuter": 46.829266,
                   "Contribution": "Diffuse, Specular, Transmissive",
@@ -7780,6 +7794,7 @@
                   "AnimationTimeOffset": 0,
                   "Attenuation": 1.0569106,
                   "BakeLightIndex": -1,
+                  "BakeLightIndexScale": 1,
                   "ConeInner": 48.292686,
                   "ConeOuter": 53.41463,
                   "Contribution": "Diffuse, Specular, Transmissive",
@@ -7866,6 +7881,7 @@
                   "AnimationTimeOffset": 0,
                   "Attenuation": 0.32520324,
                   "BakeLightIndex": -1,
+                  "BakeLightIndexScale": 1,
                   "ConeInner": 23.414633,
                   "ConeOuter": 29.268291,
                   "Contribution": "Diffuse, Specular, Transmissive",
@@ -7952,6 +7968,7 @@
                   "AnimationTimeOffset": 0,
                   "Attenuation": 2.8455284,
                   "BakeLightIndex": -1,
+                  "BakeLightIndexScale": 1,
                   "ConeInner": 40.2439,
                   "ConeOuter": 41.707317,
                   "Contribution": "Diffuse, Specular, Transmissive",
@@ -8038,6 +8055,7 @@
                   "AnimationTimeOffset": 0,
                   "Attenuation": 2.8455284,
                   "BakeLightIndex": -1,
+                  "BakeLightIndexScale": 1,
                   "ConeInner": 40.2439,
                   "ConeOuter": 41.707317,
                   "Contribution": "Diffuse, Specular, Transmissive",
@@ -8121,15 +8139,21 @@
                   "__enabled": true,
                   "Flags": 0,
                   "__version": 2,
-                  "BakeVersion": 0,
+                  "BakeVersion": 1,
                   "BlendDistance": 0,
                   "Bounds": {
                     "Mins": "-2240,-2000,-200",
                     "Maxs": "1880,1776,400"
                   },
-                  "DistanceTexture": null,
+                  "DistanceTexture": {
+                    "Id": "cd1c5278-52fa-4817-a699-30022097bcb8",
+                    "Path": "scenes/mainscene_scene_data/ddgi/6ujiwept/distance.vtex"
+                  },
                   "InsideGeometry": "Relocate",
-                  "IrradianceTexture": null,
+                  "IrradianceTexture": {
+                    "Id": "504d1126-864f-42ef-9f2f-382597dbb2e9",
+                    "Path": "scenes/mainscene_scene_data/ddgi/6ujiwept/irradiance.vtex"
+                  },
                   "NormalBias": 5,
                   "OnComponentDestroy": null,
                   "OnComponentDisabled": null,
@@ -8138,7 +8162,10 @@
                   "OnComponentStart": null,
                   "OnComponentUpdate": null,
                   "ProbeDensity": 8,
-                  "RelocationTexture": null,
+                  "RelocationTexture": {
+                    "Id": "655078d3-0631-42cc-af0f-25cc31cbc231",
+                    "Path": "scenes/mainscene_scene_data/ddgi/6ujiwept/relocation.vtex"
+                  },
                   "RenderExcludeTags": "",
                   "RuntimeContrast": 1,
                   "RuntimeIntensity": 1,
@@ -8204,6 +8231,7 @@
                   "Flags": 0,
                   "__version": 3,
                   "AutoExposureEnabled": true,
+                  "CurveMaterial": null,
                   "ExposureCompensation": 0.1,
                   "ExposureMethod": "RGB",
                   "MaximumExposure": 2.5,
@@ -8253,7 +8281,11 @@
                   "__guid": "673e0b18-e693-4d61-9970-56c33744f1a3",
                   "__enabled": true,
                   "Flags": 0,
+                  "AnamorphicRatio": 1,
                   "BackBlur": true,
+                  "BladeCount": 7,
+                  "BladeRotation": 0,
+                  "BladeRoundness": 0.2,
                   "BlurSize": 36.937,
                   "DebugView": false,
                   "FocalDistance": 442,
@@ -8296,6 +8328,9 @@
                   "OnComponentFixedUpdate": null,
                   "OnComponentStart": null,
                   "OnComponentUpdate": null,
+                  "Saturation": 1,
+                  "Scatter": 0.7,
+                  "SoftKnee": 0.5,
                   "Strength": 0.3,
                   "Threshold": 1,
                   "Tint": "1,1,1,1"
@@ -26663,6 +26698,1180 @@
               }
             }
           ]
+        },
+        {
+          "__guid": "96011ecc-18c6-438f-8539-12b390b74598",
+          "__version": 2,
+          "Flags": 0,
+          "Name": "Navigation Limits",
+          "Position": "0,0,0",
+          "Rotation": "0,0,0,1",
+          "Scale": "1,1,1",
+          "Tags": "",
+          "Enabled": true,
+          "NetworkMode": 2,
+          "NetworkFlags": 0,
+          "NetworkOrphaned": 0,
+          "NetworkTransmit": true,
+          "OwnerTransfer": 1,
+          "Components": [],
+          "Children": [
+            {
+              "__guid": "727c017e-5e5e-4860-a939-504545b2d0a5",
+              "__version": 2,
+              "Flags": 0,
+              "Name": "West South",
+              "Position": "-1424,-1004,32",
+              "Rotation": "0,0,0,1",
+              "Scale": "1,1,1",
+              "Tags": "",
+              "Enabled": true,
+              "NetworkMode": 2,
+              "NetworkFlags": 0,
+              "NetworkOrphaned": 0,
+              "NetworkTransmit": true,
+              "OwnerTransfer": 1,
+              "Components": [
+                {
+                  "__type": "Sandbox.BoxCollider",
+                  "__guid": "8f41d8d5-d0c8-41ee-89f4-7b90e26cd218",
+                  "__enabled": true,
+                  "Flags": 0,
+                  "Center": "0,0,0",
+                  "ColliderFlags": 0,
+                  "Elasticity": null,
+                  "Friction": null,
+                  "IsTrigger": true,
+                  "OnComponentDestroy": null,
+                  "OnComponentDisabled": null,
+                  "OnComponentEnabled": null,
+                  "OnComponentFixedUpdate": null,
+                  "OnComponentStart": null,
+                  "OnComponentUpdate": null,
+                  "OnObjectTriggerEnter": null,
+                  "OnObjectTriggerExit": null,
+                  "OnTriggerEnter": null,
+                  "OnTriggerExit": null,
+                  "RollingResistance": null,
+                  "Scale": "1248,2088,192",
+                  "Static": true,
+                  "Surface": null,
+                  "SurfaceVelocity": "0,0,0"
+                },
+                {
+                  "__type": "Sandbox.NavMeshArea",
+                  "__guid": "e86b5ccf-98f0-474b-8ad4-bc2e3426bec6",
+                  "__enabled": true,
+                  "Flags": 0,
+                  "Area": null,
+                  "IsBlocker": true,
+                  "LinkedCollider": null,
+                  "Margin": 0,
+                  "OnComponentDestroy": null,
+                  "OnComponentDisabled": null,
+                  "OnComponentEnabled": null,
+                  "OnComponentFixedUpdate": null,
+                  "OnComponentStart": null,
+                  "OnComponentUpdate": null,
+                  "SceneVolume": {
+                    "Type": "Box",
+                    "Sphere": {
+                      "Center": "0,0,0",
+                      "Radius": 10
+                    },
+                    "Box": {
+                      "Mins": "-624,-1044,-96",
+                      "Maxs": "624,1044,96"
+                    },
+                    "Capsule": {
+                      "CenterA": "0,0,10",
+                      "CenterB": "0,0,90",
+                      "Radius": 10
+                    }
+                  }
+                }
+              ],
+              "Children": []
+            },
+            {
+              "__guid": "21d318cc-b2f0-4866-966a-bba8037c718a",
+              "__version": 2,
+              "Flags": 0,
+              "Name": "West North",
+              "Position": "-1424,1084,32",
+              "Rotation": "0,0,0,1",
+              "Scale": "1,1,1",
+              "Tags": "",
+              "Enabled": true,
+              "NetworkMode": 2,
+              "NetworkFlags": 0,
+              "NetworkOrphaned": 0,
+              "NetworkTransmit": true,
+              "OwnerTransfer": 1,
+              "Components": [
+                {
+                  "__type": "Sandbox.BoxCollider",
+                  "__guid": "1e8dbdca-81a9-4fe9-ab69-75a9645a685e",
+                  "__enabled": true,
+                  "Flags": 0,
+                  "Center": "0,0,0",
+                  "ColliderFlags": 0,
+                  "Elasticity": null,
+                  "Friction": null,
+                  "IsTrigger": true,
+                  "OnComponentDestroy": null,
+                  "OnComponentDisabled": null,
+                  "OnComponentEnabled": null,
+                  "OnComponentFixedUpdate": null,
+                  "OnComponentStart": null,
+                  "OnComponentUpdate": null,
+                  "OnObjectTriggerEnter": null,
+                  "OnObjectTriggerExit": null,
+                  "OnTriggerEnter": null,
+                  "OnTriggerExit": null,
+                  "RollingResistance": null,
+                  "Scale": "1248,1928,192",
+                  "Static": true,
+                  "Surface": null,
+                  "SurfaceVelocity": "0,0,0"
+                },
+                {
+                  "__type": "Sandbox.NavMeshArea",
+                  "__guid": "dff3a005-c3a4-4b90-94f6-efa465a9d007",
+                  "__enabled": true,
+                  "Flags": 0,
+                  "Area": null,
+                  "IsBlocker": true,
+                  "LinkedCollider": null,
+                  "Margin": 0,
+                  "OnComponentDestroy": null,
+                  "OnComponentDisabled": null,
+                  "OnComponentEnabled": null,
+                  "OnComponentFixedUpdate": null,
+                  "OnComponentStart": null,
+                  "OnComponentUpdate": null,
+                  "SceneVolume": {
+                    "Type": "Box",
+                    "Sphere": {
+                      "Center": "0,0,0",
+                      "Radius": 10
+                    },
+                    "Box": {
+                      "Mins": "-624,-964,-96",
+                      "Maxs": "624,964,96"
+                    },
+                    "Capsule": {
+                      "CenterA": "0,0,10",
+                      "CenterB": "0,0,90",
+                      "Radius": 10
+                    }
+                  }
+                }
+              ],
+              "Children": []
+            },
+            {
+              "__guid": "cf03d352-ea5e-40d4-a429-d6bc9bf8877f",
+              "__version": 2,
+              "Flags": 0,
+              "Name": "West End",
+              "Position": "-1520,80,32",
+              "Rotation": "0,0,0,1",
+              "Scale": "1,1,1",
+              "Tags": "",
+              "Enabled": true,
+              "NetworkMode": 2,
+              "NetworkFlags": 0,
+              "NetworkOrphaned": 0,
+              "NetworkTransmit": true,
+              "OwnerTransfer": 1,
+              "Components": [
+                {
+                  "__type": "Sandbox.BoxCollider",
+                  "__guid": "75faa644-d41b-4ca7-9e54-e55d61dbe8ef",
+                  "__enabled": true,
+                  "Flags": 0,
+                  "Center": "0,0,0",
+                  "ColliderFlags": 0,
+                  "Elasticity": null,
+                  "Friction": null,
+                  "IsTrigger": true,
+                  "OnComponentDestroy": null,
+                  "OnComponentDisabled": null,
+                  "OnComponentEnabled": null,
+                  "OnComponentFixedUpdate": null,
+                  "OnComponentStart": null,
+                  "OnComponentUpdate": null,
+                  "OnObjectTriggerEnter": null,
+                  "OnObjectTriggerExit": null,
+                  "OnTriggerEnter": null,
+                  "OnTriggerExit": null,
+                  "RollingResistance": null,
+                  "Scale": "1056,80,192",
+                  "Static": true,
+                  "Surface": null,
+                  "SurfaceVelocity": "0,0,0"
+                },
+                {
+                  "__type": "Sandbox.NavMeshArea",
+                  "__guid": "a3989801-7cef-4750-af91-a74b0f03e846",
+                  "__enabled": true,
+                  "Flags": 0,
+                  "Area": null,
+                  "IsBlocker": true,
+                  "LinkedCollider": null,
+                  "Margin": 0,
+                  "OnComponentDestroy": null,
+                  "OnComponentDisabled": null,
+                  "OnComponentEnabled": null,
+                  "OnComponentFixedUpdate": null,
+                  "OnComponentStart": null,
+                  "OnComponentUpdate": null,
+                  "SceneVolume": {
+                    "Type": "Box",
+                    "Sphere": {
+                      "Center": "0,0,0",
+                      "Radius": 10
+                    },
+                    "Box": {
+                      "Mins": "-528,-40,-96",
+                      "Maxs": "528,40,96"
+                    },
+                    "Capsule": {
+                      "CenterA": "0,0,10",
+                      "CenterB": "0,0,90",
+                      "Radius": 10
+                    }
+                  }
+                }
+              ],
+              "Children": []
+            },
+            {
+              "__guid": "42932b43-13fe-4789-80b2-643f7c502606",
+              "__version": 2,
+              "Flags": 0,
+              "Name": "South West",
+              "Position": "-460,-1424,32",
+              "Rotation": "0,0,0,1",
+              "Scale": "1,1,1",
+              "Tags": "",
+              "Enabled": true,
+              "NetworkMode": 2,
+              "NetworkFlags": 0,
+              "NetworkOrphaned": 0,
+              "NetworkTransmit": true,
+              "OwnerTransfer": 1,
+              "Components": [
+                {
+                  "__type": "Sandbox.BoxCollider",
+                  "__guid": "9217d92b-bd14-4c13-ad4e-241c5a198be9",
+                  "__enabled": true,
+                  "Flags": 0,
+                  "Center": "0,0,0",
+                  "ColliderFlags": 0,
+                  "Elasticity": null,
+                  "Friction": null,
+                  "IsTrigger": true,
+                  "OnComponentDestroy": null,
+                  "OnComponentDisabled": null,
+                  "OnComponentEnabled": null,
+                  "OnComponentFixedUpdate": null,
+                  "OnComponentStart": null,
+                  "OnComponentUpdate": null,
+                  "OnObjectTriggerEnter": null,
+                  "OnObjectTriggerExit": null,
+                  "OnTriggerEnter": null,
+                  "OnTriggerExit": null,
+                  "RollingResistance": null,
+                  "Scale": "680,1248,192",
+                  "Static": true,
+                  "Surface": null,
+                  "SurfaceVelocity": "0,0,0"
+                },
+                {
+                  "__type": "Sandbox.NavMeshArea",
+                  "__guid": "b269218f-100c-4d03-adfd-d315a12c3b38",
+                  "__enabled": true,
+                  "Flags": 0,
+                  "Area": null,
+                  "IsBlocker": true,
+                  "LinkedCollider": null,
+                  "Margin": 0,
+                  "OnComponentDestroy": null,
+                  "OnComponentDisabled": null,
+                  "OnComponentEnabled": null,
+                  "OnComponentFixedUpdate": null,
+                  "OnComponentStart": null,
+                  "OnComponentUpdate": null,
+                  "SceneVolume": {
+                    "Type": "Box",
+                    "Sphere": {
+                      "Center": "0,0,0",
+                      "Radius": 10
+                    },
+                    "Box": {
+                      "Mins": "-340,-624,-96",
+                      "Maxs": "340,624,96"
+                    },
+                    "Capsule": {
+                      "CenterA": "0,0,10",
+                      "CenterB": "0,0,90",
+                      "Radius": 10
+                    }
+                  }
+                }
+              ],
+              "Children": []
+            },
+            {
+              "__guid": "3e94783e-8853-4f53-a9f8-35fc7aed77a3",
+              "__version": 2,
+              "Flags": 0,
+              "Name": "South East",
+              "Position": "140,-1424,32",
+              "Rotation": "0,0,0,1",
+              "Scale": "1,1,1",
+              "Tags": "",
+              "Enabled": true,
+              "NetworkMode": 2,
+              "NetworkFlags": 0,
+              "NetworkOrphaned": 0,
+              "NetworkTransmit": true,
+              "OwnerTransfer": 1,
+              "Components": [
+                {
+                  "__type": "Sandbox.BoxCollider",
+                  "__guid": "cb4b59da-50de-4bba-b580-9ed9c06c93b1",
+                  "__enabled": true,
+                  "Flags": 0,
+                  "Center": "0,0,0",
+                  "ColliderFlags": 0,
+                  "Elasticity": null,
+                  "Friction": null,
+                  "IsTrigger": true,
+                  "OnComponentDestroy": null,
+                  "OnComponentDisabled": null,
+                  "OnComponentEnabled": null,
+                  "OnComponentFixedUpdate": null,
+                  "OnComponentStart": null,
+                  "OnComponentUpdate": null,
+                  "OnObjectTriggerEnter": null,
+                  "OnObjectTriggerExit": null,
+                  "OnTriggerEnter": null,
+                  "OnTriggerExit": null,
+                  "RollingResistance": null,
+                  "Scale": "360,1248,192",
+                  "Static": true,
+                  "Surface": null,
+                  "SurfaceVelocity": "0,0,0"
+                },
+                {
+                  "__type": "Sandbox.NavMeshArea",
+                  "__guid": "c48fac94-fc57-41d8-a8dd-bc88c87f33ae",
+                  "__enabled": true,
+                  "Flags": 0,
+                  "Area": null,
+                  "IsBlocker": true,
+                  "LinkedCollider": null,
+                  "Margin": 0,
+                  "OnComponentDestroy": null,
+                  "OnComponentDisabled": null,
+                  "OnComponentEnabled": null,
+                  "OnComponentFixedUpdate": null,
+                  "OnComponentStart": null,
+                  "OnComponentUpdate": null,
+                  "SceneVolume": {
+                    "Type": "Box",
+                    "Sphere": {
+                      "Center": "0,0,0",
+                      "Radius": 10
+                    },
+                    "Box": {
+                      "Mins": "-180,-624,-96",
+                      "Maxs": "180,624,96"
+                    },
+                    "Capsule": {
+                      "CenterA": "0,0,10",
+                      "CenterB": "0,0,90",
+                      "Radius": 10
+                    }
+                  }
+                }
+              ],
+              "Children": []
+            },
+            {
+              "__guid": "aae59d83-ccd2-4929-9a2d-a9bd9af87dff",
+              "__version": 2,
+              "Flags": 0,
+              "Name": "South End",
+              "Position": "-80,-1528,32",
+              "Rotation": "0,0,0,1",
+              "Scale": "1,1,1",
+              "Tags": "",
+              "Enabled": true,
+              "NetworkMode": 2,
+              "NetworkFlags": 0,
+              "NetworkOrphaned": 0,
+              "NetworkTransmit": true,
+              "OwnerTransfer": 1,
+              "Components": [
+                {
+                  "__type": "Sandbox.BoxCollider",
+                  "__guid": "a61f7454-0c15-49a8-95ee-79df6d90fdbe",
+                  "__enabled": true,
+                  "Flags": 0,
+                  "Center": "0,0,0",
+                  "ColliderFlags": 0,
+                  "Elasticity": null,
+                  "Friction": null,
+                  "IsTrigger": true,
+                  "OnComponentDestroy": null,
+                  "OnComponentDisabled": null,
+                  "OnComponentEnabled": null,
+                  "OnComponentFixedUpdate": null,
+                  "OnComponentStart": null,
+                  "OnComponentUpdate": null,
+                  "OnObjectTriggerEnter": null,
+                  "OnObjectTriggerExit": null,
+                  "OnTriggerEnter": null,
+                  "OnTriggerExit": null,
+                  "RollingResistance": null,
+                  "Scale": "80,1040,192",
+                  "Static": true,
+                  "Surface": null,
+                  "SurfaceVelocity": "0,0,0"
+                },
+                {
+                  "__type": "Sandbox.NavMeshArea",
+                  "__guid": "bbd21c69-6434-485f-9f1d-fdae3f4a764b",
+                  "__enabled": true,
+                  "Flags": 0,
+                  "Area": null,
+                  "IsBlocker": true,
+                  "LinkedCollider": null,
+                  "Margin": 0,
+                  "OnComponentDestroy": null,
+                  "OnComponentDisabled": null,
+                  "OnComponentEnabled": null,
+                  "OnComponentFixedUpdate": null,
+                  "OnComponentStart": null,
+                  "OnComponentUpdate": null,
+                  "SceneVolume": {
+                    "Type": "Box",
+                    "Sphere": {
+                      "Center": "0,0,0",
+                      "Radius": 10
+                    },
+                    "Box": {
+                      "Mins": "-40,-520,-96",
+                      "Maxs": "40,520,96"
+                    },
+                    "Capsule": {
+                      "CenterA": "0,0,10",
+                      "CenterB": "0,0,90",
+                      "Radius": 10
+                    }
+                  }
+                }
+              ],
+              "Children": []
+            },
+            {
+              "__guid": "9c5884fe-f2b3-414d-bf73-9feccf65cc98",
+              "__version": 2,
+              "Flags": 0,
+              "Name": "Lower Recess West",
+              "Position": "420,-1264,32",
+              "Rotation": "0,0,0,1",
+              "Scale": "1,1,1",
+              "Tags": "",
+              "Enabled": true,
+              "NetworkMode": 2,
+              "NetworkFlags": 0,
+              "NetworkOrphaned": 0,
+              "NetworkTransmit": true,
+              "OwnerTransfer": 1,
+              "Components": [
+                {
+                  "__type": "Sandbox.BoxCollider",
+                  "__guid": "95fa61a4-c813-464e-b023-021ffd81abe9",
+                  "__enabled": true,
+                  "Flags": 0,
+                  "Center": "0,0,0",
+                  "ColliderFlags": 0,
+                  "Elasticity": null,
+                  "Friction": null,
+                  "IsTrigger": true,
+                  "OnComponentDestroy": null,
+                  "OnComponentDisabled": null,
+                  "OnComponentEnabled": null,
+                  "OnComponentFixedUpdate": null,
+                  "OnComponentStart": null,
+                  "OnComponentUpdate": null,
+                  "OnObjectTriggerEnter": null,
+                  "OnObjectTriggerExit": null,
+                  "OnTriggerEnter": null,
+                  "OnTriggerExit": null,
+                  "RollingResistance": null,
+                  "Scale": "200,1568,192",
+                  "Static": true,
+                  "Surface": null,
+                  "SurfaceVelocity": "0,0,0"
+                },
+                {
+                  "__type": "Sandbox.NavMeshArea",
+                  "__guid": "e846e541-964b-473b-a009-a6328dd234bb",
+                  "__enabled": true,
+                  "Flags": 0,
+                  "Area": null,
+                  "IsBlocker": true,
+                  "LinkedCollider": null,
+                  "Margin": 0,
+                  "OnComponentDestroy": null,
+                  "OnComponentDisabled": null,
+                  "OnComponentEnabled": null,
+                  "OnComponentFixedUpdate": null,
+                  "OnComponentStart": null,
+                  "OnComponentUpdate": null,
+                  "SceneVolume": {
+                    "Type": "Box",
+                    "Sphere": {
+                      "Center": "0,0,0",
+                      "Radius": 10
+                    },
+                    "Box": {
+                      "Mins": "-100,-784,-96",
+                      "Maxs": "100,784,96"
+                    },
+                    "Capsule": {
+                      "CenterA": "0,0,10",
+                      "CenterB": "0,0,90",
+                      "Radius": 10
+                    }
+                  }
+                }
+              ],
+              "Children": []
+            },
+            {
+              "__guid": "60486c3f-a97b-4a01-a350-2861136e9da4",
+              "__version": 2,
+              "Flags": 0,
+              "Name": "Lower Recess East",
+              "Position": "700,-1264,32",
+              "Rotation": "0,0,0,1",
+              "Scale": "1,1,1",
+              "Tags": "",
+              "Enabled": true,
+              "NetworkMode": 2,
+              "NetworkFlags": 0,
+              "NetworkOrphaned": 0,
+              "NetworkTransmit": true,
+              "OwnerTransfer": 1,
+              "Components": [
+                {
+                  "__type": "Sandbox.BoxCollider",
+                  "__guid": "968fb8a6-a8e7-426e-929e-e0bea6c4195c",
+                  "__enabled": true,
+                  "Flags": 0,
+                  "Center": "0,0,0",
+                  "ColliderFlags": 0,
+                  "Elasticity": null,
+                  "Friction": null,
+                  "IsTrigger": true,
+                  "OnComponentDestroy": null,
+                  "OnComponentDisabled": null,
+                  "OnComponentEnabled": null,
+                  "OnComponentFixedUpdate": null,
+                  "OnComponentStart": null,
+                  "OnComponentUpdate": null,
+                  "OnObjectTriggerEnter": null,
+                  "OnObjectTriggerExit": null,
+                  "OnTriggerEnter": null,
+                  "OnTriggerExit": null,
+                  "RollingResistance": null,
+                  "Scale": "200,1568,192",
+                  "Static": true,
+                  "Surface": null,
+                  "SurfaceVelocity": "0,0,0"
+                },
+                {
+                  "__type": "Sandbox.NavMeshArea",
+                  "__guid": "e307d049-e7f2-4a0e-b9e8-99f852ccb45f",
+                  "__enabled": true,
+                  "Flags": 0,
+                  "Area": null,
+                  "IsBlocker": true,
+                  "LinkedCollider": null,
+                  "Margin": 0,
+                  "OnComponentDestroy": null,
+                  "OnComponentDisabled": null,
+                  "OnComponentEnabled": null,
+                  "OnComponentFixedUpdate": null,
+                  "OnComponentStart": null,
+                  "OnComponentUpdate": null,
+                  "SceneVolume": {
+                    "Type": "Box",
+                    "Sphere": {
+                      "Center": "0,0,0",
+                      "Radius": 10
+                    },
+                    "Box": {
+                      "Mins": "-100,-784,-96",
+                      "Maxs": "100,784,96"
+                    },
+                    "Capsule": {
+                      "CenterA": "0,0,10",
+                      "CenterB": "0,0,90",
+                      "Radius": 10
+                    }
+                  }
+                }
+              ],
+              "Children": []
+            },
+            {
+              "__guid": "f6531bd0-82b3-42e0-a857-150b9b891bf4",
+              "__version": 2,
+              "Flags": 0,
+              "Name": "Lower Entrance End",
+              "Position": "560,-1360,32",
+              "Rotation": "0,0,0,1",
+              "Scale": "1,1,1",
+              "Tags": "",
+              "Enabled": true,
+              "NetworkMode": 2,
+              "NetworkFlags": 0,
+              "NetworkOrphaned": 0,
+              "NetworkTransmit": true,
+              "OwnerTransfer": 1,
+              "Components": [
+                {
+                  "__type": "Sandbox.BoxCollider",
+                  "__guid": "538727fd-c080-4070-a3ae-17b605f44d31",
+                  "__enabled": true,
+                  "Flags": 0,
+                  "Center": "0,0,0",
+                  "ColliderFlags": 0,
+                  "Elasticity": null,
+                  "Friction": null,
+                  "IsTrigger": true,
+                  "OnComponentDestroy": null,
+                  "OnComponentDisabled": null,
+                  "OnComponentEnabled": null,
+                  "OnComponentFixedUpdate": null,
+                  "OnComponentStart": null,
+                  "OnComponentUpdate": null,
+                  "OnObjectTriggerEnter": null,
+                  "OnObjectTriggerExit": null,
+                  "OnTriggerEnter": null,
+                  "OnTriggerExit": null,
+                  "RollingResistance": null,
+                  "Scale": "80,1376,192",
+                  "Static": true,
+                  "Surface": null,
+                  "SurfaceVelocity": "0,0,0"
+                },
+                {
+                  "__type": "Sandbox.NavMeshArea",
+                  "__guid": "f3d2ca25-c39f-406f-ad31-a3592df7779d",
+                  "__enabled": true,
+                  "Flags": 0,
+                  "Area": null,
+                  "IsBlocker": true,
+                  "LinkedCollider": null,
+                  "Margin": 0,
+                  "OnComponentDestroy": null,
+                  "OnComponentDisabled": null,
+                  "OnComponentEnabled": null,
+                  "OnComponentFixedUpdate": null,
+                  "OnComponentStart": null,
+                  "OnComponentUpdate": null,
+                  "SceneVolume": {
+                    "Type": "Box",
+                    "Sphere": {
+                      "Center": "0,0,0",
+                      "Radius": 10
+                    },
+                    "Box": {
+                      "Mins": "-40,-688,-96",
+                      "Maxs": "40,688,96"
+                    },
+                    "Capsule": {
+                      "CenterA": "0,0,10",
+                      "CenterB": "0,0,90",
+                      "Radius": 10
+                    }
+                  }
+                }
+              ],
+              "Children": []
+            },
+            {
+              "__guid": "d8450cd2-f1df-4598-abec-e61b1697eeb7",
+              "__version": 2,
+              "Flags": 0,
+              "Name": "East",
+              "Position": "1424,0,32",
+              "Rotation": "0,0,0,1",
+              "Scale": "1,1,1",
+              "Tags": "",
+              "Enabled": true,
+              "NetworkMode": 2,
+              "NetworkFlags": 0,
+              "NetworkOrphaned": 0,
+              "NetworkTransmit": true,
+              "OwnerTransfer": 1,
+              "Components": [
+                {
+                  "__type": "Sandbox.BoxCollider",
+                  "__guid": "eaddb5aa-3b2e-4031-91c9-d798b082fd3b",
+                  "__enabled": true,
+                  "Flags": 0,
+                  "Center": "0,0,0",
+                  "ColliderFlags": 0,
+                  "Elasticity": null,
+                  "Friction": null,
+                  "IsTrigger": true,
+                  "OnComponentDestroy": null,
+                  "OnComponentDisabled": null,
+                  "OnComponentEnabled": null,
+                  "OnComponentFixedUpdate": null,
+                  "OnComponentStart": null,
+                  "OnComponentUpdate": null,
+                  "OnObjectTriggerEnter": null,
+                  "OnObjectTriggerExit": null,
+                  "OnTriggerEnter": null,
+                  "OnTriggerExit": null,
+                  "RollingResistance": null,
+                  "Scale": "1248,4096,192",
+                  "Static": true,
+                  "Surface": null,
+                  "SurfaceVelocity": "0,0,0"
+                },
+                {
+                  "__type": "Sandbox.NavMeshArea",
+                  "__guid": "85c4e7aa-a669-4654-92c8-9215e5b2928b",
+                  "__enabled": true,
+                  "Flags": 0,
+                  "Area": null,
+                  "IsBlocker": true,
+                  "LinkedCollider": null,
+                  "Margin": 0,
+                  "OnComponentDestroy": null,
+                  "OnComponentDisabled": null,
+                  "OnComponentEnabled": null,
+                  "OnComponentFixedUpdate": null,
+                  "OnComponentStart": null,
+                  "OnComponentUpdate": null,
+                  "SceneVolume": {
+                    "Type": "Box",
+                    "Sphere": {
+                      "Center": "0,0,0",
+                      "Radius": 10
+                    },
+                    "Box": {
+                      "Mins": "-624,-2048,-96",
+                      "Maxs": "624,2048,96"
+                    },
+                    "Capsule": {
+                      "CenterA": "0,0,10",
+                      "CenterB": "0,0,90",
+                      "Radius": 10
+                    }
+                  }
+                }
+              ],
+              "Children": []
+            },
+            {
+              "__guid": "7e520ad8-a3e2-44ec-9a20-72f4205ffbe1",
+              "__version": 2,
+              "Flags": 0,
+              "Name": "North West",
+              "Position": "-480,1424,32",
+              "Rotation": "0,0,0,1",
+              "Scale": "1,1,1",
+              "Tags": "",
+              "Enabled": true,
+              "NetworkMode": 2,
+              "NetworkFlags": 0,
+              "NetworkOrphaned": 0,
+              "NetworkTransmit": true,
+              "OwnerTransfer": 1,
+              "Components": [
+                {
+                  "__type": "Sandbox.BoxCollider",
+                  "__guid": "c8eb991d-404e-4fad-a2cc-37be35486fd7",
+                  "__enabled": true,
+                  "Flags": 0,
+                  "Center": "0,0,0",
+                  "ColliderFlags": 0,
+                  "Elasticity": null,
+                  "Friction": null,
+                  "IsTrigger": true,
+                  "OnComponentDestroy": null,
+                  "OnComponentDisabled": null,
+                  "OnComponentEnabled": null,
+                  "OnComponentFixedUpdate": null,
+                  "OnComponentStart": null,
+                  "OnComponentUpdate": null,
+                  "OnObjectTriggerEnter": null,
+                  "OnObjectTriggerExit": null,
+                  "OnTriggerEnter": null,
+                  "OnTriggerExit": null,
+                  "RollingResistance": null,
+                  "Scale": "640,1248,192",
+                  "Static": true,
+                  "Surface": null,
+                  "SurfaceVelocity": "0,0,0"
+                },
+                {
+                  "__type": "Sandbox.NavMeshArea",
+                  "__guid": "ab9cf308-0042-4efc-9d4a-fc9e91b42237",
+                  "__enabled": true,
+                  "Flags": 0,
+                  "Area": null,
+                  "IsBlocker": true,
+                  "LinkedCollider": null,
+                  "Margin": 0,
+                  "OnComponentDestroy": null,
+                  "OnComponentDisabled": null,
+                  "OnComponentEnabled": null,
+                  "OnComponentFixedUpdate": null,
+                  "OnComponentStart": null,
+                  "OnComponentUpdate": null,
+                  "SceneVolume": {
+                    "Type": "Box",
+                    "Sphere": {
+                      "Center": "0,0,0",
+                      "Radius": 10
+                    },
+                    "Box": {
+                      "Mins": "-320,-624,-96",
+                      "Maxs": "320,624,96"
+                    },
+                    "Capsule": {
+                      "CenterA": "0,0,10",
+                      "CenterB": "0,0,90",
+                      "Radius": 10
+                    }
+                  }
+                }
+              ],
+              "Children": []
+            },
+            {
+              "__guid": "376bc76c-3c67-4ad5-8b49-f3496a0ac31c",
+              "__version": 2,
+              "Flags": 0,
+              "Name": "Upper Recess West",
+              "Position": "20,1344,32",
+              "Rotation": "0,0,0,1",
+              "Scale": "1,1,1",
+              "Tags": "",
+              "Enabled": true,
+              "NetworkMode": 2,
+              "NetworkFlags": 0,
+              "NetworkOrphaned": 0,
+              "NetworkTransmit": true,
+              "OwnerTransfer": 1,
+              "Components": [
+                {
+                  "__type": "Sandbox.BoxCollider",
+                  "__guid": "94670bf0-2f63-4774-8e7c-0ecdd6321973",
+                  "__enabled": true,
+                  "Flags": 0,
+                  "Center": "0,0,0",
+                  "ColliderFlags": 0,
+                  "Elasticity": null,
+                  "Friction": null,
+                  "IsTrigger": true,
+                  "OnComponentDestroy": null,
+                  "OnComponentDisabled": null,
+                  "OnComponentEnabled": null,
+                  "OnComponentFixedUpdate": null,
+                  "OnComponentStart": null,
+                  "OnComponentUpdate": null,
+                  "OnObjectTriggerEnter": null,
+                  "OnObjectTriggerExit": null,
+                  "OnTriggerEnter": null,
+                  "OnTriggerExit": null,
+                  "RollingResistance": null,
+                  "Scale": "360,1408,192",
+                  "Static": true,
+                  "Surface": null,
+                  "SurfaceVelocity": "0,0,0"
+                },
+                {
+                  "__type": "Sandbox.NavMeshArea",
+                  "__guid": "cf41bd55-9567-4e8c-88c3-a83cc9bdec6a",
+                  "__enabled": true,
+                  "Flags": 0,
+                  "Area": null,
+                  "IsBlocker": true,
+                  "LinkedCollider": null,
+                  "Margin": 0,
+                  "OnComponentDestroy": null,
+                  "OnComponentDisabled": null,
+                  "OnComponentEnabled": null,
+                  "OnComponentFixedUpdate": null,
+                  "OnComponentStart": null,
+                  "OnComponentUpdate": null,
+                  "SceneVolume": {
+                    "Type": "Box",
+                    "Sphere": {
+                      "Center": "0,0,0",
+                      "Radius": 10
+                    },
+                    "Box": {
+                      "Mins": "-180,-704,-96",
+                      "Maxs": "180,704,96"
+                    },
+                    "Capsule": {
+                      "CenterA": "0,0,10",
+                      "CenterB": "0,0,90",
+                      "Radius": 10
+                    }
+                  }
+                }
+              ],
+              "Children": []
+            },
+            {
+              "__guid": "d39c7a49-dafe-4b9c-ae10-ccd1b5545da3",
+              "__version": 2,
+              "Flags": 0,
+              "Name": "Upper Recess East",
+              "Position": "380,1344,32",
+              "Rotation": "0,0,0,1",
+              "Scale": "1,1,1",
+              "Tags": "",
+              "Enabled": true,
+              "NetworkMode": 2,
+              "NetworkFlags": 0,
+              "NetworkOrphaned": 0,
+              "NetworkTransmit": true,
+              "OwnerTransfer": 1,
+              "Components": [
+                {
+                  "__type": "Sandbox.BoxCollider",
+                  "__guid": "61f87672-ec54-4951-bd6c-8cadca1ceef2",
+                  "__enabled": true,
+                  "Flags": 0,
+                  "Center": "0,0,0",
+                  "ColliderFlags": 0,
+                  "Elasticity": null,
+                  "Friction": null,
+                  "IsTrigger": true,
+                  "OnComponentDestroy": null,
+                  "OnComponentDisabled": null,
+                  "OnComponentEnabled": null,
+                  "OnComponentFixedUpdate": null,
+                  "OnComponentStart": null,
+                  "OnComponentUpdate": null,
+                  "OnObjectTriggerEnter": null,
+                  "OnObjectTriggerExit": null,
+                  "OnTriggerEnter": null,
+                  "OnTriggerExit": null,
+                  "RollingResistance": null,
+                  "Scale": "200,1408,192",
+                  "Static": true,
+                  "Surface": null,
+                  "SurfaceVelocity": "0,0,0"
+                },
+                {
+                  "__type": "Sandbox.NavMeshArea",
+                  "__guid": "9afd0631-de54-452d-b903-1e946dad33e3",
+                  "__enabled": true,
+                  "Flags": 0,
+                  "Area": null,
+                  "IsBlocker": true,
+                  "LinkedCollider": null,
+                  "Margin": 0,
+                  "OnComponentDestroy": null,
+                  "OnComponentDisabled": null,
+                  "OnComponentEnabled": null,
+                  "OnComponentFixedUpdate": null,
+                  "OnComponentStart": null,
+                  "OnComponentUpdate": null,
+                  "SceneVolume": {
+                    "Type": "Box",
+                    "Sphere": {
+                      "Center": "0,0,0",
+                      "Radius": 10
+                    },
+                    "Box": {
+                      "Mins": "-100,-704,-96",
+                      "Maxs": "100,704,96"
+                    },
+                    "Capsule": {
+                      "CenterA": "0,0,10",
+                      "CenterB": "0,0,90",
+                      "Radius": 10
+                    }
+                  }
+                }
+              ],
+              "Children": []
+            },
+            {
+              "__guid": "bf7ded61-91ae-4d6e-8140-ebedec34ca40",
+              "__version": 2,
+              "Flags": 0,
+              "Name": "Upper Entrance End",
+              "Position": "240,1440,32",
+              "Rotation": "0,0,0,1",
+              "Scale": "1,1,1",
+              "Tags": "",
+              "Enabled": true,
+              "NetworkMode": 2,
+              "NetworkFlags": 0,
+              "NetworkOrphaned": 0,
+              "NetworkTransmit": true,
+              "OwnerTransfer": 1,
+              "Components": [
+                {
+                  "__type": "Sandbox.BoxCollider",
+                  "__guid": "6b6be0b6-2c23-4228-bf0d-6d8476ca7489",
+                  "__enabled": true,
+                  "Flags": 0,
+                  "Center": "0,0,0",
+                  "ColliderFlags": 0,
+                  "Elasticity": null,
+                  "Friction": null,
+                  "IsTrigger": true,
+                  "OnComponentDestroy": null,
+                  "OnComponentDisabled": null,
+                  "OnComponentEnabled": null,
+                  "OnComponentFixedUpdate": null,
+                  "OnComponentStart": null,
+                  "OnComponentUpdate": null,
+                  "OnObjectTriggerEnter": null,
+                  "OnObjectTriggerExit": null,
+                  "OnTriggerEnter": null,
+                  "OnTriggerExit": null,
+                  "RollingResistance": null,
+                  "Scale": "80,1216,192",
+                  "Static": true,
+                  "Surface": null,
+                  "SurfaceVelocity": "0,0,0"
+                },
+                {
+                  "__type": "Sandbox.NavMeshArea",
+                  "__guid": "7fddc858-0cb7-412a-b05b-99b443e5212e",
+                  "__enabled": true,
+                  "Flags": 0,
+                  "Area": null,
+                  "IsBlocker": true,
+                  "LinkedCollider": null,
+                  "Margin": 0,
+                  "OnComponentDestroy": null,
+                  "OnComponentDisabled": null,
+                  "OnComponentEnabled": null,
+                  "OnComponentFixedUpdate": null,
+                  "OnComponentStart": null,
+                  "OnComponentUpdate": null,
+                  "SceneVolume": {
+                    "Type": "Box",
+                    "Sphere": {
+                      "Center": "0,0,0",
+                      "Radius": 10
+                    },
+                    "Box": {
+                      "Mins": "-40,-608,-96",
+                      "Maxs": "40,608,96"
+                    },
+                    "Capsule": {
+                      "CenterA": "0,0,10",
+                      "CenterB": "0,0,90",
+                      "Radius": 10
+                    }
+                  }
+                }
+              ],
+              "Children": []
+            },
+            {
+              "__guid": "caf71cd9-8a3c-4f63-a8de-3e715aa4d81f",
+              "__version": 2,
+              "Flags": 0,
+              "Name": "North East",
+              "Position": "640,1424,32",
+              "Rotation": "0,0,0,1",
+              "Scale": "1,1,1",
+              "Tags": "",
+              "Enabled": true,
+              "NetworkMode": 2,
+              "NetworkFlags": 0,
+              "NetworkOrphaned": 0,
+              "NetworkTransmit": true,
+              "OwnerTransfer": 1,
+              "Components": [
+                {
+                  "__type": "Sandbox.BoxCollider",
+                  "__guid": "c99d0ab4-fef1-46e4-985c-ee9c4a8bebbc",
+                  "__enabled": true,
+                  "Flags": 0,
+                  "Center": "0,0,0",
+                  "ColliderFlags": 0,
+                  "Elasticity": null,
+                  "Friction": null,
+                  "IsTrigger": true,
+                  "OnComponentDestroy": null,
+                  "OnComponentDisabled": null,
+                  "OnComponentEnabled": null,
+                  "OnComponentFixedUpdate": null,
+                  "OnComponentStart": null,
+                  "OnComponentUpdate": null,
+                  "OnObjectTriggerEnter": null,
+                  "OnObjectTriggerExit": null,
+                  "OnTriggerEnter": null,
+                  "OnTriggerExit": null,
+                  "RollingResistance": null,
+                  "Scale": "320,1248,192",
+                  "Static": true,
+                  "Surface": null,
+                  "SurfaceVelocity": "0,0,0"
+                },
+                {
+                  "__type": "Sandbox.NavMeshArea",
+                  "__guid": "952daa2e-d455-4507-b2d4-e3b7962f00f5",
+                  "__enabled": true,
+                  "Flags": 0,
+                  "Area": null,
+                  "IsBlocker": true,
+                  "LinkedCollider": null,
+                  "Margin": 0,
+                  "OnComponentDestroy": null,
+                  "OnComponentDisabled": null,
+                  "OnComponentEnabled": null,
+                  "OnComponentFixedUpdate": null,
+                  "OnComponentStart": null,
+                  "OnComponentUpdate": null,
+                  "SceneVolume": {
+                    "Type": "Box",
+                    "Sphere": {
+                      "Center": "0,0,0",
+                      "Radius": 10
+                    },
+                    "Box": {
+                      "Mins": "-160,-624,-96",
+                      "Maxs": "160,624,96"
+                    },
+                    "Capsule": {
+                      "CenterA": "0,0,10",
+                      "CenterB": "0,0,90",
+                      "Radius": 10
+                    }
+                  }
+                }
+              ],
+              "Children": []
+            }
+          ]
         }
       ]
     },
@@ -26742,6 +27951,7 @@
               "__enabled": true,
               "Flags": 0,
               "AutoScreenScale": true,
+              "HideInScreenshots": false,
               "OnComponentDestroy": null,
               "OnComponentDisabled": null,
               "OnComponentEnabled": null,
@@ -26800,6 +28010,7 @@
               "__enabled": true,
               "Flags": 0,
               "AutoScreenScale": true,
+              "HideInScreenshots": false,
               "OnComponentDestroy": null,
               "OnComponentDisabled": null,
               "OnComponentEnabled": null,
@@ -26851,6 +28062,7 @@
               "__enabled": true,
               "Flags": 0,
               "AutoScreenScale": true,
+              "HideInScreenshots": false,
               "OnComponentDestroy": null,
               "OnComponentDisabled": null,
               "OnComponentEnabled": null,
@@ -26901,6 +28113,7 @@
               "__enabled": true,
               "Flags": 0,
               "AutoScreenScale": true,
+              "HideInScreenshots": false,
               "OnComponentDestroy": null,
               "OnComponentDisabled": null,
               "OnComponentEnabled": null,
@@ -26967,7 +28180,11 @@
       "ExcludedBodies": "door",
       "IncludedBodies": "",
       "DeferGeneration": false,
-      "CustomBounds": false,
+      "CustomBounds": true,
+      "Bounds": {
+        "Mins": "-1024,-1024,-16",
+        "Maxs": "816,848,96"
+      },
       "BakedDataPath": {
         "$reference_type": "filereference",
         "path": "scenes/mainscene_scene_data/navmesh/baked.navdata"
@@ -26976,7 +28193,7 @@
     "GameObjectSystems": {
       "Sandbox.Clutter.ClutterGridSystem": {
         "Storage": {
-          "$blob": "64db792e-5935-8fbc-8cfa-050cd49fa7fd",
+          "$blob": "91eee243-c65c-8086-a4bb-6778a76b101e",
           "$refs": []
         }
       },

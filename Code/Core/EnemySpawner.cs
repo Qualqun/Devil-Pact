@@ -1,14 +1,14 @@
 using Sandbox;
 using System;
-using System.Threading;
-using System.Threading.Tasks;
+using System.Linq;
 
 public sealed class EnemySpawner : Component
 {
-	[Property, Group( "Settings" )] public int baseNbEnemy { get; set; } = 10;
+	[Property, Group( "Settings" )] public int baseNbEnemy { get; set; } = 5;
 	[Property, Group( "Settings" )] public int bossSpawnRound { get; set; } = 5;
 
-	[Property, Group( "Settings" )] public float factorEnemyPerRound { get; set; } = 1.4f;
+	[Property, Group( "Settings" )] public float factorEnemyPerRound { get; set; } = 1.1f;
+	[Property, Group( "Settings" )] public float ExtraPlayerFactor { get; set; } = 0.75f;
 	[Property, Group( "Settings" )] public float rangeSpawnAirEnemies { get; set; } = 1000f;
 	[Property, Group( "Settings" )] public float hightSpawnAirEnemies { get; set; } = 200f;
 
@@ -19,54 +19,72 @@ public sealed class EnemySpawner : Component
 	[Property, Group( "Debug" ), Order( 100 )] bool showGizmo = false;
 
 	public GameManager gameManager { get; set; }
-	public int NbEnemyThisRound => (int)(baseNbEnemy * MathF.Pow( factorEnemyPerRound, gameManager.GameState.CurrentRound - 1 ));
-
-
+	public int NbEnemyThisRound { get; private set; }
 	public int SpawnedThisRound { get; private set; }
-	int bossEncounter;
-	public int EnemiesLeftToSpawn => Math.Max( 0, NbEnemyThisRound - SpawnedThisRound );
+	public int EnemiesLeftToSpawn => NbEnemyThisRound - SpawnedThisRound;
 
+	int playerCount;
+	float duration;
 
-	public async Task RoundSpawner( CancellationToken token )
+	public bool IsBossRound => gameManager.GameState.CurrentRound % Math.Max( 1, bossSpawnRound ) == 0;
+
+	public void StartRound( float seconds )
 	{
-		int nbEnemy = NbEnemyThisRound;
-		float spawnDelay = gameManager.TimePerRound / nbEnemy;
+		var state = gameManager.GameState;
+		int round = state.CurrentRound;
+		int encounter = round / Math.Max( 1, bossSpawnRound );
 
-
-
+		playerCount = Math.Max( 1, state.Players.Count( p => p.IsValid() && !p.isPermanentlyDead ) );
+		duration = seconds;
 		SpawnedThisRound = 0;
 
-		if ( gameManager.GameState.CurrentRound == 1 )
-			bossEncounter = 0;
-
-		if ( gameManager.GameState.CurrentRound % bossSpawnRound == 0 )
+		if ( IsBossRound )
 		{
-			int nbBoss = gameManager.GameState.CurrentRound / bossSpawnRound;
-
-			if ( bossPrefabs == null || bossPrefabs.Count == 0 ) return;
-			if ( spawnPoints == null || spawnPoints.Children.Count == 0 ) return;
-
-			bossEncounter++;
-
-			for(int i = 0; i < nbBoss; i++)
+			if ( bossPrefabs == null || bossPrefabs.Count == 0 || spawnPoints == null || spawnPoints.Children.Count == 0 )
 			{
-				SpawnBoss();
+				NbEnemyThisRound = 0;
+				return;
 			}
 
-		}
-		else
-		{
-			// Stop at the round's total so the "enemies remaining" count can include the ones still to come
-			while ( !token.IsCancellationRequested && SpawnedThisRound < nbEnemy )
+			NbEnemyThisRound = Math.Min( encounter, Math.Min( playerCount, 4 ) );
+
+			for ( int i = 0; i < NbEnemyThisRound; i++ )
 			{
-				SpawnEnemy();
+				SpawnBoss( encounter, i );
 				SpawnedThisRound++;
-
-				await Task.DelaySeconds( spawnDelay );
 			}
+
+			return;
 		}
 
+		double teamFactor = 1d + ExtraPlayerFactor * (playerCount - 1);
+		double count = baseNbEnemy * (duration / Math.Max( 1f, gameManager.TimePerRound )) * Math.Pow( factorEnemyPerRound, round - 1 ) * teamFactor;
 
+		NbEnemyThisRound = Math.Max( 1, (int)Math.Round( count, MidpointRounding.AwayFromZero ) );
+		SpawnDueEnemies( duration );
+	}
+
+	public void SpawnDueEnemies( float remaining )
+	{
+		// Use the same clock as the round, including any spawns due on its final tick.
+		float elapsed = duration - remaining;
+
+		while ( SpawnedThisRound < NbEnemyThisRound && SpawnedThisRound * duration <= elapsed * NbEnemyThisRound )
+		{
+			SpawnEnemy();
+			SpawnedThisRound++;
+		}
+	}
+
+	static bool MatchesRoll( BaseEnemyBehaviour enemy, int round, int roll )
+	{
+		int melee = round == 1 ? 60 : round == 2 ? 50 : 40;
+
+		if ( roll <= melee ) return enemy is MeleeEnemy;
+		if ( round == 1 || roll <= melee + 30 ) return enemy is PistolEnemy;
+		if ( round == 2 || roll <= 90 ) return enemy is DroneEnemy;
+
+		return enemy is SniperEnemy;
 	}
 
 	void SpawnEnemy()
@@ -74,9 +92,10 @@ public sealed class EnemySpawner : Component
 		if ( enemiesPrefabs == null || enemiesPrefabs.Count == 0 ) return;
 		if ( spawnPoints == null || spawnPoints.Children.Count == 0 ) return;
 
-		int enemyType = Game.Random.Int( enemiesPrefabs.Count - 1 );
-
-		GameObject enemyPrefab = enemiesPrefabs[enemyType];
+		int round = gameManager.GameState.CurrentRound;
+		int roll = Game.Random.Int( 1, 100 );
+		GameObject enemyPrefab = enemiesPrefabs.FirstOrDefault( p => MatchesRoll( p.GetComponent<BaseEnemyBehaviour>(), round, roll ) )
+			?? enemiesPrefabs[Game.Random.Int( enemiesPrefabs.Count - 1 )];
 
 		SpawnType spawnType = enemyPrefab.GetComponent<BaseEnemyBehaviour>().spawnType;
 		GameObject enemy = enemyPrefab.Clone( GetSpawnPosition( spawnType ) );
@@ -93,7 +112,7 @@ public sealed class EnemySpawner : Component
 		gameManager.GameState.Server_AddEnemy( enemy );
 	}
 
-	void SpawnBoss()
+	void SpawnBoss( int encounter, int index )
 	{
 		int bossType = Game.Random.Int( bossPrefabs.Count - 1 );
 
@@ -105,7 +124,7 @@ public sealed class EnemySpawner : Component
 		BaseEnemyBehaviour bossBehaviour = boss.GetComponent<BaseEnemyBehaviour>();
 
 		if ( bossBehaviour is MainBoss mainBoss )
-			mainBoss.SetEncounter( bossEncounter );
+			mainBoss.SetEncounter( encounter, index, playerCount, NbEnemyThisRound );
 
 		boss.NetworkSpawn();
 
@@ -118,7 +137,7 @@ public sealed class EnemySpawner : Component
 	}
 
 
-		Vector3 GetSpawnPosition( SpawnType type )
+	Vector3 GetSpawnPosition( SpawnType type )
 	{
 		switch ( type )
 		{

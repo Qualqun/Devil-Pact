@@ -351,6 +351,17 @@
 	.reward-select-btn { background-color: rgba(120, 120, 135, 0.6); }
 }
 
+.card-slot.rarity-uncommon {
+	.reward-card {
+		border-color: rgb(75, 190, 110);
+		background: linear-gradient(160deg, rgba(10, 40, 23, 0.97) 0%, rgba(4, 17, 10, 0.99) 100%);
+		box-shadow: 0 10px 30px rgba(0, 0, 0, 0.8), 0 0 16px rgba(75, 190, 110, 0.3);
+	}
+	.card-glow { background: radial-gradient(circle at center, rgba(75, 190, 110, 0.22) 0%, transparent 70%); }
+	.reward-rarity { color: rgb(125, 225, 155); }
+	.reward-select-btn { background-color: rgba(45, 145, 75, 0.85); }
+}
+
 .card-slot.rarity-rare {
 	.reward-card {
 		border-color: rgb(70, 150, 255);
@@ -480,6 +491,14 @@
 	box-shadow: 0 0 20px rgba(200, 200, 220, 0.3);
 	.card-back-sigil { color: rgba(220, 220, 235, 0.6); text-shadow: 0 0 25px rgba(220, 220, 235, 0.5); }
 	.tap-burst { background: radial-gradient(circle at center, rgba(220, 220, 235, 0.7) 0%, transparent 60%); }
+}
+
+.card-back.back-uncommon {
+	border-color: rgb(75, 190, 110);
+	background: linear-gradient(145deg, rgb(12, 45, 25) 0%, rgb(4, 17, 10) 100%);
+	box-shadow: 0 0 30px rgba(75, 190, 110, 0.45);
+	.card-back-sigil { color: rgb(125, 225, 155); text-shadow: 0 0 25px rgba(75, 190, 110, 0.75); }
+	.tap-burst { background: radial-gradient(circle at center, rgba(75, 190, 110, 0.75) 0%, transparent 60%); }
 }
 
 .card-back.back-rare {

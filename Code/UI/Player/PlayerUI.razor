@@ -70,21 +70,6 @@
 		}
 	}
 
-	@if (ShowWorldArrow && arrowVisible)
-	{
-		<div class="world-arrow" style="@arrowStyle">
-			@if (WorldArrowTexture is not null)
-			{
-				<div class="world-arrow-image">
-					<Image Texture="@WorldArrowTexture" />
-				</div>
-			}
-			else
-			{
-				<div class="world-arrow-icon"></div>
-			}
-		</div>
-	}
 
 	@if (laserGaugeVisible)
 	{
@@ -110,14 +95,11 @@
 	[Property] public float MaxHealth { get; set; } = 100f;
 	[Property] public float CurrentHealth { get; set; } = 100f;
 	[Property] public bool ShowWorldArrow { get; set; }
-	[Property] public Texture WorldArrowTexture { get; set; }
-	[Property] public float WorldArrowEdgeMargin { get; set; } = 56f;
-	[Property] public float WorldArrowOnScreenOffset { get; set; } = 0f;
+
+	[Property] public StartCompass Compass { get; set; }
 
 	Vector3 arrowWorldPosition;
 	bool hasArrowTarget;
-	bool arrowVisible;
-	string arrowStyle;
 
 	MainBossPresentation activeBoss;
 
@@ -376,51 +358,16 @@
 
 	void UpdateWorldArrow()
 	{
-		arrowVisible = false;
-		if (!ShowWorldArrow || !hasArrowTarget) return;
+		if (!Compass.IsValid()) return;
 
-		CameraComponent camera = Scene.Camera;
-		if (!camera.IsValid()) return;
+		bool visible = ShowWorldArrow && hasArrowTarget && !IsProxy && PlayerState.IsValid()
+			&& !PlayerState.IsProxy && GameState?.State != GameStateType.Playing;
 
-		Vector2 screen = camera.PointToScreenNormal(arrowWorldPosition);
-		if (!float.IsFinite(screen.x) || !float.IsFinite(screen.y)) return;
+		Compass.GameObject.Enabled = visible;
+		if (!visible) return;
 
-		bool inFront = Vector3.Dot(arrowWorldPosition - camera.WorldPosition, camera.WorldRotation.Forward) > 0f;
-		bool onScreen = inFront && screen.x >= 0f && screen.x <= 1f && screen.y >= 0f && screen.y <= 1f;
-		Vector2 position = screen;
-		Vector2 direction = screen - new Vector2(0.5f, 0.5f);
-
-		if (!inFront) direction = -direction;
-		if (direction.LengthSquared < 0.0001f) direction = Vector2.Up;
-
-		if (onScreen)
-		{
-			Vector2 offset = direction.Normal * WorldArrowOnScreenOffset;
-			position.x -= Screen.Width > 0f ? offset.x / Screen.Width : 0f;
-			position.y -= Screen.Height > 0f ? offset.y / Screen.Height : 0f;
-		}
-		else
-		{
-			Vector2 edge = direction.Normal;
-			float scale = MathF.Min(
-				edge.x == 0f ? float.MaxValue : 0.5f / MathF.Abs(edge.x),
-				edge.y == 0f ? float.MaxValue : 0.5f / MathF.Abs(edge.y)
-			);
-			position = new Vector2(0.5f, 0.5f) + edge * scale;
-		}
-
-		float marginX = Screen.Width > 0f ? (WorldArrowEdgeMargin / Screen.Width).Clamp(0f, 0.45f) : 0f;
-		float marginY = Screen.Height > 0f ? (WorldArrowEdgeMargin / Screen.Height).Clamp(0f, 0.45f) : 0f;
-
-		position.x = position.x.Clamp(marginX, 1f - marginX);
-		position.y = position.y.Clamp(marginY, 1f - marginY);
-
-		float angle = MathF.Atan2(direction.y, direction.x) * 180f / MathF.PI;
-		arrowStyle = string.Format(CultureInfo.InvariantCulture,
-			"left: {0:0.###}%; top: {1:0.###}%; transform: translate( -50%, -50% ) rotate( {2:0.###}deg );",
-			position.x * 100f, position.y * 100f, angle);
-
-		arrowVisible = true;
+		var player = PlayerState.Components.Get<PlayerBehaviour>(true);
+		Compass.UpdateBearing(PlayerState.WorldPosition, arrowWorldPosition, player.IsValid() && player.isInStartZone);
 	}
 
 	protected override int BuildHash() => HashCode.Combine(
@@ -433,10 +380,7 @@
 		),
 		HashCode.Combine(
 			MathF.Ceiling(CurrentHealth),
-			MathF.Ceiling(MaxHealth),
-			ShowWorldArrow,
-			arrowVisible,
-			arrowStyle
+			MathF.Ceiling(MaxHealth)
 		),
 		TeammatesHash(),
 		LaserHash(),
@@ -445,6 +389,9 @@
 
 	protected override void OnDisabled()
 	{
+		if (Compass.IsValid())
+			Compass.GameObject.Enabled = false;
+
 		xpNotifications.Clear();
 		base.OnDisabled();
 	}

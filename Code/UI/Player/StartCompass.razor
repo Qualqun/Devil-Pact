@@ -1,0 +1,47 @@
+@using Sandbox
+@using Sandbox.UI
+@using System
+@inherits PanelComponent
+@namespace Sandbox
+
+<root class="start-compass" style="@FormattableString.Invariant($"opacity: {alpha:0.##};")">
+	<div class="compass-pointer">
+		<div class="chevron"></div>
+		<div class="chevron"></div>
+	</div>
+</root>
+
+@code
+{
+	[Property] public float Radius { get; set; } = 60f;
+	[Property] public float Clearance { get; set; } = 12f;
+
+	const float FadeDistance = 220f;
+
+	float angle;
+	float alpha;
+
+	public void UpdateBearing(Vector3 origin, Vector3 target, bool ready)
+	{
+		Vector3 offset = (target - origin).WithZ(0f);
+		float distance = offset.Length;
+		float opacity = ready ? 0f : (distance / FadeDistance).Clamp(0.35f, 1f);
+		float bearing = MathF.Atan2(offset.y, offset.x) * 180f / MathF.PI;
+		float delta = MathF.IEEERemainder(bearing - angle, 360f);
+
+		angle = alpha > 0f ? angle + delta * (1f - MathF.Exp(-18f * Time.Delta)) : bearing;
+		alpha = alpha.Approach(opacity, Time.Delta * 5f);
+
+		if (alpha <= 0f) return;
+
+		Vector3 direction = Rotation.FromYaw(angle).Forward;
+		Vector3 position = origin + direction * Radius;
+		var ground = Scene.Trace.Ray(position + Vector3.Up * 48f, position + Vector3.Down * 96f)
+			.WithTag("ground").Run();
+
+		WorldPosition = (ground.Hit ? ground.EndPosition : position) + Vector3.Up * Clearance;
+		WorldRotation = Rotation.LookAt(Vector3.Up, direction);
+	}
+
+	protected override int BuildHash() => alpha.GetHashCode();
+}

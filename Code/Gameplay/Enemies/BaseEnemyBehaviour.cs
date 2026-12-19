@@ -1,5 +1,5 @@
 using Sandbox;
-using System.Threading.Tasks;
+using System;
 
 public struct EnemyStats
 {
@@ -23,7 +23,7 @@ public class BaseEnemyBehaviour : Component
 	[Property, Group( "Base stats" )] public float meleDamage { get; set; } = 8f;
 	[Property, Group( "Base stats" )] protected float repathDistance { get; set; } = 64f;
 
-	[Property, Group( "Growth stats" ), Order( 30 )] public float hpPerRound { get; set; } = 25f;
+	[Property, Group( "Growth stats" ), Order( 30 )] public float HealthGrowthPercent { get; set; } = 6f;
 
 	[Property, Group( "Refs" ), Order( 100 )] protected NavMeshAgent agent { get; set; }
 	[Property, Group( "Refs" )] protected BaseEnemyPresentation enemyPresentation { get; set; }
@@ -90,9 +90,7 @@ public class BaseEnemyBehaviour : Component
 
 	public virtual void InitEnemy( int roundNb )
 	{
-		roundNb -= 1;
-
-		hp += hpPerRound * roundNb;
+		hp = MathF.Round( hp * MathF.Pow( 1f + HealthGrowthPercent / 100f, roundNb - 1 ), MidpointRounding.AwayFromZero );
 	}
 
 	public virtual void TakeDamage( float amount )

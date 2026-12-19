@@ -1,7 +1,7 @@
 {
   "Title": "Heavy Rounds",
   "BoostType": "BulletDamage",
-  "Rarity": "Common",
+  "Rarity": "Uncommon",
   "Image": {
     "$compiler": "texture",
     "$source": "imagefile",
@@ -40,7 +40,7 @@
     },
     "compiled": "textures/generated/imagefile/53361f500c996297.vtex"
   },
-  "Description": "+5 Bullet Damage",
+  "Description": "+20% damage per stack",
   "__references": [],
   "__version": 0
 }

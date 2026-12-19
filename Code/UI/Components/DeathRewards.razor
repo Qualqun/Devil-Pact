@@ -214,9 +214,12 @@
 		var player = GetLocalPlayer();
 		bool guaranteeExtraLife = player?.ClaimedBoosts.Count == 4;
 
+		if (player != null)
+			pool.RemoveAll(p => player.IsBoostMaxed(p.BoostType));
+
 		// With the laser, bullet powers do nothing, and the laser itself only needs taking once
 		if (player != null && player.HasLaser)
-			pool.RemoveAll(p => p.BoostType == BoostType.Laser || PlayerState.IsIncompatibleWithLaser(p.BoostType));
+			pool.RemoveAll(p => p.BoostType == BoostType.Laser || p.BoostType == BoostType.BulletSpeed || PlayerState.IsIncompatibleWithLaser(p.BoostType));
 
 		// The flamethrower ignores every bullet power, the laser would fight it for the trigger, and it only needs taking once
 		if (player != null && player.HasFlamethrower)
