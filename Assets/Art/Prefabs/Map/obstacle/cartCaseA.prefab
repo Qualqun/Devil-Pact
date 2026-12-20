@@ -1,0 +1,459 @@
+{
+  "RootObject": {
+    "__guid": "c4392588-be87-4e44-a727-dbfdc9827e62",
+    "__version": 2,
+    "Flags": 0,
+    "Name": "cartCaseA",
+    "Position": "0,0,0",
+    "Rotation": "0,0,0,1",
+    "Scale": "1,1,1",
+    "Tags": "",
+    "Enabled": true,
+    "NetworkMode": 2,
+    "NetworkFlags": 0,
+    "NetworkOrphaned": 0,
+    "NetworkTransmit": true,
+    "OwnerTransfer": 1,
+    "Components": [],
+    "Children": [
+      {
+        "__guid": "dbd61a25-f3b8-4cd3-8e20-09b458c62b4b",
+        "__version": 2,
+        "__Prefab": {
+          "Id": "656cfc1b-0827-480e-b70d-e86959e38f6d",
+          "Path": "art/prefabs/map/props/box.prefab"
+        },
+        "__PrefabInstancePatch": {
+          "AddedObjects": [],
+          "RemovedObjects": [],
+          "PropertyOverrides": [
+            {
+              "Target": {
+                "Type": "GameObject",
+                "IdValue": "c15825fc-7022-4039-a059-e5f1ff012f70"
+              },
+              "Property": "Name",
+              "Value": "box (3)"
+            },
+            {
+              "Target": {
+                "Type": "GameObject",
+                "IdValue": "c15825fc-7022-4039-a059-e5f1ff012f70"
+              },
+              "Property": "Position",
+              "Value": "27.4737244,21.5333862,35.7359657"
+            },
+            {
+              "Target": {
+                "Type": "GameObject",
+                "IdValue": "c15825fc-7022-4039-a059-e5f1ff012f70"
+              },
+              "Property": "Rotation",
+              "Value": "0,0,0.213668883,0.97690624"
+            }
+          ],
+          "MovedObjects": []
+        },
+        "__PrefabIdToInstanceId": {
+          "c15825fc-7022-4039-a059-e5f1ff012f70": "dbd61a25-f3b8-4cd3-8e20-09b458c62b4b",
+          "174c7b0a-d9be-4f77-b8d9-31e6eae8a26c": "a049b239-321f-489c-8afb-dc3dcbfc2011",
+          "32c2192f-cec8-4b34-b704-c376ad6d5abb": "42cc64f6-930c-4397-8c75-a3f2770d9f2e"
+        }
+      },
+      {
+        "__guid": "931cd033-79aa-49c5-b7e6-9f0fdadf018e",
+        "__version": 2,
+        "__Prefab": {
+          "Id": "b778a9dc-b6e9-49c5-93cc-9786adb191b4",
+          "Path": "art/prefabs/map/props/disjoncteur.prefab"
+        },
+        "__PrefabInstancePatch": {
+          "AddedObjects": [],
+          "RemovedObjects": [],
+          "PropertyOverrides": [
+            {
+              "Target": {
+                "Type": "GameObject",
+                "IdValue": "131cad2c-b143-403b-89e9-11a35500c9a5"
+              },
+              "Property": "Position",
+              "Value": "20.5732956,4.87802124,38.5743256"
+            },
+            {
+              "Target": {
+                "Type": "GameObject",
+                "IdValue": "131cad2c-b143-403b-89e9-11a35500c9a5"
+              },
+              "Property": "Rotation",
+              "Value": "0.272766054,-0.643356085,0.71402514,-0.0431225896"
+            }
+          ],
+          "MovedObjects": []
+        },
+        "__PrefabIdToInstanceId": {
+          "131cad2c-b143-403b-89e9-11a35500c9a5": "931cd033-79aa-49c5-b7e6-9f0fdadf018e",
+          "13f86995-06fb-436c-a66a-cb9d1d6ac225": "013af378-9d09-43ed-9b17-aa6cd54696fc"
+        }
+      },
+      {
+        "__guid": "3dc2b829-b0e6-4486-81ec-ebd2343a5599",
+        "__version": 2,
+        "__Prefab": {
+          "Id": "656cfc1b-0827-480e-b70d-e86959e38f6d",
+          "Path": "art/prefabs/map/props/box.prefab"
+        },
+        "__PrefabInstancePatch": {
+          "AddedObjects": [],
+          "RemovedObjects": [],
+          "PropertyOverrides": [
+            {
+              "Target": {
+                "Type": "GameObject",
+                "IdValue": "c15825fc-7022-4039-a059-e5f1ff012f70"
+              },
+              "Property": "Name",
+              "Value": "box (2)"
+            },
+            {
+              "Target": {
+                "Type": "GameObject",
+                "IdValue": "c15825fc-7022-4039-a059-e5f1ff012f70"
+              },
+              "Property": "Position",
+              "Value": "23.6789932,1.41409302,14.9550829"
+            },
+            {
+              "Target": {
+                "Type": "GameObject",
+                "IdValue": "c15825fc-7022-4039-a059-e5f1ff012f70"
+              },
+              "Property": "Rotation",
+              "Value": "0,0,0.672358811,0.740225554"
+            }
+          ],
+          "MovedObjects": []
+        },
+        "__PrefabIdToInstanceId": {
+          "c15825fc-7022-4039-a059-e5f1ff012f70": "3dc2b829-b0e6-4486-81ec-ebd2343a5599",
+          "174c7b0a-d9be-4f77-b8d9-31e6eae8a26c": "d59d6211-9987-47e9-a029-7a28fd389618",
+          "32c2192f-cec8-4b34-b704-c376ad6d5abb": "4c0930ad-d34d-43df-b81a-7e0a32e84197"
+        }
+      },
+      {
+        "__guid": "cb082613-80a7-41f5-b8ea-55ff1d048aed",
+        "__version": 2,
+        "__Prefab": {
+          "Id": "656cfc1b-0827-480e-b70d-e86959e38f6d",
+          "Path": "art/prefabs/map/props/box.prefab"
+        },
+        "__PrefabInstancePatch": {
+          "AddedObjects": [],
+          "RemovedObjects": [],
+          "PropertyOverrides": [
+            {
+              "Target": {
+                "Type": "GameObject",
+                "IdValue": "c15825fc-7022-4039-a059-e5f1ff012f70"
+              },
+              "Property": "Name",
+              "Value": "box (1)"
+            },
+            {
+              "Target": {
+                "Type": "GameObject",
+                "IdValue": "c15825fc-7022-4039-a059-e5f1ff012f70"
+              },
+              "Property": "Position",
+              "Value": "23.6789932,32.2727356,14.9550829"
+            },
+            {
+              "Target": {
+                "Type": "GameObject",
+                "IdValue": "c15825fc-7022-4039-a059-e5f1ff012f70"
+              },
+              "Property": "Rotation",
+              "Value": "0,0,-0.750128806,0.661291778"
+            }
+          ],
+          "MovedObjects": []
+        },
+        "__PrefabIdToInstanceId": {
+          "c15825fc-7022-4039-a059-e5f1ff012f70": "cb082613-80a7-41f5-b8ea-55ff1d048aed",
+          "174c7b0a-d9be-4f77-b8d9-31e6eae8a26c": "5f03cf8c-cd84-42df-b617-0eb32bc42393",
+          "32c2192f-cec8-4b34-b704-c376ad6d5abb": "4a1da589-43a7-4e15-b212-5c2265e98588"
+        }
+      },
+      {
+        "__guid": "bbe260e3-526c-4236-ac9d-5f70ba07b181",
+        "__version": 2,
+        "__Prefab": {
+          "Id": "5834de48-61c8-4320-8807-0cc023f283bb",
+          "Path": "art/prefabs/map/props/chariot.prefab"
+        },
+        "__PrefabInstancePatch": {
+          "AddedObjects": [],
+          "RemovedObjects": [],
+          "PropertyOverrides": [
+            {
+              "Target": {
+                "Type": "GameObject",
+                "IdValue": "6a19f6ab-3a15-4f2a-9bf2-d20f642d1b84"
+              },
+              "Property": "Position",
+              "Value": "23.0461884,56.2381592,6.18205158E-05"
+            }
+          ],
+          "MovedObjects": []
+        },
+        "__PrefabIdToInstanceId": {
+          "6a19f6ab-3a15-4f2a-9bf2-d20f642d1b84": "bbe260e3-526c-4236-ac9d-5f70ba07b181",
+          "7d8f2ffd-49c8-42df-bd75-1aad7302d8b8": "95ec0314-9eed-4903-a174-cddfb3016dd9",
+          "7a6683c0-7f73-4e71-8afa-96a40784b493": "fe7628e2-8508-4ed9-9308-39e76361ab0f",
+          "58d311be-5bd9-43b8-8298-66f41131b4ef": "0906c1d1-ca9f-4ab1-95c1-c59420c2cec8"
+        }
+      },
+      {
+        "__guid": "e541e5b9-e361-4e55-877d-51111264107e",
+        "__version": 2,
+        "__Prefab": {
+          "Id": "42227600-101a-4724-95ea-2406afec1dfa",
+          "Path": "art/prefabs/map/props/boxb.prefab"
+        },
+        "__PrefabInstancePatch": {
+          "AddedObjects": [],
+          "RemovedObjects": [],
+          "PropertyOverrides": [
+            {
+              "Target": {
+                "Type": "GameObject",
+                "IdValue": "3a7bcded-9736-4cef-b023-f95ed4bb84cf"
+              },
+              "Property": "Name",
+              "Value": "boxb (3)"
+            },
+            {
+              "Target": {
+                "Type": "GameObject",
+                "IdValue": "3a7bcded-9736-4cef-b023-f95ed4bb84cf"
+              },
+              "Property": "Position",
+              "Value": "-25.030777,-19.8145142,34.0329514"
+            },
+            {
+              "Target": {
+                "Type": "GameObject",
+                "IdValue": "3a7bcded-9736-4cef-b023-f95ed4bb84cf"
+              },
+              "Property": "Rotation",
+              "Value": "0,0,0.118323535,0.992975116"
+            },
+            {
+              "Target": {
+                "Type": "Component",
+                "IdValue": "424fe968-d768-4e08-8124-dc35594c9835"
+              },
+              "Property": "Scale",
+              "Value": "50,50,50"
+            }
+          ],
+          "MovedObjects": []
+        },
+        "__PrefabIdToInstanceId": {
+          "3a7bcded-9736-4cef-b023-f95ed4bb84cf": "e541e5b9-e361-4e55-877d-51111264107e",
+          "cf2d1929-9db5-4a24-bbc3-7d91e9504d23": "180fbf3a-1d3c-4abc-bacf-35fe952a8f48",
+          "424fe968-d768-4e08-8124-dc35594c9835": "ea11706e-ae68-440b-9029-f06da2990195"
+        }
+      },
+      {
+        "__guid": "02b8e290-bbcd-4342-aa16-2542698b7ba8",
+        "__version": 2,
+        "__Prefab": {
+          "Id": "5834de48-61c8-4320-8807-0cc023f283bb",
+          "Path": "art/prefabs/map/props/chariot.prefab"
+        },
+        "__PrefabInstancePatch": {
+          "AddedObjects": [],
+          "RemovedObjects": [],
+          "PropertyOverrides": [
+            {
+              "Target": {
+                "Type": "GameObject",
+                "IdValue": "6a19f6ab-3a15-4f2a-9bf2-d20f642d1b84"
+              },
+              "Property": "Name",
+              "Value": "chariot (1)"
+            },
+            {
+              "Target": {
+                "Type": "GameObject",
+                "IdValue": "6a19f6ab-3a15-4f2a-9bf2-d20f642d1b84"
+              },
+              "Property": "Position",
+              "Value": "-30.2824707,26.5324097,0.000369711081"
+            },
+            {
+              "Target": {
+                "Type": "GameObject",
+                "IdValue": "6a19f6ab-3a15-4f2a-9bf2-d20f642d1b84"
+              },
+              "Property": "Rotation",
+              "Value": "0,0,0.0976743847,0.995218396"
+            }
+          ],
+          "MovedObjects": []
+        },
+        "__PrefabIdToInstanceId": {
+          "6a19f6ab-3a15-4f2a-9bf2-d20f642d1b84": "02b8e290-bbcd-4342-aa16-2542698b7ba8",
+          "7d8f2ffd-49c8-42df-bd75-1aad7302d8b8": "ad4e7dcc-5a41-4081-be04-778c5e7c79eb",
+          "7a6683c0-7f73-4e71-8afa-96a40784b493": "d9b3d77b-30f4-4703-9371-da6f4e231bdc",
+          "58d311be-5bd9-43b8-8298-66f41131b4ef": "ac5582f7-fde5-4c22-900c-029ce3c93f7d"
+        }
+      },
+      {
+        "__guid": "e6192155-15ce-4df1-ae83-75eb60a99e1f",
+        "__version": 2,
+        "__Prefab": {
+          "Id": "5112fc4a-a99a-4d60-8b54-ffcb1543c366",
+          "Path": "art/prefabs/map/props/medkit.prefab"
+        },
+        "__PrefabInstancePatch": {
+          "AddedObjects": [],
+          "RemovedObjects": [],
+          "PropertyOverrides": [
+            {
+              "Target": {
+                "Type": "GameObject",
+                "IdValue": "00917196-d6db-41e9-aa03-c5468a5a642e"
+              },
+              "Property": "Name",
+              "Value": "medkit (2)"
+            },
+            {
+              "Target": {
+                "Type": "GameObject",
+                "IdValue": "00917196-d6db-41e9-aa03-c5468a5a642e"
+              },
+              "Property": "Position",
+              "Value": "-51.8472061,-23.0897827,10.5464506"
+            },
+            {
+              "Target": {
+                "Type": "GameObject",
+                "IdValue": "00917196-d6db-41e9-aa03-c5468a5a642e"
+              },
+              "Property": "Rotation",
+              "Value": "0.0413131565,0.255500436,-0.154182881,0.953540921"
+            }
+          ],
+          "MovedObjects": []
+        },
+        "__PrefabIdToInstanceId": {
+          "00917196-d6db-41e9-aa03-c5468a5a642e": "e6192155-15ce-4df1-ae83-75eb60a99e1f",
+          "a3af9754-d625-44c8-ac70-55aebf043142": "b7166d56-2049-4710-8be1-b362134a389b"
+        }
+      },
+      {
+        "__guid": "3f03bf80-3dcb-4d33-8200-a783a3375761",
+        "__version": 2,
+        "__Prefab": {
+          "Id": "5112fc4a-a99a-4d60-8b54-ffcb1543c366",
+          "Path": "art/prefabs/map/props/medkit.prefab"
+        },
+        "__PrefabInstancePatch": {
+          "AddedObjects": [],
+          "RemovedObjects": [],
+          "PropertyOverrides": [
+            {
+              "Target": {
+                "Type": "GameObject",
+                "IdValue": "00917196-d6db-41e9-aa03-c5468a5a642e"
+              },
+              "Property": "Name",
+              "Value": "medkit (1)"
+            },
+            {
+              "Target": {
+                "Type": "GameObject",
+                "IdValue": "00917196-d6db-41e9-aa03-c5468a5a642e"
+              },
+              "Property": "Position",
+              "Value": "-46.3230705,-36.2221069,10.5464268"
+            },
+            {
+              "Target": {
+                "Type": "GameObject",
+                "IdValue": "00917196-d6db-41e9-aa03-c5468a5a642e"
+              },
+              "Property": "Rotation",
+              "Value": "-0.0309727248,0.256959021,0.115591817,0.958984435"
+            }
+          ],
+          "MovedObjects": []
+        },
+        "__PrefabIdToInstanceId": {
+          "00917196-d6db-41e9-aa03-c5468a5a642e": "3f03bf80-3dcb-4d33-8200-a783a3375761",
+          "a3af9754-d625-44c8-ac70-55aebf043142": "c5593360-3763-4d4d-98c0-6ece90fd4163"
+        }
+      },
+      {
+        "__guid": "c191d0da-6542-40de-9444-87075804165b",
+        "__version": 2,
+        "__Prefab": {
+          "Id": "42227600-101a-4724-95ea-2406afec1dfa",
+          "Path": "art/prefabs/map/props/boxb.prefab"
+        },
+        "__PrefabInstancePatch": {
+          "AddedObjects": [],
+          "RemovedObjects": [],
+          "PropertyOverrides": [
+            {
+              "Target": {
+                "Type": "GameObject",
+                "IdValue": "3a7bcded-9736-4cef-b023-f95ed4bb84cf"
+              },
+              "Property": "Name",
+              "Value": "boxb (2)"
+            },
+            {
+              "Target": {
+                "Type": "GameObject",
+                "IdValue": "3a7bcded-9736-4cef-b023-f95ed4bb84cf"
+              },
+              "Property": "Position",
+              "Value": "-25.030777,-19.8145142,22.7664719"
+            },
+            {
+              "Target": {
+                "Type": "GameObject",
+                "IdValue": "3a7bcded-9736-4cef-b023-f95ed4bb84cf"
+              },
+              "Property": "Rotation",
+              "Value": "0,0,0.118323535,0.992975116"
+            },
+            {
+              "Target": {
+                "Type": "Component",
+                "IdValue": "424fe968-d768-4e08-8124-dc35594c9835"
+              },
+              "Property": "Scale",
+              "Value": "50,50,50"
+            }
+          ],
+          "MovedObjects": []
+        },
+        "__PrefabIdToInstanceId": {
+          "3a7bcded-9736-4cef-b023-f95ed4bb84cf": "c191d0da-6542-40de-9444-87075804165b",
+          "cf2d1929-9db5-4a24-bbc3-7d91e9504d23": "8721741b-f232-4ceb-8e8a-0e7ae5326c16",
+          "424fe968-d768-4e08-8124-dc35594c9835": "11de1e1d-63db-47cd-80c7-b442c4978de5"
+        }
+      }
+    ]
+  },
+  "ResourceVersion": 2,
+  "ShowInMenu": false,
+  "MenuPath": null,
+  "MenuIcon": null,
+  "DontBreakAsTemplate": false,
+  "__references": [],
+  "__version": 2
+}

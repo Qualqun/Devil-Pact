@@ -1,0 +1,319 @@
+{
+  "RootObject": {
+    "__guid": "a7acc505-294e-439a-a1aa-e1b359105182",
+    "__version": 2,
+    "Flags": 0,
+    "Name": "PcA",
+    "Position": "0,0,0",
+    "Rotation": "0,0,0,1",
+    "Scale": "1,1,1",
+    "Tags": "",
+    "Enabled": true,
+    "NetworkMode": 2,
+    "NetworkFlags": 0,
+    "NetworkOrphaned": 0,
+    "NetworkTransmit": true,
+    "OwnerTransfer": 1,
+    "Components": [],
+    "Children": [
+      {
+        "__guid": "77e609dd-850d-4a4c-aba5-76bdce6c5113",
+        "__version": 2,
+        "__Prefab": {
+          "Id": "3a5b9369-3b5e-45bd-8b72-432fef520270",
+          "Path": "art/prefabs/map/props/ordi.prefab"
+        },
+        "__PrefabInstancePatch": {
+          "AddedObjects": [],
+          "RemovedObjects": [],
+          "PropertyOverrides": [
+            {
+              "Target": {
+                "Type": "GameObject",
+                "IdValue": "255533d9-1550-4895-a679-01d469e5c6d0"
+              },
+              "Property": "Position",
+              "Value": "21.9899902,27.2756805,-2.27812307E-05"
+            },
+            {
+              "Target": {
+                "Type": "GameObject",
+                "IdValue": "255533d9-1550-4895-a679-01d469e5c6d0"
+              },
+              "Property": "Rotation",
+              "Value": "0,0,0.965925813,0.258819073"
+            }
+          ],
+          "MovedObjects": []
+        },
+        "__PrefabIdToInstanceId": {
+          "255533d9-1550-4895-a679-01d469e5c6d0": "77e609dd-850d-4a4c-aba5-76bdce6c5113",
+          "9ed5c9ec-5c62-4b7c-b453-68d4e49d76f5": "fce88a2e-b210-4870-90e3-5408d22aa9a4",
+          "7ac5988c-7f65-4032-bdd2-1aeb2f0e6c1b": "07bcf0c6-2601-4148-b598-8faea8af2c3a"
+        }
+      },
+      {
+        "__guid": "34835435-a3a3-493c-8fe6-754d1c85af02",
+        "__version": 2,
+        "__Prefab": {
+          "Id": "48a36173-36e1-4ef0-86bb-698e471707c3",
+          "Path": "art/prefabs/map/props/barillea.prefab"
+        },
+        "__PrefabInstancePatch": {
+          "AddedObjects": [],
+          "RemovedObjects": [],
+          "PropertyOverrides": [
+            {
+              "Target": {
+                "Type": "GameObject",
+                "IdValue": "e244f948-39b6-483f-9b8f-c536acebbeae"
+              },
+              "Property": "Name",
+              "Value": "barillea (1)"
+            },
+            {
+              "Target": {
+                "Type": "GameObject",
+                "IdValue": "e244f948-39b6-483f-9b8f-c536acebbeae"
+              },
+              "Property": "Position",
+              "Value": "-2.17871094,1.38304138,1.63489312E-05"
+            }
+          ],
+          "MovedObjects": []
+        },
+        "__PrefabIdToInstanceId": {
+          "e244f948-39b6-483f-9b8f-c536acebbeae": "34835435-a3a3-493c-8fe6-754d1c85af02",
+          "a0ddf31a-71bc-4c79-9b05-1debf07ecd78": "c4f48061-d5d1-41fe-95d5-9a1a2e687cf3",
+          "256d9905-f335-43db-941a-0ef7cad7d439": "195a38aa-c29c-4e08-8ad4-70685ce163d1"
+        }
+      },
+      {
+        "__guid": "7537a19e-1034-458f-8d7e-a0b992e61c38",
+        "__version": 2,
+        "__Prefab": {
+          "Id": "3a5b9369-3b5e-45bd-8b72-432fef520270",
+          "Path": "art/prefabs/map/props/ordi.prefab"
+        },
+        "__PrefabInstancePatch": {
+          "AddedObjects": [],
+          "RemovedObjects": [],
+          "PropertyOverrides": [
+            {
+              "Target": {
+                "Type": "GameObject",
+                "IdValue": "255533d9-1550-4895-a679-01d469e5c6d0"
+              },
+              "Property": "Name",
+              "Value": "ordi (2)"
+            },
+            {
+              "Target": {
+                "Type": "GameObject",
+                "IdValue": "255533d9-1550-4895-a679-01d469e5c6d0"
+              },
+              "Property": "Position",
+              "Value": "-24.2677917,4.91110229,-4.00838071E-05"
+            },
+            {
+              "Target": {
+                "Type": "GameObject",
+                "IdValue": "255533d9-1550-4895-a679-01d469e5c6d0"
+              },
+              "Property": "Rotation",
+              "Value": "0,0,0.793353319,0.60876143"
+            }
+          ],
+          "MovedObjects": []
+        },
+        "__PrefabIdToInstanceId": {
+          "255533d9-1550-4895-a679-01d469e5c6d0": "7537a19e-1034-458f-8d7e-a0b992e61c38",
+          "9ed5c9ec-5c62-4b7c-b453-68d4e49d76f5": "9defd044-5fcc-44c7-95ce-38cac7c5e99e",
+          "7ac5988c-7f65-4032-bdd2-1aeb2f0e6c1b": "6176a2a6-307d-4455-b05c-d9d47d38cda3"
+        }
+      },
+      {
+        "__guid": "5ab5796c-5d09-4300-939f-467eb23f4052",
+        "__version": 2,
+        "__Prefab": {
+          "Id": "48a36173-36e1-4ef0-86bb-698e471707c3",
+          "Path": "art/prefabs/map/props/barillea.prefab"
+        },
+        "__PrefabInstancePatch": {
+          "AddedObjects": [],
+          "RemovedObjects": [],
+          "PropertyOverrides": [
+            {
+              "Target": {
+                "Type": "GameObject",
+                "IdValue": "e244f948-39b6-483f-9b8f-c536acebbeae"
+              },
+              "Property": "Name",
+              "Value": "barillea (4)"
+            },
+            {
+              "Target": {
+                "Type": "GameObject",
+                "IdValue": "e244f948-39b6-483f-9b8f-c536acebbeae"
+              },
+              "Property": "Position",
+              "Value": "-20.171875,-28.2664948,26.760252"
+            },
+            {
+              "Target": {
+                "Type": "GameObject",
+                "IdValue": "e244f948-39b6-483f-9b8f-c536acebbeae"
+              },
+              "Property": "Rotation",
+              "Value": "0.0474870466,0.705510437,-0.0474870466,0.705510437"
+            }
+          ],
+          "MovedObjects": []
+        },
+        "__PrefabIdToInstanceId": {
+          "e244f948-39b6-483f-9b8f-c536acebbeae": "5ab5796c-5d09-4300-939f-467eb23f4052",
+          "a0ddf31a-71bc-4c79-9b05-1debf07ecd78": "de22a6ac-9100-4a3b-bf7b-23ce140ed9b0",
+          "256d9905-f335-43db-941a-0ef7cad7d439": "8c57f36b-35cf-4e53-8e2b-114a3ef8f6b4"
+        }
+      },
+      {
+        "__guid": "d198defc-7550-4ebe-b25c-8ebf46ac6504",
+        "__version": 2,
+        "__Prefab": {
+          "Id": "48a36173-36e1-4ef0-86bb-698e471707c3",
+          "Path": "art/prefabs/map/props/barillea.prefab"
+        },
+        "__PrefabInstancePatch": {
+          "AddedObjects": [],
+          "RemovedObjects": [],
+          "PropertyOverrides": [
+            {
+              "Target": {
+                "Type": "GameObject",
+                "IdValue": "e244f948-39b6-483f-9b8f-c536acebbeae"
+              },
+              "Property": "Name",
+              "Value": "barillea (3)"
+            },
+            {
+              "Target": {
+                "Type": "GameObject",
+                "IdValue": "e244f948-39b6-483f-9b8f-c536acebbeae"
+              },
+              "Property": "Position",
+              "Value": "-21.8289185,-40.5199738,9.69907665"
+            },
+            {
+              "Target": {
+                "Type": "GameObject",
+                "IdValue": "e244f948-39b6-483f-9b8f-c536acebbeae"
+              },
+              "Property": "Rotation",
+              "Value": "0.0474870466,0.705510437,-0.0474870466,0.705510437"
+            }
+          ],
+          "MovedObjects": []
+        },
+        "__PrefabIdToInstanceId": {
+          "e244f948-39b6-483f-9b8f-c536acebbeae": "d198defc-7550-4ebe-b25c-8ebf46ac6504",
+          "a0ddf31a-71bc-4c79-9b05-1debf07ecd78": "7a98c79b-da48-43f3-92b1-f94c078295ca",
+          "256d9905-f335-43db-941a-0ef7cad7d439": "ffd37a97-9837-4359-a755-2fd726dac04b"
+        }
+      },
+      {
+        "__guid": "1386f4a8-417c-4128-949a-7da01d4ecce4",
+        "__version": 2,
+        "__Prefab": {
+          "Id": "48a36173-36e1-4ef0-86bb-698e471707c3",
+          "Path": "art/prefabs/map/props/barillea.prefab"
+        },
+        "__PrefabInstancePatch": {
+          "AddedObjects": [],
+          "RemovedObjects": [],
+          "PropertyOverrides": [
+            {
+              "Target": {
+                "Type": "GameObject",
+                "IdValue": "e244f948-39b6-483f-9b8f-c536acebbeae"
+              },
+              "Property": "Name",
+              "Value": "barillea (2)"
+            },
+            {
+              "Target": {
+                "Type": "GameObject",
+                "IdValue": "e244f948-39b6-483f-9b8f-c536acebbeae"
+              },
+              "Property": "Position",
+              "Value": "-18.8205261,-18.2734222,9.69907665"
+            },
+            {
+              "Target": {
+                "Type": "GameObject",
+                "IdValue": "e244f948-39b6-483f-9b8f-c536acebbeae"
+              },
+              "Property": "Rotation",
+              "Value": "0.0474870466,0.705510437,-0.0474870466,0.705510437"
+            }
+          ],
+          "MovedObjects": []
+        },
+        "__PrefabIdToInstanceId": {
+          "e244f948-39b6-483f-9b8f-c536acebbeae": "1386f4a8-417c-4128-949a-7da01d4ecce4",
+          "a0ddf31a-71bc-4c79-9b05-1debf07ecd78": "8a9de433-d1af-4946-aac5-f419b28d7b21",
+          "256d9905-f335-43db-941a-0ef7cad7d439": "b5041572-bcf4-4c64-a6fb-e74895af8a3b"
+        }
+      },
+      {
+        "__guid": "64c25d26-d89a-44fd-94ed-6dc9d2843ede",
+        "__version": 2,
+        "__Prefab": {
+          "Id": "bd9f0092-82b9-4188-acbb-1d3e22185aad",
+          "Path": "art/prefabs/map/props/cablea.prefab"
+        },
+        "__PrefabInstancePatch": {
+          "AddedObjects": [],
+          "RemovedObjects": [],
+          "PropertyOverrides": [
+            {
+              "Target": {
+                "Type": "GameObject",
+                "IdValue": "13d8d094-ec87-4568-af16-1a39bf2fecc7"
+              },
+              "Property": "Name",
+              "Value": "cablea (4)"
+            },
+            {
+              "Target": {
+                "Type": "GameObject",
+                "IdValue": "13d8d094-ec87-4568-af16-1a39bf2fecc7"
+              },
+              "Property": "Position",
+              "Value": "22.7937622,21.6673279,0.30789277"
+            },
+            {
+              "Target": {
+                "Type": "GameObject",
+                "IdValue": "13d8d094-ec87-4568-af16-1a39bf2fecc7"
+              },
+              "Property": "Rotation",
+              "Value": "0,0,-0.942368627,-0.334576607"
+            }
+          ],
+          "MovedObjects": []
+        },
+        "__PrefabIdToInstanceId": {
+          "13d8d094-ec87-4568-af16-1a39bf2fecc7": "64c25d26-d89a-44fd-94ed-6dc9d2843ede",
+          "036a464f-ef42-4101-a118-aba300c07fb2": "ad8674bc-49d6-48e5-a63a-61727f6a290b"
+        }
+      }
+    ]
+  },
+  "ResourceVersion": 2,
+  "ShowInMenu": false,
+  "MenuPath": null,
+  "MenuIcon": null,
+  "DontBreakAsTemplate": false,
+  "__references": [],
+  "__version": 2
+}
