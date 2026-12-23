@@ -667,7 +667,7 @@ public sealed class PlayerState : Component
 				{
 					int stacks = ActiveModifiers.Count( m => m == ModifierType.Shotgun );
 
-					Add( "Pellets", stacks == 0 ? 1 : stacks + 2, stacks + 3 );
+					Add( "Pellets", ShotgunOutPut.ProjectileCount( stacks ), ShotgunOutPut.ProjectileCount( stacks + 1 ) );
 				}
 				break;
 			}

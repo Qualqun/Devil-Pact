@@ -1,11 +1,18 @@
 using Sandbox;
 
-public class EndModifier
+public enum LaserHitResult
+{
+	Stop,
+	Continue,
+	Bounce
+}
+
+public abstract class EndModifier
 {
 	public ModifierType modifierType;
 	public int level = 1;
 
-	public virtual bool EndBehaviour( SceneTraceResult traceResult, PlayerBullet bullet, out bool updateNextStep )
+	public virtual bool BulletBehaviour( SceneTraceResult traceResult, PlayerBullet bullet, out bool updateNextStep )
 	{
 		updateNextStep = false;
 		return true;
@@ -16,10 +23,11 @@ public class EndModifier
 		level++;
 	}
 
-	public virtual EndModifier Clone()
-	{
-		return new EndModifier();
-	}
+	public virtual LaserHitResult LaserBehaviour( SceneTraceResult hit, LaserInfo laser ) => LaserHitResult.Stop;
+
+	public virtual void Reset() { }
+
+	public abstract EndModifier Clone();
 
 }
 
@@ -32,13 +40,13 @@ public class Bounce : EndModifier
 		modifierType = ModifierType.Bounce;
 	}
 
-	public override bool EndBehaviour( SceneTraceResult traceResult, PlayerBullet bullet, out bool updateNextStep )
+	public override bool BulletBehaviour( SceneTraceResult traceResult, PlayerBullet bullet, out bool updateNextStep )
 	{
-		if ( !traceResult.HasTag( "enemy" ) && nbBounce > 0 )
-		{
-			Vector3 newDir = Vector3.Reflect( bullet.bulletInfo.direction, traceResult.Normal );
+		Vector3 normal = traceResult.Normal.WithZ( 0f );
 
-			newDir = newDir.WithZ( 0 );
+		if ( !traceResult.HasTag( "enemy" ) && nbBounce > 0 && normal.Length > 0.001f )
+		{
+			Vector3 newDir = Vector3.Reflect( bullet.bulletInfo.direction, normal.Normal );
 
 			bullet.SetNewDirection( newDir );
 
@@ -53,10 +61,33 @@ public class Bounce : EndModifier
 		return true;
 	}
 
+	public override LaserHitResult LaserBehaviour( SceneTraceResult hit, LaserInfo laser )
+	{
+		if ( hit.HasTag( "enemy" ) || nbBounce <= 0 || hit.Distance >= laser.range )
+			return LaserHitResult.Stop;
+
+		Vector3 normal = hit.Normal.WithZ( 0f );
+
+		if ( normal.Length <= 0.001f )
+			return LaserHitResult.Stop;
+
+		normal = normal.Normal;
+		nbBounce--;
+
+		// Start outside the wall and keep the remaining distance for the next segment.
+		laser.startPosition += laser.direction * hit.Distance + normal;
+		laser.direction = Vector3.Reflect( laser.direction, normal );
+		laser.range -= hit.Distance;
+
+		return LaserHitResult.Bounce;
+	}
+
+	public override void Reset() => nbBounce = level;
+
 	public override void AddLevel()
 	{
-		level++;
-		nbBounce = level;
+		base.AddLevel();
+		Reset();
 	}
 
 	public override EndModifier Clone()
@@ -80,7 +111,7 @@ public class Percing : EndModifier
 		modifierType = ModifierType.Percing;
 	}
 
-	public override bool EndBehaviour( SceneTraceResult traceResult, PlayerBullet bullet, out bool updateNextStep )
+	public override bool BulletBehaviour( SceneTraceResult traceResult, PlayerBullet bullet, out bool updateNextStep )
 	{
 		GameObject collisionObj = traceResult.Collider.GameObject;
 		bool alreadyEncountered = bullet.enemyHit.Contains( collisionObj );
@@ -104,10 +135,22 @@ public class Percing : EndModifier
 		return true;
 	}
 
+	public override LaserHitResult LaserBehaviour( SceneTraceResult hit, LaserInfo laser )
+	{
+		if ( !hit.HasTag( "enemy" ) || nbPercing <= 0 )
+			return LaserHitResult.Stop;
+
+		nbPercing--;
+
+		return LaserHitResult.Continue;
+	}
+
+	public override void Reset() => nbPercing = level;
+
 	public override void AddLevel()
 	{
-		level++;
-		nbPercing = level;
+		base.AddLevel();
+		Reset();
 	}
 
 
@@ -130,7 +173,7 @@ public class EndExplosion : EndModifier
 		modifierType = ModifierType.Explosion;
 	}
 
-	public override bool EndBehaviour( SceneTraceResult traceResult, PlayerBullet bullet, out bool updateNextStep )
+	public override bool BulletBehaviour( SceneTraceResult traceResult, PlayerBullet bullet, out bool updateNextStep )
 	{
 		GameObject collisionObj = traceResult.Collider.GameObject;
 		GameObject bulletObj = bullet.GameObject;

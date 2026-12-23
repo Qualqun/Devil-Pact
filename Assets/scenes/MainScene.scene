@@ -277,7 +277,7 @@
       "Rotation": "0,0,0,1",
       "Scale": "1,1,1",
       "Tags": "",
-      "Enabled": true,
+      "Enabled": false,
       "NetworkMode": 2,
       "NetworkFlags": 0,
       "NetworkOrphaned": 0,
@@ -469,7 +469,7 @@
           "__version": 2,
           "Flags": 0,
           "Name": "Point",
-          "Position": "565.343689,-633.662842,0.000129538326",
+          "Position": "555,-600,0",
           "Rotation": "0,0,0,1",
           "Scale": "1,1,1",
           "Tags": "",
@@ -487,7 +487,7 @@
           "__version": 2,
           "Flags": 0,
           "Name": "Point (2)",
-          "Position": "-77.2215576,-958.576416,-4.01362777E-05",
+          "Position": "-85.4491806,-947.639099,-5.26420772E-05",
           "Rotation": "0,0,0,1",
           "Scale": "1,1,1",
           "Tags": "",
@@ -505,7 +505,7 @@
           "__version": 2,
           "Flags": 0,
           "Name": "Point (3)",
-          "Position": "237.040878,738.456238,-9.92119312E-05",
+          "Position": "552.940613,1694.00891,-9.92119312E-05",
           "Rotation": "0,0,0,1",
           "Scale": "1,1,1",
           "Tags": "",
@@ -523,7 +523,79 @@
           "__version": 2,
           "Flags": 0,
           "Name": "Point (4)",
-          "Position": "-911.139038,87.1443787,-0.00242909789",
+          "Position": "-911.139038,87.1443787,0",
+          "Rotation": "0,0,0,1",
+          "Scale": "1,1,1",
+          "Tags": "",
+          "Enabled": true,
+          "NetworkMode": 2,
+          "NetworkFlags": 0,
+          "NetworkOrphaned": 0,
+          "NetworkTransmit": true,
+          "OwnerTransfer": 1,
+          "Components": [],
+          "Children": []
+        },
+        {
+          "__guid": "af2a6592-bd21-4538-8154-a154922abf82",
+          "__version": 2,
+          "Flags": 0,
+          "Name": "Point (6)",
+          "Position": "1194.93152,1398.67542,0",
+          "Rotation": "0,0,0,1",
+          "Scale": "1,1,1",
+          "Tags": "",
+          "Enabled": true,
+          "NetworkMode": 2,
+          "NetworkFlags": 0,
+          "NetworkOrphaned": 0,
+          "NetworkTransmit": true,
+          "OwnerTransfer": 1,
+          "Components": [],
+          "Children": []
+        },
+        {
+          "__guid": "001f6f29-19c5-4236-8098-ee912fca5180",
+          "__version": 2,
+          "Flags": 0,
+          "Name": "Point (7)",
+          "Position": "2167.44458,1099.48474,0",
+          "Rotation": "0,0,0,1",
+          "Scale": "1,1,1",
+          "Tags": "",
+          "Enabled": true,
+          "NetworkMode": 2,
+          "NetworkFlags": 0,
+          "NetworkOrphaned": 0,
+          "NetworkTransmit": true,
+          "OwnerTransfer": 1,
+          "Components": [],
+          "Children": []
+        },
+        {
+          "__guid": "0e40381d-136c-4c66-9545-749df33191ba",
+          "__version": 2,
+          "Flags": 0,
+          "Name": "Point (8)",
+          "Position": "2540.68506,-88.5460205,-0.000585734844",
+          "Rotation": "0,0,0,1",
+          "Scale": "1,1,1",
+          "Tags": "",
+          "Enabled": true,
+          "NetworkMode": 2,
+          "NetworkFlags": 0,
+          "NetworkOrphaned": 0,
+          "NetworkTransmit": true,
+          "OwnerTransfer": 1,
+          "Components": [],
+          "Children": []
+        },
+        {
+          "__guid": "9f5772c1-e56a-4a6c-9164-5677c81611ef",
+          "__version": 2,
+          "Flags": 0,
+          "Name": "Point (9)",
+          "Position": "1360.54602,-953.176331,6.58482313E-05",
           "Rotation": "0,0,0,1",
           "Scale": "1,1,1",
           "Tags": "",
@@ -16618,6 +16690,22 @@
                     },
                     "Property": "Rotation",
                     "Value": "0,0,0.707106769,0.707106769"
+                  },
+                  {
+                    "Target": {
+                      "Type": "Component",
+                      "IdValue": "1e251049-a9e1-44ec-9488-3f01374d8743"
+                    },
+                    "Property": "Shadows",
+                    "Value": true
+                  },
+                  {
+                    "Target": {
+                      "Type": "Component",
+                      "IdValue": "ba3da3ab-2243-418f-8e02-31272dbd4a5f"
+                    },
+                    "Property": "Shadows",
+                    "Value": true
                   }
                 ],
                 "MovedObjects": []
@@ -16683,6 +16771,22 @@
                     },
                     "Property": "Rotation",
                     "Value": "0,0,0,1"
+                  },
+                  {
+                    "Target": {
+                      "Type": "Component",
+                      "IdValue": "1e251049-a9e1-44ec-9488-3f01374d8743"
+                    },
+                    "Property": "Shadows",
+                    "Value": true
+                  },
+                  {
+                    "Target": {
+                      "Type": "Component",
+                      "IdValue": "ba3da3ab-2243-418f-8e02-31272dbd4a5f"
+                    },
+                    "Property": "Shadows",
+                    "Value": true
                   }
                 ],
                 "MovedObjects": []
@@ -16748,6 +16852,22 @@
                     },
                     "Property": "Rotation",
                     "Value": "0,0,0,1"
+                  },
+                  {
+                    "Target": {
+                      "Type": "Component",
+                      "IdValue": "1e251049-a9e1-44ec-9488-3f01374d8743"
+                    },
+                    "Property": "Shadows",
+                    "Value": true
+                  },
+                  {
+                    "Target": {
+                      "Type": "Component",
+                      "IdValue": "ba3da3ab-2243-418f-8e02-31272dbd4a5f"
+                    },
+                    "Property": "Shadows",
+                    "Value": true
                   }
                 ],
                 "MovedObjects": []
@@ -17374,6 +17494,22 @@
                     },
                     "Property": "Rotation",
                     "Value": "0,0,0.707106829,0.707106769"
+                  },
+                  {
+                    "Target": {
+                      "Type": "Component",
+                      "IdValue": "1e251049-a9e1-44ec-9488-3f01374d8743"
+                    },
+                    "Property": "Shadows",
+                    "Value": true
+                  },
+                  {
+                    "Target": {
+                      "Type": "Component",
+                      "IdValue": "ba3da3ab-2243-418f-8e02-31272dbd4a5f"
+                    },
+                    "Property": "Shadows",
+                    "Value": true
                   }
                 ],
                 "MovedObjects": []
@@ -17423,6 +17559,22 @@
                     },
                     "Property": "Rotation",
                     "Value": "0,0,0,0.99999994"
+                  },
+                  {
+                    "Target": {
+                      "Type": "Component",
+                      "IdValue": "1e251049-a9e1-44ec-9488-3f01374d8743"
+                    },
+                    "Property": "Shadows",
+                    "Value": true
+                  },
+                  {
+                    "Target": {
+                      "Type": "Component",
+                      "IdValue": "ba3da3ab-2243-418f-8e02-31272dbd4a5f"
+                    },
+                    "Property": "Shadows",
+                    "Value": true
                   }
                 ],
                 "MovedObjects": []
@@ -17480,6 +17632,22 @@
                     },
                     "Property": "Rotation",
                     "Value": "0,0,0,1"
+                  },
+                  {
+                    "Target": {
+                      "Type": "Component",
+                      "IdValue": "1e251049-a9e1-44ec-9488-3f01374d8743"
+                    },
+                    "Property": "Shadows",
+                    "Value": true
+                  },
+                  {
+                    "Target": {
+                      "Type": "Component",
+                      "IdValue": "ba3da3ab-2243-418f-8e02-31272dbd4a5f"
+                    },
+                    "Property": "Shadows",
+                    "Value": true
                   }
                 ],
                 "MovedObjects": []
@@ -17537,6 +17705,22 @@
                     },
                     "Property": "Rotation",
                     "Value": "0,0,0,1"
+                  },
+                  {
+                    "Target": {
+                      "Type": "Component",
+                      "IdValue": "1e251049-a9e1-44ec-9488-3f01374d8743"
+                    },
+                    "Property": "Shadows",
+                    "Value": true
+                  },
+                  {
+                    "Target": {
+                      "Type": "Component",
+                      "IdValue": "ba3da3ab-2243-418f-8e02-31272dbd4a5f"
+                    },
+                    "Property": "Shadows",
+                    "Value": true
                   }
                 ],
                 "MovedObjects": []
@@ -17594,6 +17778,22 @@
                     },
                     "Property": "Rotation",
                     "Value": "0,0,0,1"
+                  },
+                  {
+                    "Target": {
+                      "Type": "Component",
+                      "IdValue": "1e251049-a9e1-44ec-9488-3f01374d8743"
+                    },
+                    "Property": "Shadows",
+                    "Value": true
+                  },
+                  {
+                    "Target": {
+                      "Type": "Component",
+                      "IdValue": "ba3da3ab-2243-418f-8e02-31272dbd4a5f"
+                    },
+                    "Property": "Shadows",
+                    "Value": true
                   }
                 ],
                 "MovedObjects": []
@@ -19817,9 +20017,9 @@
               "__guid": "2c97d519-76e7-4cee-be32-af4248b72317",
               "__version": 2,
               "Flags": 0,
-              "Name": "Spot Light",
-              "Position": "-719.128845,662.560486,246.162338",
-              "Rotation": "0.232962966,0.562422276,-0.303603202,0.732962787",
+              "Name": "Key 01 - West",
+              "Position": "-480,560,715",
+              "Rotation": "0.235040352,0.424024045,-0.424024045,0.764959633",
               "Scale": "1,1,1",
               "Tags": "light_spot,light",
               "Enabled": true,
@@ -19873,18 +20073,18 @@
                   "AnimationPattern": "Flicker",
                   "AnimationSpeed": 1,
                   "AnimationTimeOffset": 0,
-                  "Attenuation": 0.8943089,
+                  "Attenuation": 1,
                   "BakedIntoIrradiance": false,
                   "BakeLightIndex": -1,
                   "BakeLightIndexScale": 1,
-                  "ConeInner": 63.658535,
-                  "ConeOuter": 68.04878,
+                  "ConeInner": 33,
+                  "ConeOuter": 47,
                   "Contribution": "Diffuse, Specular, Transmissive",
                   "Cookie": null,
                   "FogMode": "Enabled",
                   "FogStrength": 1,
-                  "Intensity": 1,
-                  "LightColor": "0.03349,0.21064,0.4,1",
+                  "Intensity": 12.21,
+                  "LightColor": "0.34,0.5776,1,1",
                   "MixedShadows": false,
                   "OnComponentDestroy": null,
                   "OnComponentDisabled": null,
@@ -19892,9 +20092,9 @@
                   "OnComponentFixedUpdate": null,
                   "OnComponentStart": null,
                   "OnComponentUpdate": null,
-                  "Radius": 100000,
+                  "Radius": 1840,
                   "ShadowBias": 0,
-                  "ShadowHardness": 0,
+                  "ShadowHardness": 1,
                   "Shadows": true,
                   "Temperature": 6500
                 }
@@ -19905,9 +20105,9 @@
               "__guid": "1103f16b-f1a1-46a1-81ea-af70699f3d9a",
               "__version": 2,
               "Flags": 0,
-              "Name": "Spot Light",
-              "Position": "632.999817,117.651001,246.160172",
-              "Rotation": "0.232962966,0.562422276,-0.303603202,0.732962787",
+              "Name": "Key 02 - Core",
+              "Position": "550,560,715",
+              "Rotation": "0.235040352,0.424024045,-0.424024045,0.764959633",
               "Scale": "1,1,1",
               "Tags": "light_spot,light",
               "Enabled": true,
@@ -19961,18 +20161,18 @@
                   "AnimationPattern": "Flicker",
                   "AnimationSpeed": 1,
                   "AnimationTimeOffset": 0,
-                  "Attenuation": 0.8943089,
+                  "Attenuation": 1,
                   "BakedIntoIrradiance": false,
                   "BakeLightIndex": -1,
                   "BakeLightIndexScale": 1,
-                  "ConeInner": 63.658535,
-                  "ConeOuter": 68.04878,
+                  "ConeInner": 33,
+                  "ConeOuter": 47,
                   "Contribution": "Diffuse, Specular, Transmissive",
                   "Cookie": null,
                   "FogMode": "Enabled",
                   "FogStrength": 1,
-                  "Intensity": 1,
-                  "LightColor": "0.03349,0.21064,0.4,1",
+                  "Intensity": 12.21,
+                  "LightColor": "0.4368,0.4808,1,1",
                   "MixedShadows": false,
                   "OnComponentDestroy": null,
                   "OnComponentDisabled": null,
@@ -19980,9 +20180,9 @@
                   "OnComponentFixedUpdate": null,
                   "OnComponentStart": null,
                   "OnComponentUpdate": null,
-                  "Radius": 100000,
+                  "Radius": 1840,
                   "ShadowBias": 0,
-                  "ShadowHardness": 0,
+                  "ShadowHardness": 1,
                   "Shadows": true,
                   "Temperature": 6500
                 }
@@ -19993,9 +20193,9 @@
               "__guid": "56a893d5-4640-478f-a900-b5c586225ef8",
               "__version": 2,
               "Flags": 0,
-              "Name": "Spot Light",
-              "Position": "-205.821106,-250.332703,372.920654",
-              "Rotation": "0.232962966,0.562422276,-0.303603202,0.732962787",
+              "Name": "Key 03 - East",
+              "Position": "1580,560,715",
+              "Rotation": "0.235040352,0.424024045,-0.424024045,0.764959633",
               "Scale": "1,1,1",
               "Tags": "light_spot,light",
               "Enabled": true,
@@ -20049,18 +20249,18 @@
                   "AnimationPattern": "Flicker",
                   "AnimationSpeed": 1,
                   "AnimationTimeOffset": 0,
-                  "Attenuation": 0.8943089,
+                  "Attenuation": 1,
                   "BakedIntoIrradiance": false,
                   "BakeLightIndex": -1,
                   "BakeLightIndexScale": 1,
-                  "ConeInner": 63.658535,
-                  "ConeOuter": 68.04878,
+                  "ConeInner": 33,
+                  "ConeOuter": 47,
                   "Contribution": "Diffuse, Specular, Transmissive",
                   "Cookie": null,
                   "FogMode": "Enabled",
                   "FogStrength": 1,
-                  "Intensity": 1,
-                  "LightColor": "0.03349,0.21064,0.4,1",
+                  "Intensity": 12.21,
+                  "LightColor": "0.34,0.5776,1,1",
                   "MixedShadows": false,
                   "OnComponentDestroy": null,
                   "OnComponentDisabled": null,
@@ -20068,9 +20268,9 @@
                   "OnComponentFixedUpdate": null,
                   "OnComponentStart": null,
                   "OnComponentUpdate": null,
-                  "Radius": 100000,
+                  "Radius": 1840,
                   "ShadowBias": 0,
-                  "ShadowHardness": 0,
+                  "ShadowHardness": 1,
                   "Shadows": true,
                   "Temperature": 6500
                 }
@@ -20081,9 +20281,9 @@
               "__guid": "3b3d82b5-b92f-4fb5-b09e-30b2f955afd2",
               "__version": 2,
               "Flags": 0,
-              "Name": "Spot Light",
-              "Position": "436.776245,-250.332703,372.920654",
-              "Rotation": "-0.588018477,0.157559082,0.766320348,0.205334991",
+              "Name": "Neon - West landing",
+              "Position": "-730,-55,490",
+              "Rotation": "0.154483944,0.28788653,-0.446889013,0.832794249",
               "Scale": "1,1,1",
               "Tags": "light_spot,light",
               "Enabled": true,
@@ -20137,18 +20337,18 @@
                   "AnimationPattern": "Flicker",
                   "AnimationSpeed": 1,
                   "AnimationTimeOffset": 0,
-                  "Attenuation": 0.81300807,
+                  "Attenuation": 1,
                   "BakedIntoIrradiance": false,
                   "BakeLightIndex": -1,
                   "BakeLightIndexScale": 1,
-                  "ConeInner": 42.439026,
-                  "ConeOuter": 46.829266,
+                  "ConeInner": 9,
+                  "ConeOuter": 55,
                   "Contribution": "Diffuse, Specular, Transmissive",
                   "Cookie": null,
                   "FogMode": "Enabled",
                   "FogStrength": 1,
-                  "Intensity": 1,
-                  "LightColor": "0.4,0.12512,0.03349,1",
+                  "Intensity": 9.547201,
+                  "LightColor": "1,0.035,0.46,1",
                   "MixedShadows": false,
                   "OnComponentDestroy": null,
                   "OnComponentDisabled": null,
@@ -20156,9 +20356,9 @@
                   "OnComponentFixedUpdate": null,
                   "OnComponentStart": null,
                   "OnComponentUpdate": null,
-                  "Radius": 100000,
+                  "Radius": 1440,
                   "ShadowBias": 0,
-                  "ShadowHardness": 0,
+                  "ShadowHardness": 1,
                   "Shadows": true,
                   "Temperature": 6500
                 }
@@ -20169,9 +20369,9 @@
               "__guid": "58a84cf8-11db-49eb-9a46-712c1b86a29a",
               "__version": 2,
               "Flags": 0,
-              "Name": "Spot Light",
-              "Position": "-348.442383,-543.947876,372.920654",
-              "Rotation": "-0.43045944,0.43045938,0.560985446,0.560985446",
+              "Name": "Neon - West gantry",
+              "Position": "-125,710,620",
+              "Rotation": "-0.411000878,0.202025399,0.797796965,0.392153054",
               "Scale": "1,1,1",
               "Tags": "light_spot,light",
               "Enabled": true,
@@ -20225,18 +20425,18 @@
                   "AnimationPattern": "Flicker",
                   "AnimationSpeed": 1,
                   "AnimationTimeOffset": 0,
-                  "Attenuation": 0.81300807,
+                  "Attenuation": 1,
                   "BakedIntoIrradiance": false,
                   "BakeLightIndex": -1,
                   "BakeLightIndexScale": 1,
-                  "ConeInner": 42.439026,
-                  "ConeOuter": 46.829266,
+                  "ConeInner": 19,
+                  "ConeOuter": 55,
                   "Contribution": "Diffuse, Specular, Transmissive",
                   "Cookie": null,
                   "FogMode": "Enabled",
                   "FogStrength": 1,
-                  "Intensity": 1,
-                  "LightColor": "0.4,0.12512,0.03349,1",
+                  "Intensity": 10.240001,
+                  "LightColor": "0.02,0.85,1,1",
                   "MixedShadows": false,
                   "OnComponentDestroy": null,
                   "OnComponentDisabled": null,
@@ -20244,9 +20444,9 @@
                   "OnComponentFixedUpdate": null,
                   "OnComponentStart": null,
                   "OnComponentUpdate": null,
-                  "Radius": 100000,
+                  "Radius": 1490,
                   "ShadowBias": 0,
-                  "ShadowHardness": 0,
+                  "ShadowHardness": 1,
                   "Shadows": true,
                   "Temperature": 6500
                 }
@@ -20257,9 +20457,9 @@
               "__guid": "6daee529-0314-4b72-b413-e074bb26c672",
               "__version": 2,
               "Flags": 0,
-              "Name": "Spot Light",
-              "Position": "-485.941162,87.5371933,560.485291",
-              "Rotation": "-0.353553683,0.499999851,0.61237222,0.50000006",
+              "Name": "Neon - North runway",
+              "Position": "480,1350,645",
+              "Rotation": "0.280807316,0.481275499,-0.418471813,0.717218578",
               "Scale": "1,1,1",
               "Tags": "light_spot,light",
               "Enabled": true,
@@ -20313,18 +20513,18 @@
                   "AnimationPattern": "Flicker",
                   "AnimationSpeed": 1,
                   "AnimationTimeOffset": 0,
-                  "Attenuation": 0.81300807,
+                  "Attenuation": 1,
                   "BakedIntoIrradiance": false,
                   "BakeLightIndex": -1,
                   "BakeLightIndexScale": 1,
-                  "ConeInner": 42.439026,
-                  "ConeOuter": 46.829266,
+                  "ConeInner": 19,
+                  "ConeOuter": 54,
                   "Contribution": "Diffuse, Specular, Transmissive",
                   "Cookie": null,
                   "FogMode": "Enabled",
                   "FogStrength": 1,
-                  "Intensity": 1,
-                  "LightColor": "0.4,0.12512,0.03349,1",
+                  "Intensity": 8.59248,
+                  "LightColor": "1,0.035,0.46,1",
                   "MixedShadows": false,
                   "OnComponentDestroy": null,
                   "OnComponentDisabled": null,
@@ -20332,9 +20532,9 @@
                   "OnComponentFixedUpdate": null,
                   "OnComponentStart": null,
                   "OnComponentUpdate": null,
-                  "Radius": 100000,
+                  "Radius": 1480,
                   "ShadowBias": 0,
-                  "ShadowHardness": 0,
+                  "ShadowHardness": 1,
                   "Shadows": true,
                   "Temperature": 6500
                 }
@@ -20345,9 +20545,9 @@
               "__guid": "b36f85b5-f186-43c6-96dc-8bba030734be",
               "__version": 2,
               "Flags": 0,
-              "Name": "Spot Light (1)",
-              "Position": "551.168457,623.183594,222.400574",
-              "Rotation": "0.562422156,0.232962832,-0.732962966,0.303603023",
+              "Name": "Industrial - Reactor",
+              "Position": "115,170,470",
+              "Rotation": "-0.100253835,0.264730841,0.339669883,0.896934271",
               "Scale": "1,1,1",
               "Tags": "light_spot,light",
               "Enabled": true,
@@ -20401,18 +20601,18 @@
                   "AnimationPattern": "Flicker",
                   "AnimationSpeed": 1,
                   "AnimationTimeOffset": 0,
-                  "Attenuation": 1.0569106,
+                  "Attenuation": 1,
                   "BakedIntoIrradiance": false,
                   "BakeLightIndex": -1,
                   "BakeLightIndexScale": 1,
-                  "ConeInner": 48.292686,
-                  "ConeOuter": 53.41463,
+                  "ConeInner": 11,
+                  "ConeOuter": 40,
                   "Contribution": "Diffuse, Specular, Transmissive",
                   "Cookie": null,
                   "FogMode": "Enabled",
                   "FogStrength": 1,
-                  "Intensity": 1,
-                  "LightColor": "0.46977,0.20757,0.03277,1",
+                  "Intensity": 5.537376,
+                  "LightColor": "1,0.32,0.05,1",
                   "MixedShadows": false,
                   "OnComponentDestroy": null,
                   "OnComponentDisabled": null,
@@ -20420,10 +20620,10 @@
                   "OnComponentFixedUpdate": null,
                   "OnComponentStart": null,
                   "OnComponentUpdate": null,
-                  "Radius": 100000,
+                  "Radius": 1160,
                   "ShadowBias": 0,
-                  "ShadowHardness": 0,
-                  "Shadows": true,
+                  "ShadowHardness": 0.8,
+                  "Shadows": false,
                   "Temperature": 6500
                 }
               ],
@@ -20433,9 +20633,9 @@
               "__guid": "32a805b7-3b88-47d5-ab56-a4dbed70760f",
               "__version": 2,
               "Flags": 0,
-              "Name": "Spot Light",
-              "Position": "953.280945,781.316772,763.675842",
-              "Rotation": "0.369643956,0.0990457311,-0.892399251,0.239117503",
+              "Name": "Neon - South lane",
+              "Position": "325,-465,460",
+              "Rotation": "-0.0666037872,0.267551064,0.232202753,0.932771206",
               "Scale": "1,1,1",
               "Tags": "light_spot,light",
               "Enabled": true,
@@ -20489,18 +20689,18 @@
                   "AnimationPattern": "Flicker",
                   "AnimationSpeed": 1,
                   "AnimationTimeOffset": 0,
-                  "Attenuation": 0.32520324,
+                  "Attenuation": 1,
                   "BakedIntoIrradiance": false,
                   "BakeLightIndex": -1,
                   "BakeLightIndexScale": 1,
-                  "ConeInner": 23.414633,
-                  "ConeOuter": 29.268291,
+                  "ConeInner": 17,
+                  "ConeOuter": 45,
                   "Contribution": "Diffuse, Specular, Transmissive",
                   "Cookie": null,
                   "FogMode": "Enabled",
                   "FogStrength": 1,
-                  "Intensity": 1,
-                  "LightColor": "0.91373,0.98039,1,1",
+                  "Intensity": 8.019649,
+                  "LightColor": "0.02,0.85,1,1",
                   "MixedShadows": false,
                   "OnComponentDestroy": null,
                   "OnComponentDisabled": null,
@@ -20508,9 +20708,9 @@
                   "OnComponentFixedUpdate": null,
                   "OnComponentStart": null,
                   "OnComponentUpdate": null,
-                  "Radius": 1000000,
+                  "Radius": 1440,
                   "ShadowBias": 0,
-                  "ShadowHardness": 0,
+                  "ShadowHardness": 1,
                   "Shadows": true,
                   "Temperature": 6500
                 }
@@ -20521,9 +20721,9 @@
               "__guid": "67c03338-d407-481c-96d3-fdf73bb67402",
               "__version": 2,
               "Flags": 0,
-              "Name": "Spot Light (2)",
-              "Position": "1040,-839.999939,760",
-              "Rotation": "0.369643927,-0.0990458578,-0.892399132,-0.239117801",
+              "Name": "Neon - East gantry",
+              "Position": "1570,1050,670",
+              "Rotation": "0.206064999,0.434847176,-0.375390917,0.792165935",
               "Scale": "1,1,1",
               "Tags": "light_spot,light",
               "Enabled": true,
@@ -20577,18 +20777,18 @@
                   "AnimationPattern": "Flicker",
                   "AnimationSpeed": 1,
                   "AnimationTimeOffset": 0,
-                  "Attenuation": 2.8455284,
+                  "Attenuation": 1,
                   "BakedIntoIrradiance": false,
                   "BakeLightIndex": -1,
                   "BakeLightIndexScale": 1,
-                  "ConeInner": 40.2439,
-                  "ConeOuter": 41.707317,
+                  "ConeInner": 19,
+                  "ConeOuter": 55,
                   "Contribution": "Diffuse, Specular, Transmissive",
                   "Cookie": null,
                   "FogMode": "Enabled",
                   "FogStrength": 1,
-                  "Intensity": 1,
-                  "LightColor": "0.91373,0.98039,1,1",
+                  "Intensity": 10.240001,
+                  "LightColor": "0.02,0.85,1,1",
                   "MixedShadows": false,
                   "OnComponentDestroy": null,
                   "OnComponentDisabled": null,
@@ -20596,9 +20796,9 @@
                   "OnComponentFixedUpdate": null,
                   "OnComponentStart": null,
                   "OnComponentUpdate": null,
-                  "Radius": 1000000,
+                  "Radius": 1450,
                   "ShadowBias": 0,
-                  "ShadowHardness": 0,
+                  "ShadowHardness": 1,
                   "Shadows": true,
                   "Temperature": 6500
                 }
@@ -20609,9 +20809,9 @@
               "__guid": "7488814c-6a6c-41b0-824c-6a3174c55f94",
               "__version": 2,
               "Flags": 0,
-              "Name": "Spot Light (2)",
-              "Position": "-1250.6189,-754.495239,760",
-              "Rotation": "0.0990457162,-0.369643986,-0.239117429,-0.892399251",
+              "Name": "Neon - East landing",
+              "Position": "2050,-140,490",
+              "Rotation": "-0.28805083,-0.105515279,0.893711329,-0.327373475",
               "Scale": "1,1,1",
               "Tags": "light_spot,light",
               "Enabled": true,
@@ -20665,18 +20865,18 @@
                   "AnimationPattern": "Flicker",
                   "AnimationSpeed": 1,
                   "AnimationTimeOffset": 0,
-                  "Attenuation": 2.8455284,
+                  "Attenuation": 1,
                   "BakedIntoIrradiance": false,
                   "BakeLightIndex": -1,
                   "BakeLightIndexScale": 1,
-                  "ConeInner": 40.2439,
-                  "ConeOuter": 41.707317,
+                  "ConeInner": 12,
+                  "ConeOuter": 53,
                   "Contribution": "Diffuse, Specular, Transmissive",
                   "Cookie": null,
                   "FogMode": "Enabled",
                   "FogStrength": 1,
-                  "Intensity": 1,
-                  "LightColor": "0.91373,0.98039,1,1",
+                  "Intensity": 10.120032,
+                  "LightColor": "1,0.035,0.46,1",
                   "MixedShadows": false,
                   "OnComponentDestroy": null,
                   "OnComponentDisabled": null,
@@ -20684,9 +20884,9 @@
                   "OnComponentFixedUpdate": null,
                   "OnComponentStart": null,
                   "OnComponentUpdate": null,
-                  "Radius": 1000000,
+                  "Radius": 1440,
                   "ShadowBias": 0,
-                  "ShadowHardness": 0,
+                  "ShadowHardness": 1,
                   "Shadows": true,
                   "Temperature": 6500
                 }
@@ -20856,7 +21056,7 @@
                   "Flags": 0,
                   "Center": "0.5,0.5",
                   "Color": "0,0,0,1",
-                  "Intensity": 0.756,
+                  "Intensity": 0.37,
                   "OnComponentDestroy": null,
                   "OnComponentDisabled": null,
                   "OnComponentEnabled": null,
@@ -20908,16 +21108,16 @@
                   "__enabled": true,
                   "Flags": 0,
                   "Blend": 1,
-                  "Brightness": 1.203,
-                  "Contrast": 1,
-                  "HueRotate": 2.927,
+                  "Brightness": 1.24,
+                  "Contrast": 0.995,
+                  "HueRotate": 0,
                   "OnComponentDestroy": null,
                   "OnComponentDisabled": null,
                   "OnComponentEnabled": null,
                   "OnComponentFixedUpdate": null,
                   "OnComponentStart": null,
                   "OnComponentUpdate": null,
-                  "Saturation": 1.023
+                  "Saturation": 0.95
                 },
                 {
                   "__type": "Sandbox.Bloom",
@@ -20935,8 +21135,8 @@
                   "Saturation": 1,
                   "Scatter": 0.7,
                   "SoftKnee": 0.5,
-                  "Strength": 0.3,
-                  "Threshold": 1,
+                  "Strength": 0.46,
+                  "Threshold": 0.56,
                   "Tint": "1,1,1,1"
                 },
                 {
@@ -20953,7 +21153,7 @@
                   "OnComponentFixedUpdate": null,
                   "OnComponentStart": null,
                   "OnComponentUpdate": null,
-                  "Radius": 383,
+                  "Radius": 65,
                   "ThinCompensation": 5
                 }
               ],
@@ -53732,7 +53932,11 @@
       "ExcludedBodies": "door",
       "IncludedBodies": "",
       "DeferGeneration": false,
-      "CustomBounds": false,
+      "CustomBounds": true,
+      "Bounds": {
+        "Mins": "-992,-992,-2",
+        "Maxs": "2592,1792,120"
+      },
       "BakedDataPath": {
         "$reference_type": "filereference",
         "path": "scenes/mainscene_scene_data/navmesh/baked.navdata"

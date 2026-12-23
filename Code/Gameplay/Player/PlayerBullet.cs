@@ -89,7 +89,7 @@ public sealed class PlayerBullet : Component
 		{
 			foreach ( OnAirModifier modifier in bulletInfo.onAirModifier )
 			{
-				direction = modifier.GetNewDirection( direction, this );
+				direction = modifier.BulletBehaviour( direction, this );
 			}
 
 			SetNewDirection( direction );
@@ -108,15 +108,12 @@ public sealed class PlayerBullet : Component
 
 			bool isEnemy = traceResult.HasTag( "enemy" );
 			bool alreadyHitEnemy = enemyHit.Contains( collideObj );
-			bool canExecuteEndBehaviour = (isEnemy && !alreadyHitEnemy) || !isEnemy;
-
-
 
 			if ( bulletInfo.endModifiers != null && bulletInfo.endModifiers.Count > 0 )
 			{
 				foreach ( EndModifier modifier in bulletInfo.endModifiers )
 				{
-					bool isDestroyBullet = modifier.EndBehaviour( traceResult, this, out bool isUpdateNextStep );
+					bool isDestroyBullet = modifier.BulletBehaviour( traceResult, this, out bool isUpdateNextStep );
 
 					if ( !isDestroyBullet )
 					{

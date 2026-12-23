@@ -31,9 +31,7 @@ public sealed class PlayerLaser : Component, IHeatWeapon
 	TimeSince sinceTick;
 	TimeUntil nextShootFx;
 
-	// Result of the last Trace, reused every frame
-	readonly List<Vector3> points = new();
-	readonly List<(GameObject Enemy, Vector3 Position)> targets = new();
+	readonly LaserInfo laserInfo = new();
 
 	#endregion
 
@@ -86,9 +84,12 @@ public sealed class PlayerLaser : Component, IHeatWeapon
 		if ( !firing )
 			return;
 
-		Vector3 start = Player.gunPoint.WorldPosition;
-		Vector3 direction = Player.AimDirection;
-		Trace( start, direction );
+		laserInfo.Reset( State, Player.gunPoint.WorldPosition, Player.AimDirection, Range );
+
+		foreach ( GunOutPut output in laserInfo.outputs )
+			output.LaserOutPut( laserInfo );
+
+		Trace();
 		SyncPoints();
 
 		if ( nextShootFx <= 0f )
@@ -102,27 +103,20 @@ public sealed class PlayerLaser : Component, IHeatWeapon
 			Tick();
 	}
 
-	int Stacks( ModifierType modifier ) => State.ActiveModifiers.Count( m => m == modifier );
-
-	// Follows the beam into `points` and lists the enemies it burns in `targets`.
-	// Each Piercing stack lets it through one more enemy, each Bounce stack reflects it off one more wall.
-	void Trace( Vector3 start, Vector3 direction )
+	void Trace()
 	{
-		points.Clear();
-		targets.Clear();
-
-		int pierces = Stacks( ModifierType.Percing );
-		int bounces = Stacks( ModifierType.Bounce );
-		float range = Range;
-
-		while ( true )
+		while ( laserInfo.range > 0f )
 		{
-			var hits = Scene.Trace.Sphere( Radius, start, start + direction * range )
+			foreach ( OnAirModifier modifier in laserInfo.onAirModifiers )
+				laserInfo.direction = modifier.LaserBehaviour( laserInfo.direction, laserInfo );
+
+			Vector3 end = laserInfo.startPosition + laserInfo.direction * laserInfo.range;
+			bool bounced = false;
+
+			var hits = Scene.Trace.Sphere( Radius, laserInfo.startPosition, end )
 				.WithoutTags( IgnoredTags )
 				.RunAll()
 				.OrderBy( hit => hit.Distance );
-
-			SceneTraceResult? stop = null;
 
 			foreach ( SceneTraceResult hit in hits )
 			{
@@ -133,64 +127,64 @@ public sealed class PlayerLaser : Component, IHeatWeapon
 
 				if ( hit.HasTag( "enemy" ) )
 				{
-					// Met again after a bounce: it neither takes damage twice nor uses up a pierce
-					if ( targets.Any( target => target.Enemy == hitObj ) )
+					// A repeated hit after a bounce costs no pierce and deals no extra damage.
+					if ( AlreadyTargeted( hitObj ) )
 						continue;
 
-					targets.Add( (hitObj, hit.HitPosition) );
-
-					if ( pierces > 0 )
-					{
-						pierces--;
-						continue;
-					}
+					laserInfo.targets.Add( (hitObj, hit.HitPosition) );
 				}
 
-				stop = hit;
+				LaserHitResult result = laserInfo.ExecuteEndModifiers( hit );
+
+				if ( result == LaserHitResult.Continue )
+					continue;
+
+				laserInfo.points.Add( hit.HitPosition );
+
+				if ( result == LaserHitResult.Stop )
+					return;
+
+				bounced = true;
 				break;
 			}
 
-			if ( stop is not SceneTraceResult wall )
+			if ( !bounced )
 			{
-				points.Add( start + direction * range );
+				laserInfo.points.Add( end );
 				return;
 			}
-
-			points.Add( wall.HitPosition );
-
-			// Bounces stay flat like the bullets' do
-			Vector3 reflected = Vector3.Reflect( direction, wall.Normal ).WithZ( 0f );
-			range -= wall.Distance;
-
-			if ( wall.HasTag( "enemy" ) || bounces <= 0 || range <= 0f || reflected.Length < 0.01f )
-				return;
-
-			bounces--;
-
-			// Leave from just off the wall, so the next stretch doesn't start inside it
-			start += direction * wall.Distance + wall.Normal;
-			direction = reflected.Normal;
 		}
+	}
+
+	bool AlreadyTargeted( GameObject enemy )
+	{
+		foreach ( var target in laserInfo.targets )
+		{
+			if ( target.Enemy == enemy )
+				return true;
+		}
+
+		return false;
 	}
 
 	void SyncPoints()
 	{
-		while ( BeamPoints.Count > points.Count )
+		while ( BeamPoints.Count > laserInfo.points.Count )
 			BeamPoints.RemoveAt( BeamPoints.Count - 1 );
 
-		for ( int i = 0; i < points.Count; i++ )
+		for ( int i = 0; i < laserInfo.points.Count; i++ )
 		{
 			if ( i < BeamPoints.Count )
-				BeamPoints[i] = points[i];
+				BeamPoints[i] = laserInfo.points[i];
 			else
-				BeamPoints.Add( points[i] );
+				BeamPoints.Add( laserInfo.points[i] );
 		}
 	}
 
 	void Tick()
 	{
 		// Damage follows the time really spent since the last tick, so frame timing never eats into the DPS
-		float damage = State.LaserDps * MathF.Min( sinceTick, 1f / TicksPerSecond );
+		float damage = laserInfo.damage * MathF.Min( sinceTick, 1f / TicksPerSecond );
 
 		nextTick = 1f / TicksPerSecond;
 		sinceTick = 0f;
@@ -200,9 +194,9 @@ public sealed class PlayerLaser : Component, IHeatWeapon
 		if ( showFx )
 			nextHitFx = HitFxInterval;
 
-		foreach ( var (enemy, position) in targets )
+		foreach ( var (enemy, position) in laserInfo.targets )
 		{
-			Player.gameManager.EnemyTakeDamage( enemy, damage, position, State );
+			Player.gameManager.EnemyTakeDamage( enemy, damage, position, laserInfo.shooter );
 
 			// The impact faces back along the aim, at the shooter's side of the hit
 			if ( showFx )

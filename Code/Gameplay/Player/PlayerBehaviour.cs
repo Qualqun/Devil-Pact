@@ -78,16 +78,17 @@ public sealed class PlayerBehaviour : Component, Component.ICollisionListener
 		}
 	}
 
-	BulletInfo InitBaseBullet()
+	List<BulletInfo> BuildVolley()
 	{
-		Vector3 direction = AimDirection;
+		List<GunOutPut> outputs = new();
+		List<BulletInfo> bullets = new();
 
-		BulletInfo newBulletInfo = new BulletInfo
+		BulletInfo bullet = new()
 		{
 			size = State.BulletSize,
 			speed = State.BulletSpeed,
 			damage = State.BulletDamage,
-			direction = direction,
+			direction = AimDirection,
 			onAirModifier = new List<OnAirModifier>(),
 			endModifiers = new List<EndModifier>(),
 			shooter = State
@@ -95,20 +96,32 @@ public sealed class PlayerBehaviour : Component, Component.ICollisionListener
 
 		foreach ( ModifierType mod in State.ActiveModifiers )
 		{
-			if ( mod == ModifierType.HomingShot )
-				newBulletInfo.AddAirModifier( new HomingShot() );
-
-			if ( mod == ModifierType.Bounce )
-				newBulletInfo.AddEndModifiers( new Bounce() );
-
-			if ( mod == ModifierType.Percing )
-				newBulletInfo.AddEndModifiers( new Percing() );
-
-			if ( mod == ModifierType.Explosion )
-				newBulletInfo.AddEndModifiers( new EndExplosion() );
+			switch ( mod )
+			{
+				case ModifierType.HomingShot:
+					bullet.AddAirModifier( new HomingShot() );
+					break;
+				case ModifierType.Bounce:
+					bullet.AddEndModifiers( new Bounce() );
+					break;
+				case ModifierType.Percing:
+					bullet.AddEndModifiers( new Percing() );
+					break;
+				case ModifierType.Explosion:
+					bullet.AddEndModifiers( new EndExplosion() );
+					break;
+				default:
+					GunOutPut.AddModifier( outputs, mod );
+					break;
+			}
 		}
 
-		return newBulletInfo;
+		bullets.Add( bullet );
+
+		foreach ( GunOutPut output in outputs )
+			output.BulletOutPut( bullet, bullets );
+
+		return bullets;
 	}
 
 	async Task TimerHit()
@@ -149,35 +162,33 @@ public sealed class PlayerBehaviour : Component, Component.ICollisionListener
 		if ( !CanShoot || nextShot > 0f )
 			return;
 
-		int stacks = State.ActiveModifiers.Count( m => m == ModifierType.Shotgun );
-		int pellets = stacks == 0 ? 1 : stacks + 2;
-		float rate = MathF.Min( State.FireRate, MathF.Min( 20f, 60f / pellets ) );
-		float remaining = nextShot;
-		BulletInfo bullet = InitBaseBullet();
-		List<BulletInfo> bullets = new();
+		FireVolley();
+	}
 
-		// Bundle excess shots into the same volley without capping upgrade damage.
-		bullet.damage *= State.FireRate / rate;
+	void FireVolley()
+	{
+		const float maxShotsPerSecond = 20f;
+		const float maxProjectilesPerSecond = 60f;
+
+		List<BulletInfo> bullets = BuildVolley();
+		float rateLimit = MathF.Min( maxShotsPerSecond, maxProjectilesPerSecond / bullets.Count );
+		float rate = MathF.Min( State.FireRate, rateLimit );
+		float remaining = nextShot;
+		float damageScale = State.FireRate / rate;
+
 		nextShot = 1f / rate + (remaining >= -Time.Delta ? remaining : 0f);
 
 		playerPresentation.speedShoot = rate;
 		playerPresentation.Shoot( gunPoint );
 
-		if ( stacks > 0 )
+		foreach ( BulletInfo bullet in bullets )
 		{
-			var shotgun = new ShotgunOutPut { level = stacks };
-
-			shotgun.OutPutBehaviour( bullet, bullets );
-		}
-		else
-		{
-			bullets.Add( bullet );
-		}
-
-		foreach ( BulletInfo info in bullets )
-		{
+			BulletInfo info = bullet;
 			GameObject projectile = poolManager.playerBullet.GetObject();
 			PlayerBullet behaviour = projectile.GetComponent<PlayerBullet>();
+
+			// Preserve DPS when the projectile budget limits the fire rate.
+			info.damage *= damageScale;
 
 			projectile.WorldPosition = gunPoint.WorldPosition;
 			behaviour.InitBall( info, gameManager );

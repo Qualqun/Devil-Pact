@@ -1,25 +1,24 @@
 using Sandbox;
 using System;
 
-public class OnAirModifier
+public abstract class OnAirModifier
 {
 	public ModifierType modifierType;
 	public int level = 1;
 
-	public virtual Vector3 GetNewDirection( Vector3 baseDirection, PlayerBullet bullet )
+	public virtual Vector3 BulletBehaviour( Vector3 baseDirection, PlayerBullet bullet )
 	{
 		return baseDirection;
 	}
+
+	public virtual Vector3 LaserBehaviour( Vector3 direction, LaserInfo laser ) => direction;
 
 	public virtual void AddLevel()
 	{
 		level++;
 	}
 
-	public virtual OnAirModifier Clone()
-	{
-		return new OnAirModifier();
-	}
+	public abstract OnAirModifier Clone();
 }
 
 public class HomingShot : OnAirModifier
@@ -35,7 +34,7 @@ public class HomingShot : OnAirModifier
 
 	public override OnAirModifier Clone() => new HomingShot { level = this.level };
 
-	public override Vector3 GetNewDirection( Vector3 baseDirection, PlayerBullet bullet )
+	public override Vector3 BulletBehaviour( Vector3 baseDirection, PlayerBullet bullet )
 	{
 		Vector3 newDirection = baseDirection;
 		Scene scene = bullet.GameObject.Scene;
