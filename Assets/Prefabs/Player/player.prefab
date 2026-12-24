@@ -210,6 +210,8 @@
         "BaseBulletSize": 1,
         "BaseBulletSpeed": 650,
         "BaseFireRate": 1.25,
+        "BaseLaserRefillDelay": 0.3,
+        "BaseLaserRefillTime": 1.5,
         "CritChance": 0.05,
         "CritMultiplier": 2,
         "DamageMultiplier": 1,
@@ -232,7 +234,7 @@
         "RewardTaken": false,
         "SizeMultiplier": 1,
         "TimeInvulnerability": 1,
-        "XpMultiplier": 0
+        "XpMultiplier": 50
       },
       {
         "__type": "PlayerPresentation",

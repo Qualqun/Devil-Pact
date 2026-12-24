@@ -44,6 +44,34 @@ public class ShotgunOutPut : GunOutPut
 
 	public static int ProjectileCount( int stacks ) => stacks == 0 ? 1 : stacks + 2;
 
+	public static (float Rate, float Damage) Factors( int stacks )
+	{
+		if ( stacks == 0 )
+			return (1f, 1f);
+
+		int extraLevels = stacks - 1;
+		float rate = System.MathF.Max( 0.25f, 0.8f - 0.075f * extraLevels );
+		float damage = System.MathF.Max( 0.25f, 0.65f - 0.05f * extraLevels );
+
+		return (rate, damage);
+	}
+
+	public override void LaserOutPut( LaserInfo laser )
+	{
+		int count = ProjectileCount( level );
+		float step = 180f / count;
+		float first = -90f + step * 0.5f;
+
+		laser.directions.Clear();
+
+		for ( int i = 0; i < count; i++ )
+		{
+			float angle = first + i * step;
+
+			laser.directions.Add( Rotation.FromYaw( angle ) * laser.direction );
+		}
+	}
+
 	public override void BulletOutPut( BulletInfo baseInfo, List<BulletInfo> bullets )
 	{
 		const float spread = 120f;

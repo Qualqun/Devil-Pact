@@ -194,12 +194,26 @@ public sealed class PlayerState : Component
 
 	#region Laser
 
-	[Description( "Laser damage per second compared to the gun, a bit higher since taking it drops the bullet modifiers." )]
 	public const float LaserDpsFactor = 1.6f;
+	const float BaseLaserDuration = 3f;
+
+	[Property, Sync, Group( "Laser" ), Title( "Base Refill Time (s)" )]
+	public float BaseLaserRefillTime { get; set; } = 1.5f;
+
+	[Property, Sync, Group( "Laser" ), Title( "Base Refill Delay (s)" )]
+	public float BaseLaserRefillDelay { get; set; } = 0.3f;
 
 	public bool HasLaser => ActiveModifiers.Contains( ModifierType.Laser );
 
-	public float LaserDps => BulletDamage * FireRate * LaserDpsFactor;
+	// Use the original gun cadence for damage. Only recharge scales with current fire rate.
+	public float LaserDps => BulletDamage * spawnBaseFireRate * LaserDpsFactor;
+	public float LaserRecuperation => FireRate / spawnBaseFireRate;
+	public float LaserRefillTime => System.MathF.Max( 0.001f, BaseLaserRefillTime ) / LaserRecuperation;
+	public float LaserRefillDelay => System.MathF.Max( 0f, BaseLaserRefillDelay ) / LaserRecuperation;
+	public float LaserRecoverTime => LaserRefillDelay + LaserRefillTime;
+	public float LaserDuration => DurationForSpeed( BulletSpeed );
+
+	float DurationForSpeed( float speed ) => BaseLaserDuration * speed / spawnBaseBulletSpeed;
 
 	[Property, Group( "Debug" ), Description( "Spawns the player already holding the Laser, to test it. Remove before committing." )]
 	public bool DebugStartWithLaser { get; set; } = true;
@@ -220,15 +234,13 @@ public sealed class PlayerState : Component
 			AddModifier( ModifierType.Laser );
 	}
 
-	[Description( "Powers that shape or change bullets, which a continuous beam has no use for. Piercing and Bounce are kept: the beam goes through enemies and bounces off walls with them." )]
+	[Description( "Taking the laser keeps Shotgun, Homing Shot, Piercing and Bounce." )]
 	public static bool IsIncompatibleWithLaser( BoostType boost )
 	{
 		switch ( boost )
 		{
-			case BoostType.Shotgun:
 			case BoostType.Uzi:
 			case BoostType.Sniper:
-			case BoostType.HomingShot:
 			case BoostType.Explosion:
 				return true;
 			default:
@@ -286,9 +298,11 @@ public sealed class PlayerState : Component
 				ActiveModifiers.Remove( modifier );
 		}
 
-		// Only the weapon cards touch the multipliers
-		FireRateMultiplier = 1f;
-		DamageMultiplier = 1f;
+		// Shotgun is the only weapon card retained by the laser.
+		var factors = ShotgunOutPut.Factors( ShotgunStacks );
+
+		FireRateMultiplier = factors.Rate;
+		DamageMultiplier = factors.Damage;
 	}
 
 	#endregion
@@ -488,10 +502,22 @@ public sealed class PlayerState : Component
 
 	#region Authority Methods
 
+	int ShotgunStacks => ActiveModifiers.Count( m => m == ModifierType.Shotgun );
+
+	(float Rate, float Damage) NextShotgunFactors()
+	{
+		int stacks = ShotgunStacks;
+		var current = ShotgunOutPut.Factors( stacks );
+		var next = ShotgunOutPut.Factors( stacks + 1 );
+
+		// Replace only the Shotgun contribution, preserving other weapon multipliers.
+		return (next.Rate / current.Rate, next.Damage / current.Damage);
+	}
+
 	(float Rate, float Damage) WeaponFactors( BoostType boost ) => boost switch
 	{
 		BoostType.Uzi => (1.5f, 0.8f),
-		BoostType.Shotgun when !ActiveModifiers.Contains( ModifierType.Shotgun ) => (0.8f, 0.65f),
+		BoostType.Shotgun => NextShotgunFactors(),
 		BoostType.Sniper when !ActiveModifiers.Contains( ModifierType.Sniper ) => (0.65f, 1.8f),
 		BoostType.Sniper => (1f, 1.15f),
 		_ => (1f, 1f)
@@ -606,6 +632,15 @@ public sealed class PlayerState : Component
 		var lines = new List<(string Label, string From, string To)>();
 
 		void Add( string label, float from, float to ) => lines.Add( (label, from.ToString( "0.##" ), to.ToString( "0.##" )) );
+
+		void AddRate( float factor )
+		{
+			if ( HasLaser )
+				lines.Add( ("Laser Recover", $"{LaserRecoverTime:0.00}", $"{LaserRecoverTime / factor:0.00}") );
+			else
+				Add( "Fire Rate", FireRate, FireRate * factor );
+		}
+
 		void AddStacks( ModifierType modifier )
 		{
 			int stacks = ActiveModifiers.Count( m => m == modifier );
@@ -627,13 +662,16 @@ public sealed class PlayerState : Component
 				Add( "Collection Range", AttractionRadius, NextAttractionRadius );
 				break;
 			case BoostType.FireRate:
-				Add( "Fire Rate", FireRate, FireRate * FireRateGrowth );
+				AddRate( FireRateGrowth );
 				break;
 			case BoostType.TimeInvulnerability:
 				Add( "Invulnerability", TimeInvulnerability, NextInvulnerability );
 				break;
 			case BoostType.BulletDamage:
-				Add( "Damage", BulletDamage, BulletDamage * DamageGrowth );
+				if ( HasLaser )
+					Add( "DPS / Ray", LaserDps, LaserDps * DamageGrowth );
+				else
+					Add( "Damage", BulletDamage, BulletDamage * DamageGrowth );
 				break;
 			case BoostType.CritChance:
 				lines.Add( ("Crit Chance", $"{CritChance * 100f:0.##}%", $"{NextCritChance * 100f:0.##}%") );
@@ -642,7 +680,9 @@ public sealed class PlayerState : Component
 				lines.Add( ("Crit Multiplier", $"×{CritMultiplier:0.##}", $"×{CritMultiplier + CritMultiplierBonus:0.##}") );
 				break;
 			case BoostType.BulletSpeed:
-				if ( HasFlamethrower )
+				if ( HasLaser )
+					Add( "Laser Duration", LaserDuration, DurationForSpeed( BulletSpeed + 100f ) );
+				else if ( HasFlamethrower )
 					Add( "Flame Range", FlameRange, FlameRange + FlameRangeBonus );
 				else
 					Add( "Bullet Speed", BulletSpeed, BulletSpeed + 100f );
@@ -655,9 +695,9 @@ public sealed class PlayerState : Component
 				var factors = WeaponFactors( boost );
 
 				if ( factors.Rate != 1f )
-					Add( "Fire Rate", FireRate, FireRate * factors.Rate );
+					AddRate( factors.Rate );
 
-				if ( factors.Damage != 1f )
+				if ( factors.Damage != 1f && !HasLaser )
 					Add( "Damage", BulletDamage, BulletDamage * factors.Damage );
 
 				if ( boost == BoostType.Sniper )
@@ -665,9 +705,12 @@ public sealed class PlayerState : Component
 
 				if ( boost == BoostType.Shotgun )
 				{
-					int stacks = ActiveModifiers.Count( m => m == ModifierType.Shotgun );
+					int stacks = ShotgunStacks;
 
-					Add( "Pellets", ShotgunOutPut.ProjectileCount( stacks ), ShotgunOutPut.ProjectileCount( stacks + 1 ) );
+					Add( HasLaser ? "Rays" : "Pellets", ShotgunOutPut.ProjectileCount( stacks ), ShotgunOutPut.ProjectileCount( stacks + 1 ) );
+
+					if ( HasLaser && factors.Damage != 1f )
+						Add( "DPS / Ray", LaserDps, LaserDps * factors.Damage );
 				}
 				break;
 			}
@@ -685,13 +728,15 @@ public sealed class PlayerState : Component
 				AddStacks( ModifierType.HomingShot );
 				break;
 
-			// Damage per second against the current gun, with the weapon multipliers the Laser resets
+			// Compare one projectile stream to one ray, retaining Shotgun penalties.
 			case BoostType.Laser:
 			{
+				int stacks = ShotgunStacks;
+				var factors = ShotgunOutPut.Factors( stacks );
 				float gunDps = BulletDamage * FireRate;
-				float laserDps = BaseBulletDamage * BaseFireRate * LaserDpsFactor;
+				float laserDps = BaseBulletDamage * factors.Damage * spawnBaseFireRate * LaserDpsFactor;
 
-				Add( "DPS", gunDps, laserDps );
+				Add( stacks > 0 ? "DPS / Shot → Ray" : "DPS", gunDps, laserDps );
 				break;
 			}
 

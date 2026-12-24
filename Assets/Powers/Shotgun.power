@@ -40,7 +40,7 @@
     },
     "compiled": "textures/generated/imagefile/72d900d40c546025.vtex"
   },
-  "Description": "First pick: 3 pellets, -20% fire rate and -35% damage per pellet. Each further pick adds one pellet.",
+  "Description": "+2 Bullets",
   "__references": [],
   "__version": 0
 }

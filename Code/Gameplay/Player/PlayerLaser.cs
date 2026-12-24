@@ -15,8 +15,10 @@ public sealed class PlayerLaser : Component, IHeatWeapon
 
 	// Written by the owner, read by every machine to draw the beam
 	[Sync] public bool IsFiring { get; set; }
-	[Description( "Where each straight stretch of the beam ends: one point per bounce, then the end of the beam." )]
+	[Description( "End of every segment, including bends, impacts and the end of each ray." )]
 	[Sync] public NetList<Vector3> BeamPoints { get; set; } = new();
+	[Sync] public NetList<int> ImpactIndices { get; set; } = new();
+	[Sync] public NetList<int> RayPointCounts { get; set; } = new();
 
 	const float Range = 3000f;
 	const float Radius = 12f;
@@ -28,7 +30,6 @@ public sealed class PlayerLaser : Component, IHeatWeapon
 
 	bool triggerHeld;
 	TimeUntil nextTick;
-	TimeSince sinceTick;
 	TimeUntil nextShootFx;
 
 	readonly LaserInfo laserInfo = new();
@@ -36,7 +37,7 @@ public sealed class PlayerLaser : Component, IHeatWeapon
 	#endregion
 
 	// Firing drains the gauge and draining it completely overheats the laser, see HeatGauge
-	readonly HeatGauge heat = new() { RefillTime = 1.5f };
+	readonly HeatGauge heat = new();
 
 	// The host shows the damage numbers, the laser only throttles its impact FX
 	const float HitFxInterval = 0.25f;
@@ -76,7 +77,19 @@ public sealed class PlayerLaser : Component, IHeatWeapon
 
 	void UpdateBeam()
 	{
-		bool firing = heat.Update( triggerHeld && State.HasLaser && Player.CanShoot );
+		var state = State;
+		if ( state == null )
+		{
+			triggerHeld = false;
+			IsFiring = false;
+			return;
+		}
+
+		heat.DrainTime = state.LaserDuration;
+		heat.RefillTime = state.LaserRefillTime;
+		heat.RefillDelay = state.LaserRefillDelay;
+
+		bool firing = heat.Update( triggerHeld && state.HasLaser && Player.CanShoot );
 		triggerHeld = false;
 
 		IsFiring = firing;
@@ -84,18 +97,27 @@ public sealed class PlayerLaser : Component, IHeatWeapon
 		if ( !firing )
 			return;
 
-		laserInfo.Reset( State, Player.gunPoint.WorldPosition, Player.AimDirection, Range );
+		Vector3 start = Player.gunPoint.WorldPosition;
 
-		foreach ( GunOutPut output in laserInfo.outputs )
-			output.LaserOutPut( laserInfo );
+		laserInfo.Reset( state, Player.AimDirection, Player.gameManager?.GameState );
 
-		Trace();
-		SyncPoints();
+		foreach ( Vector3 direction in laserInfo.directions )
+		{
+			int firstPoint = laserInfo.points.Count;
+
+			laserInfo.ResetRay( start, direction, Range );
+			Trace();
+
+			laserInfo.rayPointCounts.Add( laserInfo.points.Count - firstPoint );
+		}
+
+		SyncList( BeamPoints, laserInfo.points );
+		SyncList( ImpactIndices, laserInfo.impactIndices );
+		SyncList( RayPointCounts, laserInfo.rayPointCounts );
 
 		if ( nextShootFx <= 0f )
 		{
 			nextShootFx = ShootFxInterval;
-			Player.playerPresentation.speedShoot = State.FireRate;
 			Player.playerPresentation.Shoot( Player.gunPoint, playShootAnimation: false );
 		}
 
@@ -107,11 +129,10 @@ public sealed class PlayerLaser : Component, IHeatWeapon
 	{
 		while ( laserInfo.range > 0f )
 		{
-			foreach ( OnAirModifier modifier in laserInfo.onAirModifiers )
-				laserInfo.direction = modifier.LaserBehaviour( laserInfo.direction, laserInfo );
+			laserInfo.ExecuteAirModifiers();
 
-			Vector3 end = laserInfo.startPosition + laserInfo.direction * laserInfo.range;
-			bool bounced = false;
+			Vector3 end = laserInfo.startPosition + laserInfo.direction * laserInfo.segmentLength;
+			bool newSegment = false;
 
 			var hits = Scene.Trace.Sphere( Radius, laserInfo.startPosition, end )
 				.WithoutTags( IgnoredTags )
@@ -128,9 +149,10 @@ public sealed class PlayerLaser : Component, IHeatWeapon
 				if ( hit.HasTag( "enemy" ) )
 				{
 					// A repeated hit after a bounce costs no pierce and deals no extra damage.
-					if ( AlreadyTargeted( hitObj ) )
+					if ( laserInfo.enemiesHit.Contains( hitObj ) )
 						continue;
 
+					laserInfo.enemiesHit.Add( hitObj );
 					laserInfo.targets.Add( (hitObj, hit.HitPosition) );
 				}
 
@@ -139,55 +161,47 @@ public sealed class PlayerLaser : Component, IHeatWeapon
 				if ( result == LaserHitResult.Continue )
 					continue;
 
+				laserInfo.impactIndices.Add( laserInfo.points.Count );
 				laserInfo.points.Add( hit.HitPosition );
 
 				if ( result == LaserHitResult.Stop )
 					return;
 
-				bounced = true;
+				newSegment = true;
 				break;
 			}
 
-			if ( !bounced )
-			{
-				laserInfo.points.Add( end );
-				return;
-			}
+			if ( newSegment )
+				continue;
+
+			laserInfo.points.Add( end );
+			laserInfo.startPosition = end;
+			laserInfo.range -= laserInfo.segmentLength;
 		}
 	}
 
-	bool AlreadyTargeted( GameObject enemy )
+	static void SyncList<T>( NetList<T> synced, List<T> values )
 	{
-		foreach ( var target in laserInfo.targets )
+		while ( synced.Count > values.Count )
+			synced.RemoveAt( synced.Count - 1 );
+
+		for ( int i = 0; i < values.Count; i++ )
 		{
-			if ( target.Enemy == enemy )
-				return true;
-		}
-
-		return false;
-	}
-
-	void SyncPoints()
-	{
-		while ( BeamPoints.Count > laserInfo.points.Count )
-			BeamPoints.RemoveAt( BeamPoints.Count - 1 );
-
-		for ( int i = 0; i < laserInfo.points.Count; i++ )
-		{
-			if ( i < BeamPoints.Count )
-				BeamPoints[i] = laserInfo.points[i];
+			if ( i < synced.Count )
+				synced[i] = values[i];
 			else
-				BeamPoints.Add( laserInfo.points[i] );
+				synced.Add( values[i] );
 		}
 	}
 
 	void Tick()
 	{
-		// Damage follows the time really spent since the last tick, so frame timing never eats into the DPS
-		float damage = laserInfo.damage * MathF.Min( sinceTick, 1f / TicksPerSecond );
+		const float interval = 1f / TicksPerSecond;
+		float remaining = nextTick;
+		float damage = laserInfo.damage * interval;
 
-		nextTick = 1f / TicksPerSecond;
-		sinceTick = 0f;
+		// Carry frame rounding forward without accumulating missed shots while idle.
+		nextTick = interval + (remaining >= -Time.Delta ? remaining : 0f);
 
 		bool showFx = nextHitFx <= 0f;
 

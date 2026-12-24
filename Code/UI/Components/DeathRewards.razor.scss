@@ -275,14 +275,27 @@
 
 .stat-line {
 	font-family: 'Cynosure', sans-serif;
-	font-size: 18px;
+	font-size: 17px;
 	display: flex;
+	width: 100%;
+	flex-wrap: wrap;
+	justify-content: center;
 	align-items: center;
-	gap: 6px;
+	gap: 4px;
 
 	.stat-label {
 		color: rgba(255, 255, 255, 0.75);
-		margin-right: 4px;
+		flex-shrink: 0;
+		max-width: 100%;
+		text-align: center;
+	}
+
+	.stat-values {
+		display: flex;
+		flex-shrink: 0;
+		align-items: center;
+		white-space: nowrap;
+		gap: 4px;
 	}
 
 	.stat-from {

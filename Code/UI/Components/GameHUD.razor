@@ -247,7 +247,7 @@
 								@foreach (var claimed in ClaimedPowers)
 								{
 									<div class="run-power">
-										<Image class="run-power-icon" Texture="@claimed.Power.Image" />
+										<Image class="run-power-icon" Texture="@claimed.Power.GetIcon(LocalPlayer.HasLaser)" />
 										@if (claimed.Count > 1)
 										{
 											<span class="run-power-count">x@(claimed.Count)</span>
@@ -322,7 +322,7 @@
 							@foreach (var claimed in ClaimedPowers)
 							{
 								<div class="run-power">
-									<Image class="run-power-icon" Texture="@claimed.Power.Image" />
+									<Image class="run-power-icon" Texture="@claimed.Power.GetIcon(LocalPlayer.HasLaser)" />
 									@if (claimed.Count > 1)
 									{
 										<span class="run-power-count">x@(claimed.Count)</span>
@@ -759,6 +759,17 @@
 		get
 		{
 			var player = LocalPlayer;
+
+			if (player.HasLaser)
+			{
+				return new List<(string Label, string Value)>
+				{
+					("DPS / RAY", $"{player.LaserDps:0.##}"),
+					("LASER RECOVER", $"{player.LaserRecoverTime:0.00} s"),
+					("MOVE SPEED", $"{player.MoveSpeed:0}"),
+					("LASER DURATION", $"{player.LaserDuration:0.##} s"),
+				};
+			}
 
 			return new List<(string Label, string Value)>
 			{

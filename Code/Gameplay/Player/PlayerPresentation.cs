@@ -85,14 +85,16 @@ public sealed class PlayerPresentation : Component
 	[Rpc.Broadcast]
 	public void Shoot( GameObject gunPoint, bool playShootAnimation = true )
 	{
-		GameObject muzleFlash = muzzleFlash.Clone();
-
-		muzleFlash.WorldPosition = gunPoint.WorldPosition;
-		muzleFlash.LocalRotation = gunPoint.WorldRotation;
-
 		GameObject.PlaySound( shootSound );
 
-		shotFired |= playShootAnimation;
+		if ( !playShootAnimation )
+			return;
+
+		GameObject flash = muzzleFlash.Clone();
+
+		flash.WorldPosition = gunPoint.WorldPosition;
+		flash.LocalRotation = gunPoint.WorldRotation;
+		shotFired = true;
 	}
 
 	[Rpc.Broadcast]

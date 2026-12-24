@@ -33,24 +33,29 @@
         "OwnerTransfer": 1,
         "Components": [
           {
-            "__type": "Sandbox.BeamEffect",
+            "__type": "Sandbox.LineRenderer",
             "__guid": "ffd12fbe-9f17-4fe5-b0d5-fed7df92d593",
             "__enabled": true,
             "Flags": 0,
             "Additive": true,
-            "Alpha": 0.22,
-            "BeamColor": "1,0.05,0.12,1",
-            "BeamLifetime": 0.12,
-            "BeamsPerSecond": 25,
-            "Brightness": 3,
+            "AutoCalculateNormals": true,
+            "CastShadows": false,
+            "Color": {
+              "blend": "Linear",
+              "color": [
+                {
+                  "t": 0,
+                  "c": "1,0.05,0.12,0.55"
+                }
+              ],
+              "alpha": null
+            },
+            "CylinderSegments": 12,
             "DepthFeather": 0,
-            "FilterMode": "Anisotropic",
-            "FollowPoints": true,
-            "InitialBurst": 1,
+            "EndCap": "None",
+            "Face": "Camera",
+            "FogStrength": 1,
             "Lighting": false,
-            "Looped": true,
-            "Material": null,
-            "MaxBeams": 3,
             "OnComponentDestroy": null,
             "OnComponentDisabled": null,
             "OnComponentEnabled": null,
@@ -58,25 +63,45 @@
             "OnComponentStart": null,
             "OnComponentUpdate": null,
             "Opaque": false,
-            "Scale": 90,
-            "Shadows": false,
-            "TargetGameObject": null,
-            "TargetPosition": "0,0,0",
-            "TargetRandom": "0,0,0",
-            "Texture": {
-              "Id": "54c979ea-a125-438f-b799-3eb263a1821f",
-              "Path": "textures/beams/beam_generic_1.vtex"
+            "Points": null,
+            "RenderOptions": {
+              "GameLayer": true,
+              "OverlayLayer": false,
+              "BloomLayer": false,
+              "AfterUILayer": false
             },
-            "TextureOffset": 1,
-            "TextureScale": 256,
-            "TextureScroll": 0,
-            "TextureScrollSpeed": -900,
-            "TravelBetweenPoints": false,
-            "TravelLerp": {
-              "Type": "Range",
-              "Evaluation": "Life",
-              "Constants": "0,1,0,0"
-            }
+            "SplineBias": 0,
+            "SplineContinuity": 0,
+            "SplineInterpolation": 0,
+            "SplineTension": 0,
+            "StartCap": "None",
+            "Texturing": {
+              "Texture": {
+                "Id": "54c979ea-a125-438f-b799-3eb263a1821f",
+                "Path": "textures/beams/beam_generic_1.vtex"
+              },
+              "Material": null,
+              "WorldSpace": true,
+              "UnitsPerTexture": 256,
+              "Scale": 1,
+              "Offset": 0,
+              "Scroll": 0,
+              "FilterMode": "Anisotropic",
+              "TextureAddressMode": "Wrap",
+              "Clamp": false
+            },
+            "UseVectorPoints": true,
+            "VectorPoints": [],
+            "Width": [
+              {
+                "x": 0,
+                "y": 90,
+                "in": 0,
+                "out": 0,
+                "mode": "Mirrored"
+              }
+            ],
+            "Wireframe": false
           }
         ],
         "Children": []
@@ -98,24 +123,29 @@
         "OwnerTransfer": 1,
         "Components": [
           {
-            "__type": "Sandbox.BeamEffect",
+            "__type": "Sandbox.LineRenderer",
             "__guid": "5fffd2f5-1d33-43d5-aff9-212c18c0d118",
             "__enabled": true,
             "Flags": 0,
             "Additive": true,
-            "Alpha": 0.9,
-            "BeamColor": "1,0.07,0.15,1",
-            "BeamLifetime": 0.12,
-            "BeamsPerSecond": 25,
-            "Brightness": 5,
+            "AutoCalculateNormals": true,
+            "CastShadows": false,
+            "Color": {
+              "blend": "Linear",
+              "color": [
+                {
+                  "t": 0,
+                  "c": "3,0.21,0.45,1"
+                }
+              ],
+              "alpha": null
+            },
+            "CylinderSegments": 12,
             "DepthFeather": 0,
-            "FilterMode": "Anisotropic",
-            "FollowPoints": true,
-            "InitialBurst": 1,
+            "EndCap": "None",
+            "Face": "Camera",
+            "FogStrength": 1,
             "Lighting": false,
-            "Looped": true,
-            "Material": null,
-            "MaxBeams": 3,
             "OnComponentDestroy": null,
             "OnComponentDisabled": null,
             "OnComponentEnabled": null,
@@ -123,25 +153,45 @@
             "OnComponentStart": null,
             "OnComponentUpdate": null,
             "Opaque": false,
-            "Scale": 38,
-            "Shadows": false,
-            "TargetGameObject": null,
-            "TargetPosition": "0,0,0",
-            "TargetRandom": "0,0,0",
-            "Texture": {
-              "Id": "54c979ea-a125-438f-b799-3eb263a1821f",
-              "Path": "textures/beams/beam_generic_1.vtex"
+            "Points": null,
+            "RenderOptions": {
+              "GameLayer": true,
+              "OverlayLayer": false,
+              "BloomLayer": false,
+              "AfterUILayer": false
             },
-            "TextureOffset": 1,
-            "TextureScale": 256,
-            "TextureScroll": 0,
-            "TextureScrollSpeed": -1800,
-            "TravelBetweenPoints": false,
-            "TravelLerp": {
-              "Type": "Range",
-              "Evaluation": "Life",
-              "Constants": "0,1,0,0"
-            }
+            "SplineBias": 0,
+            "SplineContinuity": 0,
+            "SplineInterpolation": 0,
+            "SplineTension": 0,
+            "StartCap": "None",
+            "Texturing": {
+              "Texture": {
+                "Id": "54c979ea-a125-438f-b799-3eb263a1821f",
+                "Path": "textures/beams/beam_generic_1.vtex"
+              },
+              "Material": null,
+              "WorldSpace": true,
+              "UnitsPerTexture": 256,
+              "Scale": 1,
+              "Offset": 0,
+              "Scroll": 0,
+              "FilterMode": "Anisotropic",
+              "TextureAddressMode": "Wrap",
+              "Clamp": false
+            },
+            "UseVectorPoints": true,
+            "VectorPoints": [],
+            "Width": [
+              {
+                "x": 0,
+                "y": 38,
+                "in": 0,
+                "out": 0,
+                "mode": "Mirrored"
+              }
+            ],
+            "Wireframe": false
           }
         ],
         "Children": []
@@ -163,24 +213,29 @@
         "OwnerTransfer": 1,
         "Components": [
           {
-            "__type": "Sandbox.BeamEffect",
+            "__type": "Sandbox.LineRenderer",
             "__guid": "73cf711e-a9ad-442f-9af3-634a815644d5",
             "__enabled": true,
             "Flags": 0,
             "Additive": true,
-            "Alpha": 1,
-            "BeamColor": "1,0.6,0.75,1",
-            "BeamLifetime": 0.08,
-            "BeamsPerSecond": 40,
-            "Brightness": 3,
+            "AutoCalculateNormals": true,
+            "CastShadows": false,
+            "Color": {
+              "blend": "Linear",
+              "color": [
+                {
+                  "t": 0,
+                  "c": "6,3.6,4.5,1"
+                }
+              ],
+              "alpha": null
+            },
+            "CylinderSegments": 12,
             "DepthFeather": 0,
-            "FilterMode": "Anisotropic",
-            "FollowPoints": true,
-            "InitialBurst": 1,
+            "EndCap": "None",
+            "Face": "Camera",
+            "FogStrength": 1,
             "Lighting": false,
-            "Looped": true,
-            "Material": null,
-            "MaxBeams": 3,
             "OnComponentDestroy": null,
             "OnComponentDisabled": null,
             "OnComponentEnabled": null,
@@ -188,25 +243,45 @@
             "OnComponentStart": null,
             "OnComponentUpdate": null,
             "Opaque": false,
-            "Scale": 8,
-            "Shadows": false,
-            "TargetGameObject": null,
-            "TargetPosition": "0,0,0",
-            "TargetRandom": "0,0,0",
-            "Texture": {
-              "Id": "c9e58190-9b8e-49ae-a974-de4877f52e25",
-              "Path": "textures/beams/beam_hotwhite.vtex"
+            "Points": null,
+            "RenderOptions": {
+              "GameLayer": true,
+              "OverlayLayer": false,
+              "BloomLayer": false,
+              "AfterUILayer": false
             },
-            "TextureOffset": 1,
-            "TextureScale": 256,
-            "TextureScroll": 0,
-            "TextureScrollSpeed": -3000,
-            "TravelBetweenPoints": false,
-            "TravelLerp": {
-              "Type": "Range",
-              "Evaluation": "Life",
-              "Constants": "0,1,0,0"
-            }
+            "SplineBias": 0,
+            "SplineContinuity": 0,
+            "SplineInterpolation": 0,
+            "SplineTension": 0,
+            "StartCap": "None",
+            "Texturing": {
+              "Texture": {
+                "Id": "c9e58190-9b8e-49ae-a974-de4877f52e25",
+                "Path": "textures/beams/beam_hotwhite.vtex"
+              },
+              "Material": null,
+              "WorldSpace": true,
+              "UnitsPerTexture": 256,
+              "Scale": 1,
+              "Offset": 0,
+              "Scroll": 0,
+              "FilterMode": "Anisotropic",
+              "TextureAddressMode": "Wrap",
+              "Clamp": false
+            },
+            "UseVectorPoints": true,
+            "VectorPoints": [],
+            "Width": [
+              {
+                "x": 0,
+                "y": 8,
+                "in": 0,
+                "out": 0,
+                "mode": "Mirrored"
+              }
+            ],
+            "Wireframe": false
           }
         ],
         "Children": []
@@ -228,24 +303,29 @@
         "OwnerTransfer": 1,
         "Components": [
           {
-            "__type": "Sandbox.BeamEffect",
+            "__type": "Sandbox.LineRenderer",
             "__guid": "ff4ab9f1-9f34-4856-91c8-2d62ab7b8d41",
             "__enabled": true,
             "Flags": 0,
             "Additive": true,
-            "Alpha": 0.9,
-            "BeamColor": "1,0.35,0.3,1",
-            "BeamLifetime": 0.05,
-            "BeamsPerSecond": 45,
-            "Brightness": 4,
+            "AutoCalculateNormals": true,
+            "CastShadows": false,
+            "Color": {
+              "blend": "Linear",
+              "color": [
+                {
+                  "t": 0,
+                  "c": "3,1.05,0.9,0.85"
+                }
+              ],
+              "alpha": null
+            },
+            "CylinderSegments": 12,
             "DepthFeather": 0,
-            "FilterMode": "Anisotropic",
-            "FollowPoints": true,
-            "InitialBurst": 1,
+            "EndCap": "None",
+            "Face": "Camera",
+            "FogStrength": 1,
             "Lighting": false,
-            "Looped": true,
-            "Material": null,
-            "MaxBeams": 4,
             "OnComponentDestroy": null,
             "OnComponentDisabled": null,
             "OnComponentEnabled": null,
@@ -253,25 +333,45 @@
             "OnComponentStart": null,
             "OnComponentUpdate": null,
             "Opaque": false,
-            "Scale": 3,
-            "Shadows": false,
-            "TargetGameObject": null,
-            "TargetPosition": "0,0,0",
-            "TargetRandom": "30,30,10",
-            "Texture": {
-              "Id": "4579c313-c690-4922-90a8-f6a5b64fc952",
-              "Path": "textures/beams/beam_crack_01.vtex"
+            "Points": null,
+            "RenderOptions": {
+              "GameLayer": true,
+              "OverlayLayer": false,
+              "BloomLayer": false,
+              "AfterUILayer": false
             },
-            "TextureOffset": 1,
-            "TextureScale": 256,
-            "TextureScroll": 0,
-            "TextureScrollSpeed": -2500,
-            "TravelBetweenPoints": false,
-            "TravelLerp": {
-              "Type": "Range",
-              "Evaluation": "Life",
-              "Constants": "0,1,0,0"
-            }
+            "SplineBias": 0,
+            "SplineContinuity": 0,
+            "SplineInterpolation": 0,
+            "SplineTension": 0,
+            "StartCap": "None",
+            "Texturing": {
+              "Texture": {
+                "Id": "4579c313-c690-4922-90a8-f6a5b64fc952",
+                "Path": "textures/beams/beam_crack_01.vtex"
+              },
+              "Material": null,
+              "WorldSpace": true,
+              "UnitsPerTexture": 256,
+              "Scale": 1,
+              "Offset": 0,
+              "Scroll": -2,
+              "FilterMode": "Anisotropic",
+              "TextureAddressMode": "Wrap",
+              "Clamp": false
+            },
+            "UseVectorPoints": true,
+            "VectorPoints": [],
+            "Width": [
+              {
+                "x": 0,
+                "y": 3,
+                "in": 0,
+                "out": 0,
+                "mode": "Mirrored"
+              }
+            ],
+            "Wireframe": false
           }
         ],
         "Children": []
